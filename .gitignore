@@ -1,0 +1,5 @@
+# Chỉ theo dõi các tệp mục lục; 5 repo giáo trình là repo độc lập
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md

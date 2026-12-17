@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Ba mạch khuếch đại thuật toán cơ bản</title>
+<rect width="760" height="250" fill="#fff"/>
+<text x="125.0" y="24.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Đảo: A</tspan><tspan font-size="0.74em" dy="0.378em">v</tspan><tspan dy="-0.280em"> = −R</tspan><tspan font-size="0.74em" dy="0.378em">f</tspan><tspan dy="-0.280em">/R</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan></text>
+<path d="M130.0 94.0 L130.0 166.0 L190.0 130.0 Z" fill="#cce3fd" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="141.0" y="117.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>−</tspan></text>
+<text x="141.0" y="153.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>+</tspan></text>
+<text x="8.0" y="104.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan></text>
+<path d="M14.0 112.0 L130.0 112.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="50.0" y="105.0" width="44.0" height="14.0" rx="0" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="66.0" y="136.0" font-size="13" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan></text>
+<path d="M110.0 112.0 L110.0 60.0 L212.0 60.0 L212.0 130.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.0 60.0 L200.0 60.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="138.0" y="53.0" width="44.0" height="14.0" rx="0" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="160.0" y="48.0" font-size="13" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R</tspan><tspan font-size="0.74em" dy="0.378em">f</tspan></text>
+<circle cx="110.0" cy="112.0" r="2.6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M130.0 148.0 L112.0 148.0 L112.0 180.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M102.0 180.0 L122.0 180.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106.0 184.0 L118.0 184.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0 188.0 L114.0 188.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.0 130.0 L240.0 130.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="212.0" cy="130.0" r="2.6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<text x="220.0" y="122.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">out</tspan></text>
+<text x="380.0" y="24.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Không đảo: A</tspan><tspan font-size="0.74em" dy="0.378em">v</tspan><tspan dy="-0.280em"> = 1 + R</tspan><tspan font-size="0.74em" dy="0.378em">f</tspan><tspan dy="-0.280em">/R</tspan><tspan font-size="0.74em" dy="0.378em">g</tspan></text>
+<path d="M355.0 54.0 L355.0 126.0 L415.0 90.0 Z" fill="#cce3fd" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="366.0" y="77.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>+</tspan></text>
+<text x="366.0" y="113.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>−</tspan></text>
+<path d="M295.0 72.0 L355.0 72.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="289.0" y="64.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan></text>
+<path d="M415.0 90.0 L473.0 90.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="445.0" y="82.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">out</tspan></text>
+<circle cx="435.0" cy="90.0" r="2.6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M435.0 90.0 L435.0 150.0 L335.0 150.0 L335.0 108.0 L355.0 108.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M345.0 150.0 L425.0 150.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="363.0" y="143.0" width="44.0" height="14.0" rx="0" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="385.0" y="174.0" font-size="13" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R</tspan><tspan font-size="0.74em" dy="0.378em">f</tspan></text>
+<circle cx="335.0" cy="150.0" r="2.6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M335.0 150.0 L335.0 215.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="328.0" y="160.5" width="14.0" height="44.0" rx="0" fill="#fff" stroke="#191919" stroke-width="1.6"/>
+<text x="313.0" y="187.5" font-size="13" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R</tspan><tspan font-size="0.74em" dy="0.378em">g</tspan></text>
+<path d="M325.0 215.0 L345.0 215.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M329.0 219.0 L341.0 219.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333.0 223.0 L337.0 223.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="635.0" y="24.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Đệm: A</tspan><tspan font-size="0.74em" dy="0.378em">v</tspan><tspan dy="-0.280em"> = 1</tspan></text>
+<path d="M610.0 74.0 L610.0 146.0 L670.0 110.0 Z" fill="#cce3fd" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="621.0" y="97.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>+</tspan></text>
+<text x="621.0" y="133.0" font-size="15" fill="#191919" text-anchor="middle"><tspan>−</tspan></text>
+<path d="M550.0 92.0 L610.0 92.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="544.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan></text>
+<path d="M670.0 110.0 L728.0 110.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700.0" y="102.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="0.378em">out</tspan></text>
+<circle cx="690.0" cy="110.0" r="2.6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M690.0 110.0 L690.0 170.0 L592.0 170.0 L592.0 128.0 L610.0 128.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="635.0" y="200.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Z</tspan><tspan font-size="0.74em" dy="0.378em">in</tspan><tspan dy="-0.280em"> rất lớn, Z</tspan><tspan font-size="0.74em" dy="0.378em">out</tspan><tspan dy="-0.280em"> rất nhỏ:</tspan></text>
+<text x="635.0" y="217.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>cách ly cảm biến với ADC</tspan></text>
+</svg>

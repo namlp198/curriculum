@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Quỹ công suất đường truyền Wi-Fi</title>
+<rect width="720" height="300" fill="#fff"/>
+<clipPath id="c1"><rect x="60" y="30" width="630" height="205"/></clipPath>
+<path d="M60.0 235.0 L690.0 235.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="239.0" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−100</tspan></text>
+<path d="M60.0 205.7 L690.0 205.7" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="209.7" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−80</tspan></text>
+<path d="M60.0 176.4 L690.0 176.4" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="180.4" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−60</tspan></text>
+<path d="M60.0 147.1 L690.0 147.1" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="151.1" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−40</tspan></text>
+<path d="M60.0 117.9 L690.0 117.9" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="121.9" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−20</tspan></text>
+<path d="M60.0 88.6 L690.0 88.6" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="92.6" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<path d="M60.0 59.3 L690.0 59.3" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="63.3" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>20</tspan></text>
+<path d="M60.0 30.0 L690.0 30.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54.0" y="34.0" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>40</tspan></text>
+<path d="M60.0 30.0 L60.0 235.0 L690.0 235.0" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="22.0" y="132.5" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 22.0 132.5)" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>công suất (dBm)</tspan></text>
+<path d="M60.0 191.1 L690.0 191.1" fill="none" stroke="#666666" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="66.3" y="185.1" font-size="12" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>mức thu yêu cầu −70 dBm</tspan></text>
+<path d="M82.7 59.3 L163.3 59.3" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<text x="123.0" y="51.3" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>20,0</tspan></text>
+<text x="123.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Phát</tspan></text>
+<path d="M208.7 60.8 L289.3 60.8" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M163.3 59.3 L208.7 59.3" fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<text x="249.0" y="52.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>19,0</tspan></text>
+<text x="249.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>− cáp 1 dB</tspan></text>
+<path d="M334.7 53.4 L415.3 53.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M289.3 60.8 L334.7 60.8" fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<text x="375.0" y="45.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>24,0</tspan></text>
+<text x="375.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>+ anten 5 dBi</tspan></text>
+<path d="M460.7 172.4 L541.3 172.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M415.3 53.4 L460.7 53.4" fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M460.7 53.4 L460.7 163.4" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M460.7 172.4 L456.6 163.4 L464.7 163.4 Z" fill="#f47230" stroke="#f47230" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501.0" y="164.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−57,2</tspan></text>
+<text x="501.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>− FSPL 81,2 dB</tspan></text>
+<path d="M586.7 169.4 L667.3 169.4" fill="none" stroke="#257de0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M541.3 172.4 L586.7 172.4" fill="none" stroke="#b5b5b5" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<text x="627.0" y="161.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−55,2</tspan></text>
+<text x="627.0" y="254.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>+ anten 2 dBi</tspan></text>
+<text x="375.0" y="286.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>50 m, 5500 MHz, tầm nhìn thẳng. Dự phòng fading = −55,2 − (−70) = 14,8 dB</tspan></text>
+</svg>

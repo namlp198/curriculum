@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Hình học epipolar</title>
+<rect width="660" height="300" fill="#fff"/>
+<path d="M60.0 250.0 L600.0 250.0 L330.0 40.0 Z" fill="#cce3fd" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.55"/>
+<path d="M120.0 90.0 L225.0 125.0 L225.0 290.0 L120.0 262.0 Z" fill="#ffffff" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.8"/>
+<path d="M540.0 90.0 L435.0 125.0 L435.0 290.0 L540.0 262.0 Z" fill="#ffffff" stroke="#666666" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.8"/>
+<path d="M60.0 250.0 L330.0 40.0" fill="none" stroke="#191919" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="60.0" cy="250.0" r="5" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M600.0 250.0 L330.0 40.0" fill="none" stroke="#191919" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="600.0" cy="250.0" r="5" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M60.0 250.0 L600.0 250.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="330.0" cy="40.0" r="6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<path d="M151.8 250.0 L192.3 129.2" fill="none" stroke="#00b894" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M508.2 250.0 L467.7 129.2" fill="none" stroke="#00b894" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="184.2" cy="153.4" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="170.2" y="153.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>x</tspan></text>
+<circle cx="475.8" cy="153.4" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="491.8" y="153.4" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>x′</tspan></text>
+<circle cx="151.8" cy="250.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="149.8" y="270.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>e</tspan></text>
+<circle cx="508.2" cy="250.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="510.2" y="270.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>e′</tspan></text>
+<text x="330.0" y="25.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>P</tspan></text>
+<text x="48.0" y="275.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>C</tspan></text>
+<text x="612.0" y="275.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>C′</tspan></text>
+<text x="330.0" y="242.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>đường cơ sở</tspan></text>
+<text x="330.0" y="180.0" font-size="12" fill="#666666" text-anchor="middle"><tspan>mặt phẳng epipolar</tspan></text>
+<text x="605.0" y="190.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>đường</tspan></text>
+<text x="605.0" y="206.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>epipolar</tspan></text>
+<path d="M580.0 192.0 L503.0 199.3" fill="none" stroke="#00b894" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M496.0 200.0 L502.7 196.2 L503.3 202.5 Z" fill="#00b894" stroke="#00b894" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

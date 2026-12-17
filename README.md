@@ -1,6 +1,6 @@
 # Curriculum – mục lục
 
-Điểm vào chung cho 5 giáo trình kỹ thuật. Mỗi giáo trình nằm trong một repo riêng, có phiên bản và nhật ký thay đổi riêng; repo này chỉ chứa mục lục, không chứa nội dung học.
+Điểm vào chung cho 5 giáo trình kỹ thuật. Mỗi giáo trình nằm trong một repo riêng, có phiên bản và nhật ký thay đổi riêng; repo này chứa mục lục và các cheatsheet kiến thức nền dùng chung.
 
 ## Giáo trình
 
@@ -23,6 +23,10 @@ Phiên bản và phần nào đã viết xong: xem `README.md` và `CHANGELOG.md
 | Embedded Systems | [README](https://github.com/namlp198/embedded-systems-master-curriculum#readme) | [00-Dependency-Map.md](https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/00-Dependency-Map.md) |
 | Network Infrastructure | [README](https://github.com/namlp198/network-infrastructure-master-curriculum#readme) | [LEARNING-ROADMAP.md](https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/LEARNING-ROADMAP.md) |
 | SLAM & Nav2 | [README](https://github.com/namlp198/slam-nav2-master-curriculum#readme) | [LEARNING-ROADMAP.md](https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/LEARNING-ROADMAP.md) |
+
+## Cheatsheets
+
+[12 cheatsheet](cheatsheets/README.md) tóm tắt toán, tín hiệu, điều khiển, học máy, thuật toán và mạng dùng trong cả 5 giáo trình, có bản `.md`, `.html` và `.pdf`. Trang đó cũng cho biết giáo trình nào cần môn nào.
 
 ## Liên hệ giữa các giáo trình
 

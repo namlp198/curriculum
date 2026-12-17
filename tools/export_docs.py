@@ -1,16 +1,18 @@
-"""Xuất lessons và labs của các giáo trình sang HTML và PDF.
+"""Xuất lessons, labs của các giáo trình và cheatsheets của repo này sang HTML và PDF.
 
 Cách dùng (chạy từ thư mục gốc của repo mục lục):
-    python tools/export_docs.py                 # cả 5 giáo trình
+    python tools/export_docs.py                 # cả 5 giáo trình và cheatsheets
     python tools/export_docs.py slam            # repo có tên chứa "slam"
+    python tools/export_docs.py cheatsheets     # chỉ cheatsheets/ của repo này
     python tools/export_docs.py --no-pdf        # chỉ HTML
 
-Đầu ra: <module>/export/{lessons,labs}/*.{html,pdf}
+Đầu ra: <module>/export/{lessons,labs}/*.{html,pdf} và cheatsheets/export/*.{html,pdf}
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import os
 import re
@@ -30,6 +32,7 @@ from pygments.util import ClassNotFound
 
 ROOT = Path(__file__).resolve().parent.parent
 MERMAID_JS = ROOT / ".venv" / "mermaid" / "node_modules" / "mermaid" / "dist" / "mermaid.min.js"
+CHEATSHEETS = "cheatsheets"
 MARKER = '<meta name="generator" content="curriculum-export">'
 
 CSS = """
@@ -56,6 +59,22 @@ ul.contains-task-list { list-style: none; padding-left: 1em; }
 }
 """ + HtmlFormatter(style="default").get_style_defs("pre")
 
+# Cheatsheet: hình căn giữa, bản in chữ nhỏ và khít hơn.
+CHEATSHEET_CSS = """
+img { display: block; margin: .6em auto; }
+td math, th math { font-size: 1.02em; }
+math[display="block"] { margin: .7em 0; }
+@media print {
+  body { font-size: 9.5pt; line-height: 1.42; }
+  h1 { font-size: 18pt; margin: 0 0 .4em; }
+  h2 { font-size: 13pt; margin: 1em 0 .4em; }
+  table { font-size: 9pt; margin: .6em 0; }
+  th, td { padding: 3px 7px; }
+  p, ul, ol { margin: .45em 0; }
+  img { max-height: 68mm; break-inside: avoid; }
+}
+"""
+
 
 def render_code(code: str, lang: str, _attrs: str) -> str:
     if lang == "mermaid":
@@ -67,8 +86,23 @@ def render_code(code: str, lang: str, _attrs: str) -> str:
     return f"<pre><code>{highlight(code, lexer, HtmlFormatter(nowrap=True))}</code></pre>"
 
 
+# Tên hàm cần khoảng cách hai bên; latex2mathml xuất chúng như biến thường.
+FUNCTION_NAMES = ("sin|cos|tan|arcsin|arccos|arctan|ln|log|exp|Exp|Log|atan2|diag|tr|rank|softmax|clamp|round|"
+                  "Var|Cov|argmin|argmax")
+
+
 def render_math(content: str, options: dict) -> str:
-    return latex_to_mathml(content, display="block" if options["display_mode"] else "inline")
+    mathml = latex_to_mathml(content, display="block" if options["display_mode"] else "inline")
+    # Dấu | và ‖ mặc định co giãn theo từng phía nên hai bên lệch cỡ nhau.
+    mathml = re.sub(r"<mo[^>]*>(&#x02016;|&#x0007C;)</mo>",
+                    r'<mo stretchy="false" lspace="0.05em" rspace="0.05em">\1</mo>', mathml)
+    # Dấu phẩy thập phân viết {,}: gộp thành một số để không bị chèn khoảng trắng.
+    mathml = re.sub(r"<mn>(\d+)</mn><mrow><mo>&#x0002C;</mo></mrow><mn>(\d+)</mn>", r"<mn>\1,\2</mn>", mathml)
+    # Dấu trừ một ngôi (sau dấu =, ngoặc mở, dấu phẩy hoặc ở đầu) không có khoảng cách.
+    mathml = re.sub(r"((?:&#x0003D;|&#x00028;|&#x0002C;|\[)</mo>|<math[^>]*><mrow>)<mo>&#x02212;</mo>",
+                    r'\1<mo form="prefix" lspace="0" rspace="0">&#x02212;</mo>', mathml)
+    return re.sub(rf"<m([io])[^>]*>({FUNCTION_NAMES})</m\1>",
+                  r'<mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">\2</mo>', mathml)
 
 
 def make_parser() -> MarkdownIt:
@@ -90,6 +124,10 @@ def git_markdown(repo: Path) -> list[PurePosixPath]:
 
 def plan(repo: Path) -> dict[PurePosixPath, PurePosixPath]:
     """Trả về {tệp nguồn: đường dẫn đầu ra không có phần mở rộng}, tính từ gốc repo."""
+    if repo == ROOT:
+        # Đọc thẳng từ đĩa để xuất được cả cheatsheet chưa commit.
+        return {PurePosixPath(CHEATSHEETS, p.name): PurePosixPath(CHEATSHEETS, "export", p.stem)
+                for p in (ROOT / CHEATSHEETS).glob("*.md")}
     result = {}
     embedded = repo.name.startswith("embedded-")
     for src in git_markdown(repo):
@@ -126,6 +164,11 @@ def rewrite_links(tokens, repo: Path, src: PurePosixPath, out: PurePosixPath,
             continue
         path, _, fragment = href.partition("#")
         target = PurePosixPath(os.path.normpath((src.parent / unquote(path)).as_posix()).replace("\\", "/"))
+        if attr == "src" and repo == ROOT and target.suffix == ".svg":
+            # Nhúng hình để tệp HTML dùng độc lập được.
+            data = base64.b64encode((repo / target).read_bytes()).decode("ascii")
+            token.attrSet(attr, f"data:image/svg+xml;base64,{data}")
+            continue
         if target in mapping:
             dest = mapping[target].as_posix() + ".html"
         else:
@@ -166,13 +209,14 @@ def build_page(md: MarkdownIt, repo: Path, src: PurePosixPath, out: PurePosixPat
                   "mermaid.run().finally(()=>document.body.dataset.ready='1');</script>")
         script_policy = "'unsafe-inline'"
 
+    css = CSS + CHEATSHEET_CSS if repo == ROOT else CSS
     # CSP chặn mọi tài nguyên từ xa (một số bài bảo mật có URL mẫu độc hại).
     csp = (f"default-src 'none'; style-src 'unsafe-inline'; script-src {script_policy}; "
            "img-src data: 'self' file:")
     return (f'<!DOCTYPE html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n{MARKER}\n'
             f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f"<title>{html.escape(title)}</title>\n<style>{CSS}</style>\n</head>\n"
+            f"<title>{html.escape(title)}</title>\n<style>{css}</style>\n</head>\n"
             f"<body>\n{body}{script}\n</body>\n</html>\n")
 
 
@@ -180,7 +224,9 @@ def remove_stale(repo: Path, mapping: dict) -> int:
     """Xóa đầu ra do script này tạo mà tệp nguồn không còn."""
     expected = {repo / (out.as_posix() + ".html") for out in mapping.values()}
     removed = 0
-    for page in repo.glob("**/export/**/*.html"):
+    # Repo mục lục chứa các repo giáo trình bên trong: chỉ được dọn trong cheatsheets/.
+    base = repo / CHEATSHEETS if repo == ROOT else repo
+    for page in base.glob("**/export/**/*.html"):
         if page not in expected and MARKER in page.read_text(encoding="utf-8")[:500]:
             page.with_suffix(".pdf").unlink(missing_ok=True)
             page.unlink()
@@ -225,20 +271,22 @@ def export_repo(repo: Path, browser_page) -> tuple[int, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("repos", nargs="*", help="một phần tên repo; bỏ trống = tất cả")
+    parser.add_argument("repos", nargs="*", help="một phần tên repo, hoặc cheatsheets; bỏ trống = tất cả")
     parser.add_argument("--no-pdf", action="store_true", help="chỉ tạo HTML")
     args = parser.parse_args()
 
     repos = sorted(p for p in ROOT.glob("*-master-curriculum") if (p / ".git").exists())
     if args.repos:
-        repos = [r for r in repos if any(name in r.name for name in args.repos)]
+        repos = [r for r in repos if any(name in r.name for name in args.repos if name != CHEATSHEETS)]
+    if (not args.repos or CHEATSHEETS in args.repos) and (ROOT / CHEATSHEETS).is_dir():
+        repos.append(ROOT)
     if not repos:
         sys.exit("Không tìm thấy repo giáo trình nào.")
 
     def run(browser_page) -> int:
         all_failures = []
         for repo in repos:
-            print(repo.name, flush=True)
+            print(CHEATSHEETS if repo == ROOT else repo.name, flush=True)
             count, failures = export_repo(repo, browser_page)
             print(f"  {count} tệp, {len(failures)} lỗi", flush=True)
             all_failures += failures

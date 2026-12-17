@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Không gian tiếp tuyến và ánh xạ mũ</title>
+<rect width="660" height="270" fill="#fff"/>
+<path d="M565.6 232.8 L562.4 226.9 L558.9 221.0 L555.3 215.2 L551.5 209.5 L547.5 204.0 L543.3 198.5 L539.0 193.1 L534.4 187.9 L529.7 182.7 L524.9 177.7 L519.8 172.8 L514.7 168.1 L509.3 163.5 L503.8 159.0 L498.2 154.6 L492.5 150.4 L486.6 146.4 L480.5 142.5 L474.4 138.7 L468.1 135.1 L461.7 131.7 L455.2 128.4 L448.7 125.3 L442.0 122.4 L435.2 119.7 L428.3 117.1 L421.3 114.7 L414.3 112.4 L407.2 110.4 L400.1 108.5 L392.8 106.8 L385.6 105.3 L378.3 104.0 L370.9 102.9 L363.5 101.9 L356.1 101.2 L348.7 100.6 L341.2 100.2 L333.7 100.0 L326.3 100.0 L318.8 100.2 L311.3 100.6 L303.9 101.2 L296.5 101.9 L289.1 102.9 L281.7 104.0 L274.4 105.3 L267.2 106.8 L259.9 108.5 L252.8 110.4 L245.7 112.4 L238.7 114.7 L231.7 117.1 L224.8 119.7 L218.0 122.4 L211.3 125.3 L204.8 128.4 L198.3 131.7 L191.9 135.1 L185.6 138.7 L179.5 142.5 L173.4 146.4 L167.5 150.4 L161.8 154.6 L156.2 159.0 L150.7 163.5 L145.3 168.1 L140.2 172.8 L135.1 177.7 L130.3 182.7 L125.6 187.9 L121.0 193.1 L116.7 198.5 L112.5 204.0 L108.5 209.5 L104.7 215.2 L101.1 221.0 L97.6 226.9 L94.4 232.8" fill="none" stroke="#257de0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="60.0" y="260.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>đa tạp SO(3)</tspan></text>
+<path d="M110.0 100.0 L580.0 100.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>không gian tiếp tuyến so(3) ≅ R³ tại R</tspan></text>
+<circle cx="330.0" cy="100.0" r="6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<text x="330.0" y="124.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R</tspan></text>
+<path d="M330.0 100.0 L482.0 100.0" fill="none" stroke="#f47230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M490.0 100.0 L482.0 103.6 L482.0 96.4 Z" fill="#f47230" stroke="#f47230" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="425.0" y="88.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>δ</tspan></text>
+<circle cx="481.1" cy="142.8" r="6" fill="#00b894" stroke="#fff" stroke-width="1.5"/>
+<text x="469.1" y="166.8" font-size="14" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>R ⊞ δ = R Exp(δ)</tspan></text>
+<path d="M492.0 104.0 L486.1 127.1" fill="none" stroke="#666666" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M484.1 134.8 L482.6 126.2 L489.5 128.0 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500.0" y="125.0" font-size="13" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Exp</tspan></text>
+<text x="330.0" y="215.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Cộng trực tiếp R + δ sẽ rời khỏi đa tạp:</tspan></text>
+<text x="330.0" y="233.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>tối ưu trong không gian tiếp tuyến rồi đưa về bằng Exp.</tspan></text>
+</svg>

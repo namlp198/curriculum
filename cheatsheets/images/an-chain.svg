@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" width="760" height="120" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Chuỗi thu thập tín hiệu</title>
+<rect width="760" height="120" fill="#fff"/>
+<rect x="15.0" y="18.0" width="100.0" height="54.0" rx="6" fill="#cce3fd" stroke="#257de0" stroke-width="1.4"/>
+<text x="65.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Cảm biến</tspan></text>
+<text x="65.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>mV, mA</tspan></text>
+<rect x="150.0" y="18.0" width="110.0" height="54.0" rx="6" fill="#cce3fd" stroke="#257de0" stroke-width="1.4"/>
+<text x="205.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Khuếch đại</tspan></text>
+<text x="205.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>đặt thang đo</tspan></text>
+<path d="M115.0 45.0 L142.0 45.0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150.0 45.0 L142.0 48.6 L142.0 41.4 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="295.0" y="18.0" width="110.0" height="54.0" rx="6" fill="#cce3fd" stroke="#257de0" stroke-width="1.4"/>
+<text x="350.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Lọc chống</tspan></text>
+<text x="350.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>chồng phổ</tspan></text>
+<path d="M260.0 45.0 L287.0 45.0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M295.0 45.0 L287.0 48.6 L287.0 41.4 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="445.0" y="18.0" width="90.0" height="54.0" rx="6" fill="#fde0d1" stroke="#f47230" stroke-width="1.4"/>
+<text x="490.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>ADC</tspan></text>
+<text x="490.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>f</tspan><tspan font-size="0.74em" dy="0.378em">s</tspan><tspan dy="-0.280em">, N bit</tspan></text>
+<path d="M405.0 45.0 L437.0 45.0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M445.0 45.0 L437.0 48.6 L437.0 41.4 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="570.0" y="18.0" width="90.0" height="54.0" rx="6" fill="#fde0d1" stroke="#f47230" stroke-width="1.4"/>
+<text x="615.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Lọc số,</tspan></text>
+<text x="615.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>giảm mẫu</tspan></text>
+<path d="M535.0 45.0 L562.0 45.0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M570.0 45.0 L562.0 48.6 L562.0 41.4 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="686.0" y="18.0" width="64.0" height="54.0" rx="6" fill="#fde0d1" stroke="#f47230" stroke-width="1.4"/>
+<text x="718.0" y="41.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Ứng</tspan></text>
+<text x="718.0" y="57.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>dụng</tspan></text>
+<path d="M660.0 45.0 L678.0 45.0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M686.0 45.0 L678.0 48.6 L678.0 41.4 Z" fill="#666666" stroke="#666666" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210.0" y="102.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>miền tương tự</tspan></text>
+<text x="605.0" y="102.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>miền số</tspan></text>
+<path d="M424.0 8.0 L424.0 110.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+</svg>

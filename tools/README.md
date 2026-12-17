@@ -1,6 +1,8 @@
-# Xuất lessons và labs sang HTML, PDF
+# Xuất lessons, labs và cheatsheets sang HTML, PDF
 
 `export_docs.py` đọc các tệp `.md` đã được Git theo dõi của từng giáo trình và ghi ra `<module>/export/`.
+
+Cheatsheets của repo này được xuất vào `cheatsheets/export/`; hình được nhúng sẵn trong tệp HTML. Hình SVG do `cheatsheet_figures.py` sinh ra (chỉ dùng thư viện chuẩn, vẽ bằng `svgplot.py`).
 
 Giáo trình Embedded không có thư mục `lessons/`: tệp module lý thuyết được xuất vào `export/` của thư mục phần, còn lab vào `labs/module-XX/export/`.
 
@@ -26,4 +28,4 @@ npm install --prefix .venv\mermaid --ignore-scripts mermaid@11
 .venv\Scripts\python tools\export_docs.py
 ```
 
-Thêm một phần tên repo để chỉ xuất repo đó (ví dụ `slam`), hoặc `--no-pdf` để chỉ tạo HTML. Chạy lại sau khi sửa bài; đầu ra không tự cập nhật.
+Thêm một phần tên repo để chỉ xuất repo đó (ví dụ `slam`), `cheatsheets` để chỉ xuất cheatsheets, hoặc `--no-pdf` để chỉ tạo HTML. Chạy lại sau khi sửa bài; đầu ra không tự cập nhật.

@@ -1,0 +1,44 @@
+# Cheatsheets – kiến thức nền cho 5 giáo trình
+
+12 bản tóm tắt để tra cứu nhanh: công thức, hình minh họa, ví dụ số, lỗi hay gặp và nguồn tài liệu. Chúng không thay cho bài học trong từng giáo trình.
+
+| # | Môn | Nội dung chính | HTML | PDF |
+|---|---|---|---|---|
+| 01 | [Đại số tuyến tính](01-dai-so-tuyen-tinh.md) | Trị riêng, SVD, bình phương tối thiểu, số điều kiện | [HTML](export/01-dai-so-tuyen-tinh.html) | [PDF](export/01-dai-so-tuyen-tinh.pdf) |
+| 02 | [Giải tích](02-giai-tich.md) | Đạo hàm, Taylor, gradient, Jacobian, phương trình vi phân | [HTML](export/02-giai-tich.html) | [PDF](export/02-giai-tich.pdf) |
+| 03 | [Xác suất thống kê](03-xac-suat-thong-ke.md) | Bayes, phân phối, hiệp phương sai, khoảng tin cậy | [HTML](export/03-xac-suat-thong-ke.html) | [PDF](export/03-xac-suat-thong-ke.pdf) |
+| 04 | [Tối ưu và phương pháp số](04-toi-uu-phuong-phap-so.md) | Gradient descent, Gauss–Newton, LM, RANSAC, dấu phẩy động | [HTML](export/04-toi-uu-phuong-phap-so.html) | [PDF](export/04-toi-uu-phuong-phap-so.pdf) |
+| 05 | [Mạch điện và xử lý tín hiệu tương tự](05-mach-dien-tin-hieu-tuong-tu.md) | RC, Laplace, op-amp, bộ lọc, nhiễu, ADC, MOSFET | [HTML](export/05-mach-dien-tin-hieu-tuong-tu.html) | [PDF](export/05-mach-dien-tin-hieu-tuong-tu.pdf) |
+| 06 | [Xử lý tín hiệu số](06-xu-ly-tin-hieu-so.md) | Lấy mẫu, FFT, cửa sổ, biến đổi Z, FIR, IIR, fixed-point | [HTML](export/06-xu-ly-tin-hieu-so.html) | [PDF](export/06-xu-ly-tin-hieu-so.pdf) |
+| 07 | [Điều khiển tự động](07-dieu-khien-tu-dong.md) | Đáp ứng thời gian, ổn định, PID, không gian trạng thái | [HTML](export/07-dieu-khien-tu-dong.html) | [PDF](export/07-dieu-khien-tu-dong.pdf) |
+| 08 | [Hình học 3D, phép quay và camera](08-hinh-hoc-3d.md) | SE(3), quaternion, nhóm Lie, camera, epipolar | [HTML](export/08-hinh-hoc-3d.html) | [PDF](export/08-hinh-hoc-3d.pdf) |
+| 09 | [Ước lượng trạng thái](09-uoc-luong-trang-thai.md) | Kalman, EKF, particle filter, factor graph, NIS/NEES | [HTML](export/09-uoc-luong-trang-thai.html) | [PDF](export/09-uoc-luong-trang-thai.pdf) |
+| 10 | [Học máy và mạng nơ-ron](10-hoc-may.md) | Hàm mất mát, lan truyền ngược, CNN, attention, chỉ số đánh giá | [HTML](export/10-hoc-may.html) | [PDF](export/10-hoc-may.pdf) |
+| 11 | [Toán rời rạc và thuật toán](11-toan-roi-rac-thuat-toan.md) | Bit, độ phức tạp, đồ thị, A*, CRC, lập lịch | [HTML](export/11-toan-roi-rac-thuat-toan.html) | [PDF](export/11-toan-roi-rac-thuat-toan.pdf) |
+| 12 | [Thông tin, truyền thông và mạng](12-thong-tin-truyen-thong-mang.md) | Entropy, Shannon, dB, link budget, hàng đợi, subnet | [HTML](export/12-thong-tin-truyen-thong-mang.html) | [PDF](export/12-thong-tin-truyen-thong-mang.pdf) |
+
+## Cần môn nào cho giáo trình nào
+
+● cần trước khi học · ○ hữu ích khi gặp
+
+| Giáo trình | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AI Engineering | ● | ● | ● | ○ | | | | | | ● | ○ | ○ |
+| Computer Vision | ● | ● | ● | ● | ○ | ● | ○ | ● | ● | ● | ○ | |
+| Embedded Systems | | ○ | ○ | | ● | ● | ● | | | | ● | ○ |
+| Network Infrastructure | | | ○ | | ○ | | | | | | ● | ● |
+| SLAM & Nav2 | ● | ● | ● | ● | | ○ | ○ | ● | ● | | ○ | |
+
+## Sửa và xuất lại
+
+Sửa tệp `.md` (hoặc `tools/cheatsheet_figures.py` cho hình), rồi chạy từ thư mục gốc của repo. Cài đặt một lần: xem [tools/README.md](../tools/README.md).
+
+```powershell
+.venv\Scripts\python tools\cheatsheet_figures.py
+```
+
+```powershell
+.venv\Scripts\python tools\export_docs.py cheatsheets
+```
+
+Các đường cong trong hình được tính từ công thức; dữ liệu ngẫu nhiên được ghi rõ là mô phỏng và dùng seed cố định.

@@ -114,12 +114,13 @@ def rewrite_links(tokens, repo: Path, src: PurePosixPath, out: PurePosixPath,
     for token in tokens:
         if token.children:
             rewrite_links(token.children, repo, src, out, mapping, for_pdf)
-        if token.type != "link_open":
+        attr = {"link_open": "href", "image": "src"}.get(token.type)
+        if attr is None:
             continue
-        href = token.attrGet("href") or ""
+        href = token.attrGet(attr) or ""
         if re.match(r"^([a-z][a-z0-9+.-]*:|#|//)", href, re.I):
             continue
-        if for_pdf:
+        if for_pdf and attr == "href":
             # Liên kết tương đối trong PDF sẽ thành đường dẫn file:// của máy xuất: bỏ đi.
             token.attrs.pop("href", None)
             continue
@@ -130,7 +131,7 @@ def rewrite_links(tokens, repo: Path, src: PurePosixPath, out: PurePosixPath,
         else:
             dest = target.as_posix()
         relative = os.path.relpath(repo / dest, (repo / out).parent).replace("\\", "/")
-        token.attrSet("href", quote(relative) + (f"#{fragment}" if fragment else ""))
+        token.attrSet(attr, quote(relative) + (f"#{fragment}" if fragment else ""))
 
 
 def add_heading_ids(tokens) -> None:

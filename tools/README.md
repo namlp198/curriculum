@@ -1,0 +1,29 @@
+# Xuất lessons và labs sang HTML, PDF
+
+`export_docs.py` đọc các tệp `.md` đã được Git theo dõi của từng giáo trình và ghi ra `<module>/export/`.
+
+Giáo trình Embedded không có thư mục `lessons/`: tệp module lý thuyết được xuất vào `export/` của thư mục phần, còn lab vào `labs/module-XX/export/`.
+
+## Cài đặt một lần
+
+Chạy từ thư mục gốc của repo mục lục. Cần Python ≥ 3.11, Node.js và Microsoft Edge.
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r tools\requirements.txt
+```
+
+```powershell
+npm install --prefix .venv\mermaid --ignore-scripts mermaid@11
+```
+
+## Chạy
+
+```powershell
+.venv\Scripts\python tools\export_docs.py
+```
+
+Thêm một phần tên repo để chỉ xuất repo đó (ví dụ `slam`), hoặc `--no-pdf` để chỉ tạo HTML. Chạy lại sau khi sửa bài; đầu ra không tự cập nhật.

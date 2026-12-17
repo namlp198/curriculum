@@ -1,0 +1,5 @@
+latex2mathml
+markdown-it-py
+mdit-py-plugins
+playwright
+Pygments

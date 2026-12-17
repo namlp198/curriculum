@@ -3,3 +3,5 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/tools/
+__pycache__/

@@ -11,7 +11,7 @@ import math
 import random
 from pathlib import Path
 
-from svgplot import (AQUA, AQUA_L, AXIS, BLUE, BLUE_L, GRAY_L, INK, MUTED, ORANGE, ORANGE_L, RED,
+from svgplot import (AQUA, AQUA_L, AXIS, BLUE, BLUE_L, GRAY_L, GRID, INK, MUTED, ORANGE, ORANGE_L, RED,
                      YELLOW, Fig, linspace, logspace)
 
 OUT = Path(__file__).resolve().parent.parent / "cheatsheets" / "images"
@@ -1097,6 +1097,403 @@ def co_linkbudget():
         f.text(a.px(i), 254, t, 12, anchor="middle")
     rx = levels[-1][1]
     f.text(375, 286, f"50 m, 5500 MHz, tầm nhìn thẳng. Dự phòng fading = {vi(rx, 1)} − (−70) = {vi(rx + 70, 1)} dB", 12, MUTED, "middle")
+    return f
+
+
+# ---------------------------------------------------------------- 13 LLM và RAG
+
+@figure
+def llm_kvcache():
+    f = Fig(700, 290, "Bộ nhớ KV cache theo độ dài ngữ cảnh")
+    gib = lambda t, b=1: t * b / 8  # t nghìn token (1k = 1024), 128 KiB mỗi token
+    a = f.axes(60, 25, 440, 215, (0, 128), (0, 36), "", "độ dài ngữ cảnh (k token, 1k = 1024)", "GiB", range(0, 129, 32), range(0, 37, 8),
+               xfmt=lambda v: f"{v:g}k" if v else "0")
+    a.fn(gib, BLUE)
+    a.fn(lambda t: gib(t, 2), ORANGE)
+    w = 16e9 / 2 ** 30
+    a.hline(w, INK, "6 4", 1.6)
+    a.text(2, w, f"trọng số 8B fp16 ≈ {vi(w, 1)} GiB", 12, dy=-7)
+    a.dots([8, 128], [1, 16], INK)
+    a.text(8, 1, "8k: 1 GiB", dx=8, dy=-6)
+    a.text(128, 16, "128k: 16 GiB", anchor="end", dx=-10, dy=-4)
+    f.legend(520, 60, [(BLUE, "KV cache, 1 chuỗi"), (ORANGE, "KV cache, 2 chuỗi")], 24)
+    f.text(520, 125, "32 tầng × 8 đầu KV × 128", 12, MUTED)
+    f.text(520, 143, "× 2 (K và V) × 2 byte", 12, MUTED)
+    f.text(520, 161, "= 128 KiB mỗi token", 12, MUTED)
+    f.text(520, 195, "Từ khoảng 120k token, KV cache", 12, MUTED)
+    f.text(520, 213, "của một chuỗi lớn hơn trọng số.", 12, MUTED)
+    return f
+
+
+@figure
+def llm_temperature():
+    f = Fig(740, 285, "Softmax với ba nhiệt độ trên cùng bộ logit")
+    z = [3.0, 2.2, 1.5, 1.0, 0.3, -0.5]
+    for i, tau in enumerate((.5, 1.0, 2.0)):
+        e = [math.exp(v / tau) for v in z]
+        p = [v / sum(e) for v in e]
+        a = f.axes(45 + 240 * i, 40, 190, 165, (-.6, 5.6), (0, .9), f"τ = {vi(tau)}", "token (xếp theo logit)", "xác suất" if i == 0 else "",
+                   range(6), (0, .3, .6, .9) if i == 0 else (), xfmt=lambda v: str(int(v) + 1), yfmt=vi)
+        a.bars(range(6), p, .7, [BLUE, ORANGE, YELLOW][i])
+        a.text(0, p[0], vi(p[0], 2), 12, anchor="middle", dy=-6, bold=True)
+    f.text(370, 276, "logit = 3,0; 2,2; 1,5; 1,0; 0,3; −0,5. Chia logit cho τ rồi lấy softmax.", 12, MUTED, "middle")
+    return f
+
+
+@figure
+def llm_rag():
+    f = Fig(760, 250, "Luồng RAG với truy hồi lai")
+    f.text(20, 24, "Ngoại tuyến", 12, MUTED, bold=True)
+    for x, t in ((85, "Tài liệu"), (235, "Phân tích|và chia đoạn"), (395, "Embedding|+ chỉ mục BM25"), (560, "Kho vector|và chỉ mục"),):
+        f.box(x, 62, 120 if x != 395 else 140, 46, t, GRAY_L, AXIS)
+    for x1, x2 in ((145, 175), (295, 325), (465, 500)):
+        f.arrow(x1, 62, x2, 62, MUTED, 1.4)
+    f.text(20, 122, "Mỗi câu hỏi", 12, MUTED, bold=True)
+    y1, y2, ym = 150, 210, 180
+    f.box(70, ym, 90, 44, "Câu hỏi")
+    f.box(200, y1, 100, 36, "BM25", ORANGE_L, ORANGE)
+    f.box(200, y2, 100, 36, "Vector", ORANGE_L, ORANGE)
+    f.box(330, ym, 80, 44, "RRF", AQUA_L, AQUA)
+    f.box(455, ym, 120, 44, "Rerank|cross-encoder", AQUA_L, AQUA)
+    f.box(590, ym, 90, 44, "LLM")
+    f.box(705, ym, 90, 44, "Trả lời|+ trích dẫn")
+    for yy in (y1, y2):
+        f.arrow(115, ym, 148, yy, INK, 1.4)
+        f.arrow(250, yy, 288, ym, INK, 1.4)
+    for x1, x2 in ((370, 393), (515, 543), (635, 658)):
+        f.arrow(x1, ym, x2, ym, INK, 1.4)
+    f.path([(560, 85), (560, 105), (200, 105), (200, 130)], MUTED, 1.2, "4 3")
+    f.text(380, 99, "top 50–100 mỗi nhánh", 11, MUTED, "middle")
+    f.text(455, 222, "giữ top 5–10", 11, MUTED, "middle")
+    return f
+
+
+# ---------------------------------------------------------------- 14 Vi điều khiển và RTOS
+
+@figure
+def mc_pwm():
+    f = Fig(700, 270, "PWM căn cạnh: bộ đếm và ngưỡng CCR")
+    arr, ccr = 100, 35
+    a = f.axes(70, 25, 560, 130, (0, 3), (0, 115), "", "", "CNT", (), (0, ccr, arr), yfmt=lambda v: {0: "0", ccr: "CCR", arr: "ARR"}[v])
+    xs, ys = [], []
+    for k in range(3):
+        xs += [k, k + 1, k + 1]
+        ys += [0, arr, 0]
+    a.line(xs, ys, BLUE, 2)
+    a.hline(ccr, ORANGE, "6 4", 1.6)
+    b = f.axes(70, 180, 560, 50, (0, 3), (-.2, 1.3), "", "thời gian (chu kỳ PWM)", "ra", range(4), ())
+    ox, oy = [], []
+    for k in range(3):
+        d = k + ccr / arr
+        ox += [k, k, d, d]
+        oy += [0, 1, 1, 0]
+    ox.append(3)
+    oy.append(0)
+    b.line(ox, oy, INK, 2)
+    b.text(.175, 1, "duty = CCR/(ARR+1)", 12, anchor="start", dy=-6)
+    f.text(640, 70, "update", 11, MUTED)
+    f.text(640, 84, "event", 11, MUTED)
+    return f
+
+
+@figure
+def mc_uart():
+    f = Fig(720, 190, "Khung UART 8N1 truyền ký tự 'A' (0x41), bit thấp trước")
+    bits = [("nghỉ", 1), ("start", 0)] + [(f"D{i}", (0x41 >> i) & 1) for i in range(8)] + [("stop", 1), ("nghỉ", 1)]
+    x0, w, hi, lo = 30, 55, 60, 120
+    pts = []
+    for i, (name, v) in enumerate(bits):
+        y = hi if v else lo
+        pts += [(x0 + i * w, y), (x0 + (i + 1) * w, y)]
+        if 0 < i < len(bits) - 1:
+            f.rect(x0 + i * w, 45, w, 90, BLUE_L if name.startswith("D") else ORANGE_L if name == "start" else AQUA_L, "none", 0)
+        f.text(x0 + (i + .5) * w, 155, name, 12, anchor="middle")
+        if name.startswith("D"):
+            f.text(x0 + (i + .5) * w, 40, str(v), 12, MUTED, "middle")
+        f.path([(x0 + i * w, 45), (x0 + i * w, 135)], GRAY_L, 1)
+    f.path(pts, INK, 2.2)
+    f.text(x0 + 6.5 * w, 180, "10 bit cho mỗi byte: 115200 baud = 11520 byte/s; bộ thu lấy mẫu ở giữa mỗi bit", 12, MUTED, "middle")
+    return f
+
+
+@figure
+def mc_inversion():
+    f = Fig(740, 330, "Đảo ưu tiên, không và có kế thừa ưu tiên")
+    rows = {"H": 0, "M": 1, "L": 2}
+    cols = {"H": BLUE, "M": YELLOW, "L": AQUA}
+    cases = [("Không kế thừa: H chờ 6 đơn vị", [("L", 0, 1, 0), ("L", 1, 2, 1), ("H", 2, 3, 0), ("L", 3, 4, 1), ("M", 4, 8, 0), ("L", 8, 9, 1),
+                                               ("H", 9, 11, 1), ("L", 11, 12, 0)], (3, 9)),
+             ("Kế thừa ưu tiên: H chờ 2 đơn vị", [("L", 0, 1, 0), ("L", 1, 2, 1), ("H", 2, 3, 0), ("L", 3, 5, 1), ("H", 5, 7, 1), ("M", 7, 11, 0),
+                                                  ("L", 11, 12, 0)], (3, 5))]
+    x0, sc = 60, 52
+    for k, (title, segs, wait) in enumerate(cases):
+        y0 = 40 + 140 * k
+        f.text(x0, y0 - 10, title, 13, bold=True)
+        for name, r in rows.items():
+            y = y0 + r * 28
+            f.text(x0 - 10, y + 17, name, 13, anchor="end", bold=True)
+            f.path([(x0, y + 24), (x0 + 12 * sc, y + 24)], GRID, 1)
+        for name, a, b, crit in segs:
+            y = y0 + rows[name] * 28
+            f.rect(x0 + a * sc, y + 4, (b - a) * sc - 1, 20, ORANGE if crit else cols[name], "none", 0, 2)
+        f.path([(x0 + wait[0] * sc, y0 + 14), (x0 + wait[1] * sc, y0 + 14)], RED, 2, "5 4")
+        f.text(x0 + (wait[0] + wait[1]) / 2 * sc, y0 + 2, "H bị chặn", 11, RED, "middle")
+        if k == 1:
+            f.text(x0 + 4 * sc, y0 + 2 * 28 + 38, "L chạy với ưu tiên của H", 11, MUTED, "middle")
+    for i in range(13):
+        f.text(x0 + i * sc, 310, str(i), 11, MUTED, "middle")
+    f.rect(560, 18, 14, 14, ORANGE)
+    f.text(580, 30, "giữ mutex (đoạn găng)", 12)
+    return f
+
+
+# ---------------------------------------------------------------- 15 Giao thức mạng
+
+@figure
+def np_encap():
+    f = Fig(760, 210, "Một gói TCP/IPv4 đầy MTU trên Ethernet")
+    segs = [("Preamble|+SFD", 8, GRAY_L, AXIS, 70), ("Ethernet|header", 14, BLUE_L, BLUE, 80), ("IPv4", 20, ORANGE_L, ORANGE, 70),
+            ("TCP", 20, AQUA_L, AQUA, 70), ("Dữ liệu (MSS)", 1460, "#ffffff", INK, 260), ("FCS", 4, BLUE_L, BLUE, 50), ("IFG", 12, GRAY_L, AXIS, 60)]
+    x, y = 20, 70
+    pos = []
+    for name, n, fill, c, w in segs:
+        f.box(x + w / 2, y, w - 2, 50, name, fill, c, 12)
+        f.text(x + w / 2, y + 42, f"{n} B", 12, MUTED, "middle")
+        pos.append((x, x + w))
+        x += w
+    for (a, b), t, yy in (((pos[1][0], pos[5][1]), "khung Ethernet: 1518 B (64–1518)", 140), ((pos[2][0], pos[4][1]), "gói IP = MTU 1500 B", 165),
+                         ((pos[3][0], pos[4][1]), "đoạn TCP", 190)):
+        f.path([(a + 1, yy - 12), (a + 1, yy - 6), (b - 1, yy - 6), (b - 1, yy - 12)], INK, 1.2)
+        f.text((a + b) / 2, yy + 8, t, 12, anchor="middle")
+    f.text(20, 26, "Trên dây: 8 + 1518 + 12 = 1538 B cho 1460 B dữ liệu → hiệu suất tối đa 94,9%", 13, bold=True)
+    return f
+
+
+@figure
+def np_tcp():
+    f = Fig(680, 360, "Vòng đời một kết nối TCP")
+    cx, sx = 210, 520
+    f.text(cx, 24, "Client", 13, anchor="middle", bold=True)
+    f.text(sx, 24, "Server", 13, anchor="middle", bold=True)
+    f.path([(cx, 34), (cx, 340)], AXIS, 1.4)
+    f.path([(sx, 34), (sx, 340)], AXIS, 1.4)
+    msgs = [(45, True, "SYN", BLUE), (75, False, "SYN-ACK", BLUE), (105, True, "ACK (+ dữ liệu)", BLUE), (145, True, "dữ liệu", INK),
+            (175, False, "ACK, dữ liệu", INK), (220, True, "FIN", ORANGE), (250, False, "ACK", ORANGE), (275, False, "FIN", ORANGE), (305, True, "ACK", ORANGE)]
+    for y, right, t, c in msgs:
+        a, b = (cx, sx) if right else (sx, cx)
+        f.arrow(a, y, b, y + 22, c, 1.6)
+        f.text((cx + sx) / 2, y + 8, t, 12, c, "middle")
+    f.path([(30, 45), (36, 45), (36, 97), (30, 97)], MUTED, 1.2)
+    f.text(42, 75, "1 RTT", 12, MUTED)
+    for y, t in ((40, "SYN_SENT"), (110, "ESTABLISHED"), (225, "FIN_WAIT"), (325, "TIME_WAIT (2 MSL)")):
+        f.text(cx - 8, y + 12 if y > 40 else y + 16, t, 10.5, MUTED, "end")
+    for y, t in ((80, "SYN_RCVD"), (255, "CLOSE_WAIT"), (295, "LAST_ACK")):
+        f.text(sx + 8, y + 12, t, 10.5, MUTED)
+    return f
+
+
+@figure
+def np_cwnd():
+    f = Fig(720, 290, "Cửa sổ tắc nghẽn TCP Reno (mô phỏng)")
+    cap, cwnd, ss = 80, 10.0, 64.0
+    xs, ys, losses, to = [], [], [], None
+    for t in range(61):
+        xs.append(t)
+        ys.append(cwnd)
+        if t == 44:
+            to = (t, cwnd)
+            ss, cwnd = cwnd / 2, 1.0
+        elif cwnd >= cap:
+            losses.append((t, cwnd))
+            ss = cwnd = cwnd / 2
+        elif cwnd < ss:
+            cwnd = min(cwnd * 2, ss)
+        else:
+            cwnd += 1
+    a = f.axes(60, 25, 460, 215, (0, 60), (0, 90), "", "thời gian (RTT)", "cwnd (MSS)", range(0, 61, 10), range(0, 91, 20))
+    a.hline(cap, RED, "6 4", 1.4)
+    a.text(1, cap, "dung lượng đường + bộ đệm", 11, RED, dy=-6)
+    sx, sy = [], []
+    for i in range(len(xs) - 1):
+        sx += [xs[i], xs[i + 1]]
+        sy += [ys[i], ys[i]]
+    a.line(sx, sy, BLUE, 2.2)
+    a.dots([p[0] for p in losses], [p[1] for p in losses], ORANGE, 4.5)
+    a.dots([to[0]], [to[1]], RED, 4.5)
+    a.text(5, 22, "slow start", 12, dx=4)
+    f.circle(545, 70, 4.5, "#fff", ORANGE, 1.2)
+    f.text(557, 74, "3 ACK trùng: cwnd ÷ 2", 12)
+    f.circle(545, 96, 4.5, "#fff", RED, 1.2)
+    f.text(557, 100, "hết RTO: cwnd = 1,", 12)
+    f.text(557, 118, "slow start lại", 12)
+    f.text(545, 155, "Răng cưa AIMD: thông lượng", 12, MUTED)
+    f.text(545, 173, "trung bình ≈ 3/4 đỉnh.", 12, MUTED)
+    return f
+
+
+# ---------------------------------------------------------------- 16 Bản đồ và lập kế hoạch robot
+
+@figure
+def rb_logodds():
+    f = Fig(720, 280, "Xác suất chiếm của một ô: 8 lần trúng rồi 12 lần trượt")
+    lo, lf = math.log(.7 / .3), math.log(.4 / .6)
+    seq = [lo] * 8 + [lf] * 12
+    a = f.axes(60, 30, 450, 200, (0, 20), (0, 1), "", "số lần quan sát", "p(chiếm)", range(0, 21, 4), (0, .25, .5, .75, 1), xfmt=lambda v: f"{v:g}", yfmt=vi)
+    for clamp, c in ((None, ORANGE), (3.5, BLUE)):
+        l, ps = 0.0, [.5]
+        for d in seq:
+            l += d
+            if clamp:
+                l = max(-2.0, min(clamp, l))
+            ps.append(1 / (1 + math.exp(-l)))
+        a.line(list(range(21)), ps, c, 2.2)
+        a.dots(list(range(21)), ps, c, 3)
+    a.hline(.5, MUTED)
+    a.vline(8, AXIS)
+    a.text(4, .08, "trúng", 12, MUTED, "middle")
+    a.text(14, .08, "trượt (vật đã đi)", 12, MUTED, "middle")
+    f.legend(530, 70, [(ORANGE, "không kẹp"), (BLUE, "kẹp l ∈ [−2; 3,5]")], 24)
+    f.text(530, 135, "Không kẹp: l lên 6,78 nên cần", 12, MUTED)
+    f.text(530, 153, "17 lần trượt mới về dưới 0,5.", 12, MUTED)
+    f.text(530, 180, "Có kẹp: chỉ cần 9 lần.", 12, MUTED)
+    return f
+
+
+@figure
+def rb_inflation():
+    f = Fig(720, 290, "Chi phí inflation của costmap Nav2")
+    rins = .3
+    a = f.axes(60, 25, 450, 215, (0, 2.2), (0, 260), "", "khoảng cách tới vật cản d (m)", "chi phí", (0, .3, .45, 1, 1.5, 2), (0, 50, 100, 150, 200, 253),
+               xfmt=vi)
+    a.area(lambda d: 260, 0, rins, GRAY_L, opacity=1)
+    a.text(.15, 235, "253", 12, anchor="middle", bold=True)
+    for k, rinf, c, dash in ((3, .55, MUTED, "5 4"), (3, rins + math.log(252) / 3, BLUE, ""), (10, rins + math.log(252) / 10, ORANGE, "")):
+        a.fn(lambda d, k=k: 252 * math.exp(-k * (d - rins)), c, dash=dash, lo=rins, hi=rinf)
+        a.line([rinf, rinf], [252 * math.exp(-k * (rinf - rins)), 0], c, 2.2, dash)
+    a.vline(.45, INK)
+    a.dots([.45, .45], [252 * math.exp(-3 * .15), 252 * math.exp(-1.5)], INK)
+    a.text(.45, 160, "160", 12, dx=8, dy=4, bold=True)
+    a.text(.45, 56, "56", 12, dx=8, dy=4, bold=True)
+    f.legend(530, 60, [(BLUE, "k = 3, r_{infl} = 2,14 m"), (ORANGE, "k = 10, r_{infl} = 0,85 m"), (MUTED, "k = 3, r_{infl} = 0,55 m")], 24)
+    f.text(530, 145, "Đường xám: chi phí rơi từ 119", 12, MUTED)
+    f.text(530, 163, "về 0 ở biên, tạo vách.", 12, MUTED)
+    f.text(530, 195, "Đường dọc: tâm cửa 0,9 m", 12, MUTED)
+    f.text(530, 213, "khi r_{ins} = 0,3 m.", 12, MUTED)
+    return f
+
+
+@figure
+def rb_purepursuit():
+    f = Fig(620, 300, "Pure Pursuit: cung tròn qua điểm mục tiêu")
+    s, ox, oy = 330, 90, 250
+    P = lambda x, y: (ox + s * x, oy - s * y)
+    L, yl = .6, .3
+    xl, R = math.sqrt(L * L - yl * yl), L * L / (2 * yl)
+    f.path([P(L * math.cos(t), L * math.sin(t)) for t in linspace(-.35, 1.2, 80)], AXIS, 1.3, "5 4")
+    f.path([P(x, yl * (x / xl) ** 2) for x in linspace(-.15, .8, 60)], MUTED, 2.5)
+    f.path([P(R * math.cos(t), R + R * math.sin(t)) for t in linspace(-PI / 2, -PI / 2 + 2 * math.asin(L / (2 * R)), 60)], BLUE, 2.4)
+    f.arrow(*P(0, 0), *P(.28, 0), INK, 2)
+    f.path([P(0, 0), P(xl, yl)], ORANGE, 1.6, "4 3")
+    f.path([P(xl, yl), P(xl, 0)], ORANGE, 1.4)
+    f.circle(*P(0, 0), 7, INK)
+    f.circle(*P(xl, yl), 6, ORANGE, "#fff")
+    f.text(*P(xl - .08, yl / 2), "y_{L}", 13, ORANGE)
+    f.text(*P(.27, .17), "L", 13, ORANGE)
+    f.text(*P(.13, .03), "α", 13)
+    f.text(*P(.05, -.08), "hướng robot (x)", 12)
+    f.text(*P(xl + .03, yl + .04), "điểm mục tiêu", 12)
+    f.text(*P(.72, .5), "đường cần bám", 12, MUTED)
+    f.text(*P(-.05, .57), "vòng lookahead", 12, MUTED)
+    f.text(*P(.6, .06), "cung bán kính R = L²/(2y_{L})", 12, BLUE)
+    f.text(450, 285, "L = 0,6 m, y_{L} = 0,3 m → R = 0,6 m", 12, MUTED, "middle")
+    return f
+
+
+# ---------------------------------------------------------------- 17 Xử lý ảnh
+
+@figure
+def ip_otsu():
+    f = Fig(720, 280, "Ngưỡng Otsu trên histogram hai đỉnh")
+    hist = [.65 * gauss(v, 70, 15) + .35 * gauss(v, 170, 20) for v in range(256)]
+    tot = sum(hist)
+    p = [h / tot for h in hist]
+    mu_t = sum(i * q for i, q in enumerate(p))
+    best, sb = 0, []
+    w0 = m0 = 0.0
+    for t in range(256):
+        w0 += p[t]
+        m0 += t * p[t]
+        w1 = 1 - w0
+        v = 0 if w0 < 1e-9 or w1 < 1e-9 else (mu_t * w0 - m0) ** 2 / (w0 * w1)
+        sb.append(v)
+        if v > sb[best]:
+            best = t
+    a = f.axes(60, 25, 460, 210, (0, 255), (0, max(p) * 1.15), "", "mức xám", "tần suất", (0, 64, 128, 192, 255), ())
+    a.bars([i + 2 for i in range(0, 256, 4)], [sum(p[i:i + 4]) / 4 for i in range(0, 256, 4)], 3.4, BLUE_L, BLUE_L)
+    a.fn(lambda v: p[min(255, int(v))], BLUE, 256, 1.6)
+    m = max(sb)
+    a.line(list(range(256)), [v / m * max(p) for v in sb], ORANGE, 2)
+    a.vline(best, INK, "", 1.8)
+    a.text(best, max(p) * 1.08, f"t = {best}", 12, dx=6, bold=True)
+    f.legend(540, 60, [(BLUE, "histogram"), (ORANGE, "σ_{B}²(t), chuẩn hóa")], 24)
+    f.text(540, 125, "Mô phỏng: 65% nền N(70; 15)", 12, MUTED)
+    f.text(540, 143, "và 35% vật N(170; 20).", 12, MUTED)
+    f.text(540, 170, "Otsu chọn t làm σ_{B}² lớn nhất.", 12, MUTED)
+    return f
+
+
+@figure
+def ip_edge():
+    f = Fig(720, 300, "Đạo hàm khuếch đại nhiễu")
+    rnd = random.Random(3)
+    n = 200
+    sig = [(1.0 if i >= 100 else 0.0) + rnd.gauss(0, .06) for i in range(n)]
+    d_raw = [0.0] + [sig[i] - sig[i - 1] for i in range(1, n)]
+    s = 4.0
+    ker = [-k / (s ** 3 * math.sqrt(2 * PI)) * math.exp(-k * k / (2 * s * s)) for k in range(-12, 13)]
+    d_s = [sum(ker[j + 12] * sig[min(n - 1, max(0, i - j))] for j in range(-12, 13)) for i in range(n)]
+    a = f.axes(50, 40, 280, 185, (0, 200), (-.3, 1.3), "Tín hiệu bậc có nhiễu", "vị trí (pixel)", "", range(0, 201, 50), (0, 1))
+    a.line(list(range(n)), sig, BLUE, 1.4)
+    b = f.axes(400, 40, 290, 185, (0, 200), (-.25, .3), "Đạo hàm", "vị trí (pixel)", "", range(0, 201, 50), (0, .1, .2), yfmt=vi)
+    b.line(list(range(n)), d_raw, AXIS, 1.2)
+    b.line(list(range(n)), d_s, ORANGE, 2.2)
+    f.path([(420, 286), (438, 286)], AXIS, 2.4)
+    f.text(444, 290, "sai phân trực tiếp", 12)
+    f.path([(570, 286), (588, 286)], ORANGE, 2.4)
+    f.text(594, 290, "đạo hàm Gauss, σ = 4", 12)
+    return f
+
+
+def morph(img, op):
+    H, W = len(img), len(img[0])
+    get = lambda y, x: img[y][x] if 0 <= y < H and 0 <= x < W else 0
+    agg = min if op == "e" else max
+    return [[agg(get(y + dy, x + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)) for x in range(W)] for y in range(H)]
+
+
+@figure
+def ip_morphology():
+    f = Fig(740, 175, "Hình thái học với phần tử cấu trúc 3 × 3")
+    W, H = 14, 10
+    img = [[1 if 2 <= x <= 9 and 2 <= y <= 7 else 0 for x in range(W)] for y in range(H)]
+    img[4][5] = img[5][6] = 0
+    img[4][10] = img[4][11] = 1
+    img[1][12] = 1
+    ero, dil = morph(img, "e"), morph(img, "d")
+    panels = [("Gốc", img), ("Co", ero), ("Giãn", dil), ("Mở", morph(ero, "d")), ("Đóng", morph(dil, "e"))]
+    c = 9
+    for k, (name, m) in enumerate(panels):
+        ox = 15 + 145 * k
+        f.text(ox + W * c / 2, 24, name, 13, anchor="middle", bold=True)
+        for y in range(H):
+            for x in range(W):
+                on = m[y][x]
+                changed = on != img[y][x]
+                col = (ORANGE if changed else BLUE) if on else (RED if changed else GRAY_L)
+                f.rect(ox + x * c, 36 + y * c, c - 1, c - 1, col)
+    for x, col, t in ((170, BLUE, "pixel vật"), (270, ORANGE, "được thêm"), (380, RED, "bị xóa")):
+        f.rect(x, 150, 11, 11, col)
+        f.text(x + 17, 160, t, 12)
     return f
 
 

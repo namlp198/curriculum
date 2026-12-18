@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Giao thức mạng: chuyển mạch, định tuyến, truyền tải</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */
+img { display: block; margin: .6em auto; }
+td math, th math { font-size: 1.02em; }
+math[display="block"] { margin: .7em 0; }
+@media print {
+  body { font-size: 9.5pt; line-height: 1.42; }
+  h1 { font-size: 18pt; margin: 0 0 .4em; }
+  h2 { font-size: 13pt; margin: 1em 0 .4em; }
+  table { font-size: 9pt; margin: .6em 0; }
+  th, td { padding: 3px 7px; }
+  p, ul, ol { margin: .45em 0; }
+  img { max-height: 68mm; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1 id="15-giao-thức-mạng-chuyển-mạch-định-tuyến-truyền-tải">15. Giao thức mạng: chuyển mạch, định tuyến, truyền tải</h1>
+<blockquote>
+<p><strong>Dùng nhiều ở:</strong> Network Infrastructure (<a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/02-osi-tcpip/lessons/2.2-tcp-ip-model-va-qua-trinh-dong-goi.md">2.2</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/02-osi-tcpip/lessons/2.5-transport-layer-tcp-udp-quic.md">2.5</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/03-switching-vlan/lessons/3.2-vlan-trunking.md">3.2</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/03-switching-vlan/lessons/3.3-loop-prevention-va-link-aggregation.md">3.3</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/05-routing-multicast-qos/lessons/5.2-dynamic-routing-igp.md">5.2</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/05-routing-multicast-qos/lessons/5.3-bgp-ecmp-tunneling.md">5.3</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/05-routing-multicast-qos/lessons/5.5-qos-engineering.md">5.5</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/07-services-linux/lessons/7.1-core-network-services.md">7.1</a>), Embedded (Ethernet, MQTT), SLAM &amp; Nav2 (DDS, robot qua Wi-Fi), AI Engineering (<a href="https://github.com/namlp198/ai-engineering-master-curriculum/blob/main/00-engineering-prerequisites/lessons/0.2-giao-thuc-web-va-api.md">0.2</a>).</p>
+<p><strong>Đọc trước:</strong> <a href="12-thong-tin-truyen-thong-mang.html">12. Trễ, BDP, subnet</a>, <a href="11-toan-roi-rac-thuat-toan.html">11. Số nhị phân</a>. Phần tính subnet, BDP và công thức Mathis nằm ở cheatsheet 12, không lặp lại ở đây.</p>
+</blockquote>
+<h2 id="1-đóng-gói-và-phần-đầu">1. Đóng gói và phần đầu</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMjEwIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjIxMCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5N4buZdCBnw7NpIFRDUC9JUHY0IMSR4bqneSBNVFUgdHLDqm4gRXRoZXJuZXQ8L3RpdGxlPgo8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjIxMCIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIyMS4wIiB5PSI0NS4wIiB3aWR0aD0iNjguMCIgaGVpZ2h0PSI1MC4wIiByeD0iNiIgZmlsbD0iI2YyZjNmNSIgc3Ryb2tlPSIjYjViNWI1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSI1NS4wIiB5PSI2Ni4yIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+UHJlYW1ibGU8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTUuMCIgeT0iODIuMiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuPitTRkQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTUuMCIgeT0iMTEyLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+OCBCPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjkxLjAiIHk9IjQ1LjAiIHdpZHRoPSI3OC4wIiBoZWlnaHQ9IjUwLjAiIHJ4PSI2IiBmaWxsPSIjY2NlM2ZkIiBzdHJva2U9IiMyNTdkZTAiIHN0cm9rZS13aWR0aD0iMS40Ii8+Cjx0ZXh0IHg9IjEzMC4wIiB5PSI2Ni4yIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+RXRoZXJuZXQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTMwLjAiIHk9IjgyLjIiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5oZWFkZXI8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTMwLjAiIHk9IjExMi4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE0IEI8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMTcxLjAiIHk9IjQ1LjAiIHdpZHRoPSI2OC4wIiBoZWlnaHQ9IjUwLjAiIHJ4PSI2IiBmaWxsPSIjZmRlMGQxIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMS40Ii8+Cjx0ZXh0IHg9IjIwNS4wIiB5PSI3NC4yIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+SVB2NDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyMDUuMCIgeT0iMTEyLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MjAgQjwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSIyNDEuMCIgeT0iNDUuMCIgd2lkdGg9IjY4LjAiIGhlaWdodD0iNTAuMCIgcng9IjYiIGZpbGw9IiNjY2YxZWEiIHN0cm9rZT0iIzAwYjg5NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHRleHQgeD0iMjc1LjAiIHk9Ijc0LjIiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5UQ1A8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjc1LjAiIHk9IjExMi4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjIwIEI8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMzExLjAiIHk9IjQ1LjAiIHdpZHRoPSIyNTguMCIgaGVpZ2h0PSI1MC4wIiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSI0NDAuMCIgeT0iNzQuMiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuPkThu68gbGnhu4d1IChNU1MpPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjQ0MC4wIiB5PSIxMTIuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xNDYwIEI8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iNTcxLjAiIHk9IjQ1LjAiIHdpZHRoPSI0OC4wIiBoZWlnaHQ9IjUwLjAiIHJ4PSI2IiBmaWxsPSIjY2NlM2ZkIiBzdHJva2U9IiMyNTdkZTAiIHN0cm9rZS13aWR0aD0iMS40Ii8+Cjx0ZXh0IHg9IjU5NS4wIiB5PSI3NC4yIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+RkNTPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjU5NS4wIiB5PSIxMTIuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj40IEI8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iNjIxLjAiIHk9IjQ1LjAiIHdpZHRoPSI1OC4wIiBoZWlnaHQ9IjUwLjAiIHJ4PSI2IiBmaWxsPSIjZjJmM2Y1IiBzdHJva2U9IiNiNWI1YjUiIHN0cm9rZS13aWR0aD0iMS40Ii8+Cjx0ZXh0IHg9IjY1MC4wIiB5PSI3NC4yIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+SUZHPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjY1MC4wIiB5PSIxMTIuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xMiBCPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik05MS4wIDEyOC4wIEw5MS4wIDEzNC4wIEw2MTkuMCAxMzQuMCBMNjE5LjAgMTI4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNTUuMCIgeT0iMTQ4LjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+a2h1bmcgRXRoZXJuZXQ6IDE1MTggQiAoNjTigJMxNTE4KTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMTcxLjAgMTUzLjAgTDE3MS4wIDE1OS4wIEw1NjkuMCAxNTkuMCBMNTY5LjAgMTUzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNzAuMCIgeT0iMTczLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+Z8OzaSBJUCA9IE1UVSAxNTAwIEI8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTI0MS4wIDE3OC4wIEwyNDEuMCAxODQuMCBMNTY5LjAgMTg0LjAgTDU2OS4wIDE3OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNDA1LjAiIHk9IjE5OC4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPsSRb+G6oW4gVENQPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjIwLjAiIHk9IjI2LjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5UcsOqbiBkw6J5OiA4ICsgMTUxOCArIDEyID0gMTUzOCBCIGNobyAxNDYwIEIgZOG7ryBsaeG7h3Ug4oaSIGhp4buHdSBzdeG6pXQgdOG7kWkgxJFhIDk0LDklPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Các phần đầu của một gói TCP/IPv4 trên Ethernet" /></p>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Byte</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preamble + SFD, khoảng nghỉ (IFG)</td>
+<td>8 + 12</td>
+<td>Chiếm thời gian trên dây, không thấy trong Wireshark</td>
+</tr>
+<tr>
+<td>Ethernet header + FCS</td>
+<td>14 + 4</td>
+<td>Khung tối thiểu 64 byte, payload 46–1500</td>
+</tr>
+<tr>
+<td>Thẻ 802.1Q</td>
+<td>4</td>
+<td>VID 12 bit (1–4094 dùng được), PCP 3 bit</td>
+</tr>
+<tr>
+<td>IPv4 / IPv6</td>
+<td>20–60 / 40</td>
+<td>IPv6 không có checksum, router không phân mảnh</td>
+</tr>
+<tr>
+<td>TCP / UDP</td>
+<td>20–60 / 8</td>
+<td>MSS = MTU − 40 với IPv4 (1460), − 60 với IPv6 (1440)</td>
+</tr>
+<tr>
+<td>VXLAN / GRE / WireGuard (ngoài IPv4)</td>
+<td>50 / 24 / 60</td>
+<td>Hạ MTU bên trong đường hầm tương ứng</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MTU.</strong> Gói lớn hơn MTU trên đường đi: IPv4 có DF = 1 và IPv6 đều bị loại, router gửi lại ICMP &quot;packet too big&quot;. Chặn ICMP là gây hố đen PMTUD: kết nối mở được nhưng treo khi truyền dữ liệu lớn. Cách xử lý: cho phép ICMP cần thiết, hoặc kẹp MSS ở biên đường hầm.</p>
+<h2 id="2-chuyển-mạch-tầng-2">2. Chuyển mạch tầng 2</h2>
+<table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Ghi nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Học MAC</td>
+<td>Ghi MAC nguồn → cổng; MAC đích chưa biết thì flood; mục hết hạn sau 300 s mặc định</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>Hỏi broadcast &quot;ai có IP X&quot;, trả lời unicast; bảng ARP thường hết hạn sau vài phút</td>
+</tr>
+<tr>
+<td>Access / trunk</td>
+<td>Access thuộc một VLAN, không gắn thẻ; trunk mang nhiều VLAN có thẻ, trừ native VLAN</td>
+</tr>
+<tr>
+<td>STP / RSTP</td>
+<td>Root là bridge ID nhỏ nhất (ưu tiên mặc định 32768, bước 4096); STP hội tụ 30–50 s, RSTP thường dưới 1–2 s</td>
+</tr>
+<tr>
+<td>Chi phí đường STP (802.1D-2004)</td>
+<td>100 Mbit/s: 200000; 1 Gbit/s: 20000; 10 Gbit/s: 2000</td>
+</tr>
+<tr>
+<td>LACP (802.3ad)</td>
+<td>Băm theo luồng: một luồng TCP không bao giờ nhanh hơn một liên kết thành viên</td>
+</tr>
+<tr>
+<td>Multicast IPv4 → MAC</td>
+<td>01:00:5e + 23 bit thấp của địa chỉ nhóm: 32 nhóm IP chung một MAC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-định-tuyến">3. Định tuyến</h2>
+<ul>
+<li><strong>Khớp tiền tố dài nhất</strong> quyết định trước; khoảng cách quản trị (AD) chỉ dùng để chọn giữa các nguồn cùng một tiền tố; metric so sánh trong cùng một giao thức.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Nguồn tuyến (Cisco)</th>
+<th>Connected</th>
+<th>Static</th>
+<th>eBGP</th>
+<th>OSPF</th>
+<th>IS-IS</th>
+<th>RIP</th>
+<th>iBGP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AD</td>
+<td>0</td>
+<td>1</td>
+<td>20</td>
+<td>110</td>
+<td>115</td>
+<td>120</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Giao thức</th>
+<th>Đặc điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector khoảng cách</td>
+<td>RIP</td>
+<td>Đếm hop, tối đa 15; hội tụ chậm, đếm tới vô cùng</td>
+</tr>
+<tr>
+<td>Trạng thái liên kết</td>
+<td>OSPF, IS-IS</td>
+<td>Mỗi router có bản đồ đầy đủ, chạy Dijkstra; chia vùng (area) để giới hạn LSA</td>
+</tr>
+<tr>
+<td>Vector đường đi</td>
+<td>BGP</td>
+<td>Chọn theo chính sách và AS path; TCP 179</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OSPF.</strong> Chi phí = băng thông tham chiếu / băng thông giao diện. Tham chiếu mặc định 100 Mbit/s nên mọi liên kết từ 100 Mbit/s trở lên đều có chi phí 1: nâng lên 100 Gbit/s thì 1G = 100, 10G = 10, 100G = 1, và phải đặt giống nhau trên mọi router. Hello/dead mặc định 10/40 s; hội tụ nhanh dùng BFD (ví dụ 50 ms × 3 = 150 ms).</p>
+<p><strong>Thứ tự chọn đường BGP (rút gọn):</strong> weight cao (Cisco) → local preference cao → tự khởi tạo → AS path ngắn → origin IGP &lt; EGP &lt; incomplete → MED thấp → eBGP hơn iBGP → metric IGP tới next hop thấp → router ID thấp.</p>
+<p><strong>ECMP.</strong> Chia tải theo hàm băm 5-tuple; các gói của một luồng đi cùng đường nên không bị đảo thứ tự. Một vài luồng lớn (&quot;elephant&quot;) vẫn có thể làm lệch tải.</p>
+<h2 id="4-tcp-udp-và-quic">4. TCP, UDP và QUIC</h2>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMzYwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjM2MCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5Ww7JuZyDEkeG7nWkgbeG7mXQga+G6v3QgbuG7kWkgVENQPC90aXRsZT4KPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjEwLjAiIHk9IjI0LjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+Q2xpZW50PC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUyMC4wIiB5PSIyNC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNlcnZlcjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjEwLjAgMzQuMCBMMjEwLjAgMzQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1YjViNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMzQuMCBMNTIwLjAgMzQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1YjViNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjEwLjAgNDUuMCBMNTEyLjAgNjYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01MjAuMCA2Ny4wIEw1MTEuOCA3MC4wIEw1MTIuMyA2Mi44IFoiIGZpbGw9IiMyNTdkZTAiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iNTMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzI1N2RlMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5TWU48L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTUyMC4wIDc1LjAgTDIxOC4wIDk2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjEwLjAgOTcuMCBMMjE3LjcgOTIuOCBMMjE4LjIgMTAwLjAgWiIgZmlsbD0iIzI1N2RlMCIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSI4My4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMjU3ZGUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNZTi1BQ0s8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTIxMC4wIDEwNS4wIEw1MTIuMCAxMjYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01MjAuMCAxMjcuMCBMNTExLjggMTMwLjAgTDUxMi4zIDEyMi44IFoiIGZpbGw9IiMyNTdkZTAiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iMTEzLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyNTdkZTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+QUNLICgrIGThu68gbGnhu4d1KTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjEwLjAgMTQ1LjAgTDUxMi4wIDE2Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTUyMC4wIDE2Ny4wIEw1MTEuOCAxNzAuMCBMNTEyLjMgMTYyLjggWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIxNTMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5k4buvIGxp4buHdTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNTIwLjAgMTc1LjAgTDIxOC4wIDE5Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxMC4wIDE5Ny4wIEwyMTcuNyAxOTIuOCBMMjE4LjIgMjAwLjAgWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIxODMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5BQ0ssIGThu68gbGnhu4d1PC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yMTAuMCAyMjAuMCBMNTEyLjAgMjQxLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMjQyLjAgTDUxMS44IDI0NS4wIEw1MTIuMyAyMzcuOCBaIiBmaWxsPSIjZjQ3MjMwIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMzY1LjAiIHk9IjIyOC4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjZjQ3MjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkZJTjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNTIwLjAgMjUwLjAgTDIxOC4wIDI3MS40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxMC4wIDI3Mi4wIEwyMTcuNyAyNjcuOCBMMjE4LjIgMjc1LjAgWiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIyNTguMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2Y0NzIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5BQ0s8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTUyMC4wIDI3NS4wIEwyMTguMCAyOTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMTAuMCAyOTcuMCBMMjE3LjcgMjkyLjggTDIxOC4yIDMwMC4wIFoiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iMjgzLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNmNDcyMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RklOPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yMTAuMCAzMDUuMCBMNTEyLjAgMzI2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMzI3LjAgTDUxMS44IDMzMC4wIEw1MTIuMyAzMjIuOCBaIiBmaWxsPSIjZjQ3MjMwIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMzY1LjAiIHk9IjMxMy4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjZjQ3MjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkFDSzwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMzAuMCA0NS4wIEwzNi4wIDQ1LjAgTDM2LjAgOTcuMCBMMzAuMCA5Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjY2NjYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNDIuMCIgeT0iNzUuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjEgUlRUPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjIwMi4wIiB5PSI1Ni4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+U1lOX1NFTlQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjEyMi4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RVNUQUJMSVNIRUQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjIzNy4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RklOX1dBSVQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjMzNy4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+VElNRV9XQUlUICgyIE1TTCk8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTI4LjAiIHk9IjkyLjAiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNZTl9SQ1ZEPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUyOC4wIiB5PSIyNjcuMCIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+Q0xPU0VfV0FJVDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1MjguMCIgeT0iMzA3LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkxBU1RfQUNLPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Bắt tay ba bước, truyền dữ liệu và đóng kết nối TCP" /></p>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thiết lập</td>
+<td>1 RTT trước byte dữ liệu đầu tiên; TLS 1.3 thêm 1 RTT; QUIC gộp cả hai thành 1 RTT, 0-RTT khi nối lại</td>
+</tr>
+<tr>
+<td>Cửa sổ nhận</td>
+<td>Trường 16 bit × window scale (tới <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></math></span>) → tối đa khoảng 1 GiB</td>
+</tr>
+<tr>
+<td>RTO (RFC 6298)</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0002B;</mo><mn>4</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi></mrow></mrow></math></span>, với <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>; tối thiểu 1 s theo RFC, Linux dùng 200 ms</td>
+</tr>
+<tr>
+<td>Phát lại nhanh</td>
+<td>Sau 3 ACK trùng, không chờ RTO</td>
+</tr>
+<tr>
+<td>Cửa sổ tắc nghẽn ban đầu</td>
+<td>10 MSS (RFC 6928)</td>
+</tr>
+<tr>
+<td>TIME_WAIT</td>
+<td>2 MSL; Linux giữ 60 s ở phía đóng trước</td>
+</tr>
+<tr>
+<td>Thông lượng tối đa</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow></mrow></math></span></td>
+</tr>
+</tbody>
+</table>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMjkwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjI5MCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5D4butYSBz4buVIHThuq9jIG5naOG6vW4gVENQIFJlbm8gKG3DtCBwaOG7j25nKTwvdGl0bGU+CjxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMjkwIiBmaWxsPSIjZmZmIi8+CjxjbGlwUGF0aCBpZD0iYzEiPjxyZWN0IHg9IjYwIiB5PSIyNSIgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIyMTUiLz48L2NsaXBQYXRoPgo8cGF0aCBkPSJNNjAuMCAyNS4wIEw2MC4wIDI0MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjYwLjAiIHk9IjI1Ni4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTEzNi43IDI1LjAgTDEzNi43IDI0MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjEzNi43IiB5PSIyNTYuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xMDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjEzLjMgMjUuMCBMMjEzLjMgMjQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMjEzLjMiIHk9IjI1Ni4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjIwPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yOTAuMCAyNS4wIEwyOTAuMCAyNDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIyOTAuMCIgeT0iMjU2LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MzA8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTM2Ni43IDI1LjAgTDM2Ni43IDI0MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2Ni43IiB5PSIyNTYuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj40MDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNDQzLjMgMjUuMCBMNDQzLjMgMjQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNDQzLjMiIHk9IjI1Ni4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjUwPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik01MjAuMCAyNS4wIEw1MjAuMCAyNDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1MjAuMCIgeT0iMjU2LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+NjA8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTYwLjAgMjQwLjAgTDUyMC4wIDI0MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjU0LjAiIHk9IjI0NC4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTYwLjAgMTkyLjIgTDUyMC4wIDE5Mi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjU0LjAiIHk9IjE5Ni4yIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjIwPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDE0NC40IEw1MjAuMCAxNDQuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1NC4wIiB5PSIxNDguNCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj40MDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNjAuMCA5Ni43IEw1MjAuMCA5Ni43IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjU0LjAiIHk9IjEwMC43IiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjYwPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDQ4LjkgTDUyMC4wIDQ4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNTQuMCIgeT0iNTIuOSIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj44MDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNjAuMCAyNS4wIEw2MC4wIDI0MC4wIEw1MjAuMCAyNDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjViNWI1IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIyOTAuMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+dGjhu51pIGdpYW4gKFJUVCk8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjIuMCIgeT0iMTMyLjUiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC05MCAyMi4wIDEzMi41KSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5jd25kIChNU1MpPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDQ4LjkgTDUyMC4wIDQ4LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjNDY0NyIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+Cjx0ZXh0IHg9IjY3LjciIHk9IjQyLjkiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNlYzQ2NDciIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5kdW5nIGzGsOG7o25nIMSRxrDhu51uZyArIGLhu5kgxJHhu4dtPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDIxNi4xIEw2Ny43IDIxNi4xIEw2Ny43IDE5Mi4yIEw3NS4zIDE5Mi4yIEw3NS4zIDE0NC40IEw4My4wIDE0NC40IEw4My4wIDg3LjEgTDkwLjcgODcuMSBMOTAuNyA4NC43IEw5OC4zIDg0LjcgTDk4LjMgODIuMyBMMTA2LjAgODIuMyBMMTA2LjAgNzkuOSBMMTEzLjcgNzkuOSBMMTEzLjcgNzcuNiBMMTIxLjMgNzcuNiBMMTIxLjMgNzUuMiBMMTI5LjAgNzUuMiBMMTI5LjAgNzIuOCBMMTM2LjcgNzIuOCBMMTM2LjcgNzAuNCBMMTQ0LjMgNzAuNCBMMTQ0LjMgNjguMCBMMTUyLjAgNjguMCBMMTUyLjAgNjUuNiBMMTU5LjcgNjUuNiBMMTU5LjcgNjMuMiBMMTY3LjMgNjMuMiBMMTY3LjMgNjAuOCBMMTc1LjAgNjAuOCBMMTc1LjAgNTguNCBMMTgyLjcgNTguNCBMMTgyLjcgNTYuMSBMMTkwLjMgNTYuMSBMMTkwLjMgNTMuNyBMMTk4LjAgNTMuNyBMMTk4LjAgNTEuMyBMMjA1LjcgNTEuMyBMMjA1LjcgNDguOSBMMjEzLjMgNDguOSBMMjEzLjMgMTQ0LjQgTDIyMS4wIDE0NC40IEwyMjEuMCAxNDIuMSBMMjI4LjcgMTQyLjEgTDIyOC43IDEzOS43IEwyMzYuMyAxMzkuNyBMMjM2LjMgMTM3LjMgTDI0NC4wIDEzNy4zIEwyNDQuMCAxMzQuOSBMMjUxLjcgMTM0LjkgTDI1MS43IDEzMi41IEwyNTkuMyAxMzIuNSBMMjU5LjMgMTMwLjEgTDI2Ny4wIDEzMC4xIEwyNjcuMCAxMjcuNyBMMjc0LjcgMTI3LjcgTDI3NC43IDEyNS4zIEwyODIuMyAxMjUuMyBMMjgyLjMgMTIyLjkgTDI5MC4wIDEyMi45IEwyOTAuMCAxMjAuNiBMMjk3LjcgMTIwLjYgTDI5Ny43IDExOC4yIEwzMDUuMyAxMTguMiBMMzA1LjMgMTE1LjggTDMxMy4wIDExNS44IEwzMTMuMCAxMTMuNCBMMzIwLjcgMTEzLjQgTDMyMC43IDExMS4wIEwzMjguMyAxMTEuMCBMMzI4LjMgMTA4LjYgTDMzNi4wIDEwOC42IEwzMzYuMCAxMDYuMiBMMzQzLjcgMTA2LjIgTDM0My43IDEwMy44IEwzNTEuMyAxMDMuOCBMMzUxLjMgMTAxLjQgTDM1OS4wIDEwMS40IEwzNTkuMCA5OS4xIEwzNjYuNyA5OS4xIEwzNjYuNyA5Ni43IEwzNzQuMyA5Ni43IEwzNzQuMyA5NC4zIEwzODIuMCA5NC4zIEwzODIuMCA5MS45IEwzODkuNyA5MS45IEwzODkuNyA4OS41IEwzOTcuMyA4OS41IEwzOTcuMyA4Ny4xIEw0MDUuMCA4Ny4xIEw0MDUuMCAyMzcuNiBMNDEyLjcgMjM3LjYgTDQxMi43IDIzNS4yIEw0MjAuMyAyMzUuMiBMNDIwLjMgMjMwLjQgTDQyOC4wIDIzMC40IEw0MjguMCAyMjAuOSBMNDM1LjcgMjIwLjkgTDQzNS43IDIwMS44IEw0NDMuMyAyMDEuOCBMNDQzLjMgMTYzLjYgTDQ1MS4wIDE2My42IEw0NTEuMCAxNjEuMiBMNDU4LjcgMTYxLjIgTDQ1OC43IDE1OC44IEw0NjYuMyAxNTguOCBMNDY2LjMgMTU2LjQgTDQ3NC4wIDE1Ni40IEw0NzQuMCAxNTQuMCBMNDgxLjcgMTU0LjAgTDQ4MS43IDE1MS42IEw0ODkuMyAxNTEuNiBMNDg5LjMgMTQ5LjIgTDQ5Ny4wIDE0OS4yIEw0OTcuMCAxNDYuOCBMNTA0LjcgMTQ2LjggTDUwNC43IDE0NC40IEw1MTIuMyAxNDQuNCBMNTEyLjMgMTQyLjEgTDUyMC4wIDE0Mi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNTdkZTAiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGNsaXAtcGF0aD0idXJsKCNjMSkiLz4KPGNpcmNsZSBjeD0iMjA1LjciIGN5PSI0OC45IiByPSI0LjUiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPGNpcmNsZSBjeD0iMzk3LjMiIGN5PSI4Ny4xIiByPSI0LjUiIGZpbGw9IiNlYzQ2NDciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iMTAyLjMiIHk9IjE4Ny40IiBmb250LXNpemU9IjEyIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+c2xvdyBzdGFydDwvdHNwYW4+PC90ZXh0Pgo8Y2lyY2xlIGN4PSI1NDUuMCIgY3k9IjcwLjAiIHI9IjQuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8dGV4dCB4PSI1NTcuMCIgeT0iNzQuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjMgQUNLIHRyw7luZzogY3duZCDDtyAyPC90c3Bhbj48L3RleHQ+CjxjaXJjbGUgY3g9IjU0NS4wIiBjeT0iOTYuMCIgcj0iNC41IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlYzQ2NDciIHN0cm9rZS13aWR0aD0iMS4yIi8+Cjx0ZXh0IHg9IjU1Ny4wIiB5PSIxMDAuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPmjhur90IFJUTzogY3duZCA9IDEsPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjU1Ny4wIiB5PSIxMTguMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPnNsb3cgc3RhcnQgbOG6oWk8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTQ1LjAiIHk9IjE1NS4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+UsSDbmcgY8awYSBBSU1EOiB0aMO0bmcgbMaw4bujbmc8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTQ1LjAiIHk9IjE3My4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+dHJ1bmcgYsOsbmgg4omIIDMvNCDEkeG7iW5oLjwvdHNwYW4+PC90ZXh0Pgo8L3N2Zz4K" alt="Cửa sổ tắc nghẽn của TCP Reno theo thời gian" /></p>
+<p><em>Mô phỏng: slow start nhân đôi cwnd mỗi RTT tới ssthresh, sau đó tăng 1 MSS mỗi RTT. Mất gói (3 ACK trùng) giảm cwnd một nửa.</em></p>
+<table>
+<thead>
+<tr>
+<th>Thuật toán</th>
+<th>Phản ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reno</td>
+<td>Tăng cộng, giảm nhân (AIMD): +1 MSS/RTT, ×0,5 khi mất gói</td>
+</tr>
+<tr>
+<td>CUBIC (mặc định Linux)</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>K</mi><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0002B;</mo><msub><mi>W</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>0,4</mn></mrow></math></span>, giảm ×0,7: hồi phục nhanh trên đường BDP lớn</td>
+</tr>
+<tr>
+<td>BBR</td>
+<td>Ước lượng băng thông nút cổ chai và RTT nhỏ nhất, không coi mất gói là tín hiệu chính</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ví dụ số.</strong> Slow start cần <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">W</mi></mrow><mo stretchy="false">&#x00029;</mo></mrow></math></span> RTT để lấp đường truyền. BDP 625 kB, IW = 10 × 1460 byte: khoảng 5,4 → 6 RTT, tức 300 ms ở RTT 50 ms. Tải một tệp 100 kB sẽ xong trước khi tới tốc độ đỉnh: với tệp nhỏ, RTT quan trọng hơn băng thông.</p>
+<p><strong>UDP</strong> không có điều khiển tắc nghẽn, không đảm bảo thứ tự: ứng dụng (RTP, DDS, QUIC) tự lo. <strong>QUIC</strong> chạy trên UDP, mã hóa sẵn, nhiều stream độc lập nên mất một gói không chặn các stream khác (khác TCP bị chặn đầu hàng).</p>
+<h2 id="5-qos">5. QoS</h2>
+<table>
+<thead>
+<tr>
+<th>Lớp (RFC 4594)</th>
+<th>DSCP</th>
+<th>Giá trị</th>
+<th>Dùng cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EF</td>
+<td>101110</td>
+<td>46</td>
+<td>Thoại, điều khiển thời gian thực</td>
+</tr>
+<tr>
+<td>AF41</td>
+<td>100010</td>
+<td>34</td>
+<td>Video tương tác</td>
+</tr>
+<tr>
+<td>CS6</td>
+<td>110000</td>
+<td>48</td>
+<td>Giao thức điều khiển mạng</td>
+</tr>
+<tr>
+<td>AF11–AF13</td>
+<td></td>
+<td>10, 12, 14</td>
+<td>Dữ liệu ưu tiên thấp; AFxy = 8x + 2y</td>
+</tr>
+<tr>
+<td>CS0 (BE)</td>
+<td>000000</td>
+<td>0</td>
+<td>Mặc định</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token bucket (rate <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>, burst <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math></span>)</td>
+<td>Byte cho qua trong khoảng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math></span>: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02264;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>r</mi><mi>t</mi></mrow></math></span></td>
+</tr>
+<tr>
+<td>Policer / shaper</td>
+<td>Policer loại hoặc đánh dấu lại gói vượt; shaper xếp hàng chờ (thêm trễ)</td>
+</tr>
+<tr>
+<td>Trễ nối tiếp hóa</td>
+<td>1500 byte trên 1 Mbit/s mất 12 ms: lý do cần phân mảnh và xen kẽ cho thoại trên đường chậm</td>
+</tr>
+<tr>
+<td>Ngân sách thoại (ITU-T G.114)</td>
+<td>Trễ một chiều ≤ 150 ms, jitter &lt; 30 ms, mất gói &lt; 1%</td>
+</tr>
+</tbody>
+</table>
+<p>QoS chỉ có tác dụng khi có nghẽn và phải được cấu hình đồng nhất trên toàn đường đi; nó không tạo thêm băng thông.</p>
+<h2 id="6-dịch-vụ-và-cổng-hay-gặp">6. Dịch vụ và cổng hay gặp</h2>
+<table>
+<thead>
+<tr>
+<th>Dịch vụ</th>
+<th>Cổng</th>
+<th>Ghi nhớ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP</td>
+<td>UDP 67/68</td>
+<td>DORA: Discover, Offer, Request, Ack; khác subnet cần relay</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>UDP/TCP 53</td>
+<td>TTL quyết định thời gian lan truyền thay đổi; TCP khi trả lời lớn, zone transfer</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>UDP 123</td>
+<td>Sai số cỡ ms trong LAN, hàng chục ms qua WAN</td>
+</tr>
+<tr>
+<td>PTP (IEEE 1588)</td>
+<td>UDP 319/320</td>
+<td>Dưới µs khi có đóng dấu thời gian phần cứng</td>
+</tr>
+<tr>
+<td>SSH, HTTPS</td>
+<td>TCP 22, 443</td>
+<td>HTTP/3 dùng UDP 443</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>UDP 161/162</td>
+<td>162 cho trap</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>TCP 179</td>
+<td></td>
+</tr>
+<tr>
+<td>Modbus/TCP, MQTT, OPC UA</td>
+<td>TCP 502, 1883 (8883 TLS), 4840</td>
+<td>Giao thức công nghiệp, IoT</td>
+</tr>
+<tr>
+<td>DDS (RTPS)</td>
+<td>UDP 7400 + offset theo domain</td>
+<td>ROS 2; dùng multicast để tìm nút</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-lỗi-hay-gặp">7. Lỗi hay gặp</h2>
+<ul>
+<li><strong>Chặn toàn bộ ICMP.</strong> Làm hỏng PMTUD; kết nối treo khi truyền gói lớn qua đường hầm.</li>
+<li><strong>Sai MTU giữa hai đầu.</strong> OSPF kẹt ở trạng thái ExStart; gói jumbo bị loại âm thầm.</li>
+<li><strong>Định tuyến bất đối xứng qua firewall có trạng thái.</strong> Chiều về không khớp phiên nên bị chặn.</li>
+<li><strong>Mong một luồng TCP nhanh hơn nhờ gộp liên kết.</strong> LACP và ECMP chia theo luồng, không theo gói.</li>
+<li><strong>Tắt STP để &quot;đỡ phức tạp&quot;.</strong> Một vòng lặp tầng 2 tạo bão broadcast làm sập cả mạng trong vài giây.</li>
+<li><strong>Đánh dấu DSCP mà không cấu hình hàng đợi.</strong> Không có tác dụng; hoặc thiết bị biên ghi đè dấu.</li>
+<li><strong>Đặt TTL DNS dài trước khi chuyển hệ thống.</strong> Thay đổi mất hàng giờ mới tới mọi client; hạ TTL trước vài ngày.</li>
+</ul>
+<h2 id="nguồn">Nguồn</h2>
+<ol>
+<li>L. Peterson, B. Davie, <em>Computer Networks: A Systems Approach</em>: <a href="https://book.systemsapproach.org/">https://book.systemsapproach.org/</a>. Chuyển mạch, định tuyến, điều khiển tắc nghẽn.</li>
+<li>IEEE, <em>802.1Q-2022: Bridges and Bridged Networks</em> (VLAN, RSTP, chi phí đường) và <em>802.1AX-2020: Link Aggregation</em>.</li>
+<li>IETF, truyền tải: <a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293</a> (TCP), <a href="https://www.rfc-editor.org/rfc/rfc5681">RFC 5681</a> (điều khiển tắc nghẽn), <a href="https://www.rfc-editor.org/rfc/rfc6298">RFC 6298</a> (RTO), <a href="https://www.rfc-editor.org/rfc/rfc6928">RFC 6928</a> (IW 10), <a href="https://www.rfc-editor.org/rfc/rfc7323">RFC 7323</a> (window scale), <a href="https://www.rfc-editor.org/rfc/rfc9438">RFC 9438</a> (CUBIC), <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000</a> (QUIC).</li>
+<li>IETF, IP và định tuyến: <a href="https://www.rfc-editor.org/rfc/rfc791">RFC 791</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200">RFC 8200</a> (IPv6), <a href="https://www.rfc-editor.org/rfc/rfc1191">RFC 1191</a> và <a href="https://www.rfc-editor.org/rfc/rfc8201">RFC 8201</a> (PMTUD), <a href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328</a> (OSPFv2), <a href="https://www.rfc-editor.org/rfc/rfc4271">RFC 4271</a> (BGP-4), <a href="https://www.rfc-editor.org/rfc/rfc7348">RFC 7348</a> (VXLAN).</li>
+<li>IETF, QoS: <a href="https://www.rfc-editor.org/rfc/rfc2474">RFC 2474</a> (DSCP), <a href="https://www.rfc-editor.org/rfc/rfc4594">RFC 4594</a> (lớp dịch vụ), <a href="https://www.rfc-editor.org/rfc/rfc3246">RFC 3246</a> (EF).</li>
+<li>ITU-T, <em>Recommendation G.114: One-way transmission time</em>, 2003: <a href="https://www.itu.int/rec/T-REC-G.114">https://www.itu.int/rec/T-REC-G.114</a>.</li>
+<li>N. Cardwell và cộng sự, &quot;BBR: Congestion-Based Congestion Control&quot;, <em>ACM Queue</em>, 2016: <a href="https://queue.acm.org/detail.cfm?id=3022184">https://queue.acm.org/detail.cfm?id=3022184</a>.</li>
+<li>Cisco, <em>What Is Administrative Distance?</em>: <a href="https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html">https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html</a>. Bảng AD.</li>
+</ol>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" width="740" height="330" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Đảo ưu tiên, không và có kế thừa ưu tiên</title>
+<rect width="740" height="330" fill="#fff"/>
+<text x="60.0" y="30.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Không kế thừa: H chờ 6 đơn vị</tspan></text>
+<text x="50.0" y="57.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>H</tspan></text>
+<path d="M60.0 64.0 L684.0 64.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="85.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>M</tspan></text>
+<path d="M60.0 92.0 L684.0 92.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="113.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>L</tspan></text>
+<path d="M60.0 120.0 L684.0 120.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60.0" y="100.0" width="51.0" height="20.0" rx="2" fill="#00b894" stroke="none" stroke-width="0"/>
+<rect x="112.0" y="100.0" width="51.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="164.0" y="44.0" width="51.0" height="20.0" rx="2" fill="#257de0" stroke="none" stroke-width="0"/>
+<rect x="216.0" y="100.0" width="51.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="268.0" y="72.0" width="207.0" height="20.0" rx="2" fill="#f2a600" stroke="none" stroke-width="0"/>
+<rect x="476.0" y="100.0" width="51.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="528.0" y="44.0" width="103.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="632.0" y="100.0" width="51.0" height="20.0" rx="2" fill="#00b894" stroke="none" stroke-width="0"/>
+<path d="M216.0 54.0 L528.0 54.0" fill="none" stroke="#ec4647" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="372.0" y="42.0" font-size="11" fill="#ec4647" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>H bị chặn</tspan></text>
+<text x="60.0" y="170.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Kế thừa ưu tiên: H chờ 2 đơn vị</tspan></text>
+<text x="50.0" y="197.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>H</tspan></text>
+<path d="M60.0 204.0 L684.0 204.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="225.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>M</tspan></text>
+<path d="M60.0 232.0 L684.0 232.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="253.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>L</tspan></text>
+<path d="M60.0 260.0 L684.0 260.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="60.0" y="240.0" width="51.0" height="20.0" rx="2" fill="#00b894" stroke="none" stroke-width="0"/>
+<rect x="112.0" y="240.0" width="51.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="164.0" y="184.0" width="51.0" height="20.0" rx="2" fill="#257de0" stroke="none" stroke-width="0"/>
+<rect x="216.0" y="240.0" width="103.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="320.0" y="184.0" width="103.0" height="20.0" rx="2" fill="#f47230" stroke="none" stroke-width="0"/>
+<rect x="424.0" y="212.0" width="207.0" height="20.0" rx="2" fill="#f2a600" stroke="none" stroke-width="0"/>
+<rect x="632.0" y="240.0" width="51.0" height="20.0" rx="2" fill="#00b894" stroke="none" stroke-width="0"/>
+<path d="M216.0 194.0 L320.0 194.0" fill="none" stroke="#ec4647" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="268.0" y="182.0" font-size="11" fill="#ec4647" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>H bị chặn</tspan></text>
+<text x="268.0" y="274.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>L chạy với ưu tiên của H</tspan></text>
+<text x="60.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<text x="112.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>1</tspan></text>
+<text x="164.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>2</tspan></text>
+<text x="216.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>3</tspan></text>
+<text x="268.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>4</tspan></text>
+<text x="320.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>5</tspan></text>
+<text x="372.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>6</tspan></text>
+<text x="424.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>7</tspan></text>
+<text x="476.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>8</tspan></text>
+<text x="528.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>9</tspan></text>
+<text x="580.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>10</tspan></text>
+<text x="632.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>11</tspan></text>
+<text x="684.0" y="310.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>12</tspan></text>
+<rect x="560.0" y="18.0" width="14.0" height="14.0" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<text x="580.0" y="30.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>giữ mutex (đoạn găng)</tspan></text>
+</svg>

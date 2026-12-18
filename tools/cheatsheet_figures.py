@@ -1751,6 +1751,196 @@ def ml_nms():
     return f
 
 
+# ---------------------------------------------------------------- 18 CAN bus
+
+def can_wave(bits, lo, hi, x0=0.0):
+    """Dạng sóng NRZ: bit 0 (dominant) ở mức lo, bit 1 ở mức hi, mỗi bit rộng 1."""
+    xs, ys = [], []
+    for i, b in enumerate(bits):
+        v = hi if b else lo
+        xs += [x0 + i, x0 + i + 1]
+        ys += [v, v]
+    return xs, ys
+
+
+@figure
+def can_levels():
+    f = Fig(740, 300, "Tín hiệu vi sai: nhiễu đồng pha bị triệt khi lấy hiệu")
+    bits = [1, 1, 0, 1, 0, 0, 1, 0, 1, 1]
+    noise = lambda t: .55 * math.sin(2 * PI * t / 3.1) + .25 * math.sin(2 * PI * t / .7)
+    a = f.axes(50, 40, 310, 200, (0, 10), (0, 5), "CAN_H và CAN_L, có nhiễu 0,8 V", "thời gian (bit)", "V", range(0, 11, 2), range(6))
+    ts = linspace(0, 10, 600)
+    lvl = lambda t, d, r: d if bits[min(int(t), 9)] == 0 else r
+    a.line(ts, [lvl(t, 3.5, 2.5) + noise(t) for t in ts], BLUE, 2)
+    a.line(ts, [lvl(t, 1.5, 2.5) + noise(t) for t in ts], ORANGE, 2)
+    for i, b in enumerate(bits):
+        a.text(i + .5, 4.6, str(b), 11, MUTED if b else INK, "middle", bold=not b)
+    f.legend(90, 292, [(BLUE, "CAN_H")])
+    f.legend(220, 292, [(ORANGE, "CAN_L")])
+    b = f.axes(440, 40, 280, 200, (0, 10), (-.5, 3), "Bộ thu đọc V_{diff} = CAN_H − CAN_L", "thời gian (bit)", "V", range(0, 11, 2), (0, .5, .9, 2, 3), yfmt=vi)
+    b.line([0, 10, 10, 0], [.5, .5, .9, .9], "none", 0, fill=ORANGE_L, close=True, opacity=.6)
+    b.text(.15, .7, "không xác định", 10, MUTED, dy=4)
+    xs, ys = can_wave(bits, 2, 0)
+    b.line(xs, ys, INK, 2.2)
+    b.hline(.9, ORANGE)
+    b.hline(.5, AQUA)
+    b.text(10, .9, "> 0,9 V: dominant (0)", 11, ORANGE, "end", dy=-5)
+    b.text(10, .5, "< 0,5 V: recessive (1)", 11, AQUA, "end", dy=14)
+    return f
+
+
+@figure
+def can_arbitration():
+    ids = [(0x241, BLUE), (0x245, ORANGE), (0x24A, AQUA)]
+    names = ["SOF"] + [f"ID{k}" for k in range(10, -1, -1)] + ["RTR"]
+    f = Fig(760, 360, "Phân xử: vừa phát vừa đọc lại, phát 1 mà thấy 0 thì rút lui")
+    x0, cw, rh = 120, 47, 62
+    for j, n in enumerate(names):
+        f.text(x0 + (j + .5) * cw, 42, n, 11, MUTED, "middle")
+        f.path([(x0 + j * cw, 50), (x0 + j * cw, 40 + 4 * rh)], GRID, 1)
+    seqs = [[0] + [(i >> k) & 1 for k in range(10, -1, -1)] + [0] for i, _ in ids]
+    alive, bus = set(range(len(ids))), []
+    for j in range(len(names)):
+        bus.append(min(seqs[r][j] for r in alive))
+        alive = {r for r in alive if seqs[r][j] == bus[j]}
+    rows = [(f"Nút 0x{i:03X}", c, s) for (i, c), s in zip(ids, seqs)] + [("Bus", INK, bus)]
+    for r, (label, c, seq) in enumerate(rows):
+        yhi, ylo = 62 + r * rh, 62 + r * rh + 26
+        f.text(x0 - 10, (yhi + ylo) / 2 + 4, label, 12, c, "end", bold=True)
+        lost = next((j for j in range(len(seq)) if seq[j] != bus[j]), None) if r < 3 else None
+        pts = []
+        for j, b in enumerate(seq):
+            if lost is not None and j > lost:
+                break
+            y = yhi if b else ylo
+            pts += [(x0 + j * cw, y), (x0 + (j + 1) * cw, y)]
+        f.path(pts, c, 2.4)
+        for j, b in enumerate(seq):
+            if lost is not None and j > lost:
+                break
+            f.text(x0 + (j + .5) * cw, yhi - 5, str(b), 10, MUTED, "middle")
+        if lost is not None:
+            xe = x0 + (lost + 1) * cw
+            f.path([(xe, ylo), (x0 + len(seq) * cw, ylo)], c, 1.4, "4 4")
+            f.rect(x0 + lost * cw + 2, yhi - 2, cw - 4, ylo - yhi + 4, "none", RED, 1.6, 4)
+            f.text(x0 + len(seq) * cw, ylo + 17, f"thua ở {names[lost]}: phát 1, đọc 0 → chỉ nhận", 11, c, "end")
+    f.text(x0, 328, "0x241 = 010 0100 0001, 0x245 = 010 0100 0101, 0x24A = 010 0100 1010 (bit cao nhất phát trước).", 12, MUTED)
+    f.text(x0, 346, "Bus là AND của mọi nút: một bit 0 (dominant) là đủ. ID nhỏ nhất thắng mà khung không bị hỏng.", 12, MUTED)
+    return f
+
+
+@figure
+def can_frame():
+    fields = [("SOF", 1, BLUE_L), ("ID", 11, BLUE_L), ("RTR", 1, BLUE_L), ("IDE", 1, YELLOW), ("r0", 1, YELLOW),
+              ("DLC", 4, YELLOW), ("Dữ liệu 0–8 byte", 16, AQUA_L), ("CRC", 15, ORANGE_L), ("del", 1, ORANGE_L),
+              ("ACK", 1, "#e8d8f5"), ("del", 1, "#e8d8f5"), ("EOF", 7, GRAY_L), ("IFS", 3, GRAY_L)]
+    f = Fig(760, 250, "Khung dữ liệu chuẩn (ví dụ 2 byte dữ liệu: 63 bit chưa kể bit nhồi)")
+    k, x, y, h = 11.2, 24, 80, 44
+    groups = [("Phân xử", 0, 3), ("Điều khiển", 3, 6), ("Dữ liệu", 6, 7), ("CRC", 7, 9), ("ACK", 9, 11), ("Kết thúc", 11, 13)]
+    xs = [x]
+    for _, n, _ in fields:
+        xs.append(xs[-1] + n * k)
+    for i, (name, n, col) in enumerate(fields):
+        w = n * k
+        f.rect(xs[i], y, w, h, col, INK, 1)
+        if w >= 40:
+            f.text(xs[i] + w / 2, y + 20, name, 12, anchor="middle", halo=False)
+            f.text(xs[i] + w / 2, y + 36, f"{n} bit", 10, MUTED, "middle", halo=False)
+        else:
+            f.text(xs[i] + w / 2, y + h + 14 + (i % 2) * 14, name, 10, INK, "middle")
+            f.text(xs[i] + w / 2, y + 28, str(n), 10, MUTED, "middle", halo=False)
+    for name, a, b in groups:
+        xa, xb = xs[a] + 1, xs[b] - 1
+        f.path([(xa, y - 8), (xa, y - 14), (xb, y - 14), (xb, y - 8)], MUTED, 1.2)
+        f.text((xa + xb) / 2, y - 20, name, 12, MUTED, "middle", bold=True)
+    f.path([(xs[0], y + h + 46), (xs[8] - 1, y + h + 46)], BLUE, 2)
+    f.text((xs[0] + xs[8]) / 2, y + h + 62, "vùng có nhồi bit: sau 5 bit giống nhau chèn 1 bit ngược", 12, BLUE, "middle")
+    f.text(24, 238, "Bên phát để ACK recessive; mọi nút nhận đúng (kể cả nút lọc bỏ ID) ghi đè thành dominant.", 12, MUTED)
+    return f
+
+
+@figure
+def can_bittiming():
+    segs = [("SYNC", 1, GRAY_L), ("PROP", 6, BLUE_L), ("PHASE1", 6, AQUA_L), ("PHASE2", 3, ORANGE_L)]
+    f = Fig(740, 270, "Một bit = 16 time quantum; điểm lấy mẫu ở 13/16 = 81,25%")
+    x0, k, y = 60, 38, 120
+    x = x0
+    for name, n, col in segs:
+        for i in range(n):
+            f.rect(x + i * k, y, k, 34, col, INK, .8)
+        f.text(x + n * k / 2, y + 22, name if n > 1 else "S", 12, anchor="middle", bold=True, halo=False)
+        f.text(x + n * k / 2, y + 52, f"{n} t_{{q}}", 11, MUTED, "middle")
+        x += n * k
+    sp = x0 + 13 * k
+    f.arrow(sp, y - 46, sp, y - 2, RED, 2.2)
+    f.text(sp, y - 52, "điểm lấy mẫu", 12, RED, "middle", bold=True)
+    f.path([(x0 - 40, 70), (x0, 70), (x0 + 6, 52), (x0 + 16 * k - 6, 52), (x0 + 16 * k, 70), (x0 + 16 * k + 40, 70)], INK, 2)
+    f.text(x0 + 4, 46, "cạnh mong đợi trong SYNC", 11, MUTED)
+    f.path([(sp - 2 * k, y + 70), (sp, y + 70)], AQUA, 3)
+    f.path([(x0 + 16 * k - 2 * k, y + 88), (x0 + 16 * k, y + 88)], ORANGE, 3)
+    f.text(sp - 2 * k - 8, y + 74, "cạnh đến muộn: kéo dài PHASE1 tối đa SJW", 11, AQUA, "end")
+    f.text(x0 + 14 * k - 8, y + 92, "cạnh đến sớm: rút ngắn PHASE2 tối đa SJW", 11, ORANGE, "end")
+    f.text(x0, 258, "Ví dụ: f_{CAN} = 16 MHz, BRP = 2 → t_{q} = 125 ns, bit = 2 µs → 500 kbit/s. PROP bù trễ khứ hồi khi phân xử.", 12, MUTED)
+    return f
+
+
+@figure
+def can_errors():
+    f = Fig(720, 280, "Cô lập lỗi: mỗi nút tự rút lui khi bộ đếm lỗi tăng")
+    pos = {"A": (120, 130), "P": (360, 130), "B": (600, 130)}
+    f.box(*pos["A"], 170, 66, "Error Active|cờ lỗi 6 bit dominant", AQUA_L, AQUA)
+    f.box(*pos["P"], 170, 66, "Error Passive|cờ lỗi 6 bit recessive", YELLOW + "40", YELLOW)
+    f.box(*pos["B"], 170, 66, "Bus Off|không phát, không ACK", ORANGE_L, RED)
+    f.arrow(205, 115, 275, 115, INK, 1.8)
+    f.text(240, 88, "TEC > 127 hoặc REC > 127", 11, anchor="middle")
+    f.arrow(275, 145, 205, 145, INK, 1.8)
+    f.text(240, 180, "TEC ≤ 127 và REC ≤ 127", 11, anchor="middle")
+    f.arrow(445, 130, 515, 130, INK, 1.8)
+    f.text(480, 120, "TEC > 255", 11, anchor="middle")
+    f.path([(600, 163), (600, 222), (60, 222)], INK, 1.8)
+    f.arrow(60, 222, 60, 165, INK, 1.8)
+    f.text(360, 215, "128 lần 11 bit recessive (và phần mềm cho phép) → TEC = REC = 0", 11, anchor="middle")
+    f.arrow(120, 60, 120, 96, INK, 1.4)
+    f.text(130, 70, "khởi động", 11, MUTED)
+    f.text(20, 250, "Bên phát lỗi: TEC + 8; phát tốt: TEC − 1. Bên nhận lỗi: REC + 1; nhận tốt: REC − 1.", 12, MUTED)
+    f.text(20, 270, "Một board không ai ACK: TEC dừng ở 128 (Error Passive), không bao giờ Bus Off, phát lại mãi.", 12, MUTED)
+    return f
+
+
+def can_frame_time(n, rn, rd=None, worst=True):
+    """Thời gian khung (s), ID chuẩn, gồm IFS. rd=None: Classical CAN."""
+    if rd is None:
+        bits = 8 * n + 47 + ((8 * n + 33) // 4 if worst else 0)
+        return bits / rn
+    nom, dat = 29, 1 + 4 + 8 * n + 4 + (17 if n <= 16 else 21) + (6 if n <= 16 else 7) + 1
+    if worst:
+        s = (17 + 5 + 8 * n - 1) // 4
+        nom, dat = nom + 4, dat + s - 4
+    return nom / rn + dat / rd
+
+
+@figure
+def can_fd_throughput():
+    f = Fig(720, 300, "Thông lượng dữ liệu theo payload (ID chuẩn, nhồi bit xấu nhất)")
+    sizes = [1, 2, 4, 8, 12, 16, 20, 24, 32, 48, 64]
+    a = f.axes(60, 30, 420, 220, (0, 64), (0, 4), "", "byte dữ liệu mỗi khung", "Mbit/s dữ liệu", (0, 8, 16, 24, 32, 48, 64), range(5))
+    series = [(None, 500e3, None, MUTED, "Classical 500 kbit/s"), (None, 1e6, None, INK, "Classical 1 Mbit/s"),
+              (None, 500e3, 2e6, BLUE, "FD 500 k + 2 Mbit/s"), (None, 1e6, 5e6, ORANGE, "FD 1 M + 5 Mbit/s")]
+    for _, rn, rd, c, _ in series:
+        xs = [n for n in sizes if rd or n <= 8]
+        ys = [8 * n / can_frame_time(n, rn, rd) / 1e6 for n in xs]
+        a.line(xs, ys, c, 2.2)
+        a.dots(xs, ys, c, 3)
+    f.legend(500, 60, [(c, lab) for *_, c, lab in series], 22)
+    t = can_frame_time(64, 1e6, 5e6)
+    f.text(500, 170, f"FD 64 byte, 1 M + 5 M: {vi(t * 1e6, 0)} µs/khung,", 12, MUTED)
+    f.text(500, 188, f"{vi(8 * 64 / t / 1e6, 2)} Mbit/s dữ liệu.", 12, MUTED)
+    f.text(500, 212, "Pha phân xử và ACK vẫn ở tốc độ", 12, MUTED)
+    f.text(500, 230, "nominal: payload lớn mới tận dụng", 12, MUTED)
+    f.text(500, 248, "được pha dữ liệu nhanh.", 12, MUTED)
+    return f
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for func in FIGURES:

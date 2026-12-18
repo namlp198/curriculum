@@ -136,7 +136,7 @@ math[display="block"] { margin: .7em 0; }
 <li><a href="#10-to%C3%A1n-r%E1%BB%9Di-r%E1%BA%A1c-thu%E1%BA%ADt-to%C3%A1n-m%E1%BA%ADt-m%C3%A3">Toán rời rạc, thuật toán, mật mã</a> (12)</li>
 <li><a href="#11-th%C3%B4ng-tin-truy%E1%BB%81n-th%C3%B4ng-v%C3%A0-m%E1%BA%A1ng">Thông tin, truyền thông và mạng</a> (16)</li>
 <li><a href="#12-giao-th%E1%BB%A9c-m%E1%BA%A1ng">Giao thức mạng</a> (57)</li>
-<li><a href="#13-vi-%C4%91i%E1%BB%81u-khi%E1%BB%83n-ngo%E1%BA%A1i-vi-v%C3%A0-rtos">Vi điều khiển, ngoại vi và RTOS</a> (47)</li>
+<li><a href="#13-vi-%C4%91i%E1%BB%81u-khi%E1%BB%83n-ngo%E1%BA%A1i-vi-v%C3%A0-rtos">Vi điều khiển, ngoại vi và RTOS</a> (50)</li>
 <li><a href="#14-robot-b%E1%BA%A3n-%C4%91%E1%BB%93-%C4%91%E1%BB%8Bnh-v%E1%BB%8B-l%E1%BA%ADp-k%E1%BA%BF-ho%E1%BA%A1ch">Robot: bản đồ, định vị, lập kế hoạch</a> (15)</li>
 <li><a href="#15-x%E1%BB%AD-l%C3%BD-%E1%BA%A3nh">Xử lý ảnh</a> (18)</li>
 <li><a href="#16-can-bus">CAN bus</a> (60)</li>
@@ -1787,6 +1787,12 @@ math[display="block"] { margin: .7em 0; }
 <td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
 </tr>
 <tr>
+<td><strong>BSP</strong></td>
+<td>Board Support Package</td>
+<td>phần firmware phụ thuộc bảng mạch: bảng chân, clock, trạng thái an toàn</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
 <td><strong>CCR</strong></td>
 <td>Capture/Compare Register</td>
 <td>thanh ghi bắt/so sánh của timer</td>
@@ -1847,10 +1853,16 @@ math[display="block"] { margin: .7em 0; }
 <td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
 </tr>
 <tr>
+<td><strong>HAL</strong></td>
+<td>Hardware Abstraction Layer</td>
+<td>lớp trừu tượng phần cứng (thư viện của hãng cho chip)</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
 <td><strong>HSI</strong></td>
 <td>High-Speed Internal oscillator</td>
 <td>dao động nội tốc độ cao</td>
-<td><a href="18-can-bus.html">18</a></td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
 </tr>
 <tr>
 <td><strong>ISR</strong></td>
@@ -1874,6 +1886,12 @@ math[display="block"] { margin: .7em 0; }
 <td><strong>LDREX/STREX</strong></td>
 <td>Load-Exclusive / Store-Exclusive</td>
 <td>cặp lệnh truy cập độc quyền</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>LL</strong></td>
+<td>Low-Layer</td>
+<td>thư viện truy cập thanh ghi mức thấp của ST</td>
 <td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
 </tr>
 <tr>
@@ -2864,17 +2882,17 @@ math[display="block"] { margin: .7em 0; }
 <h2 id="tra-theo-bảng-chữ-cái">Tra theo bảng chữ cái</h2>
 <p>Mỗi mục ghi số lĩnh vực ở trên.</p>
 <p><strong>A:</strong> ABOM (16) · ACK (13) · ACK/NACK (13) · AD (12) · AdamW (9) · ADC (4) · AIMD (12) · AKAZE (15) · AMD (1) · ANOVA (2) · AP (9) · APB1 (13) · API (9) · AR(1) (2) · ARP (12) · ARPE (13) · ARR (13) · ARW (8) · AS (12) · ATE (14) · AUC (9) · AUTOSAR (16)<br />
-<strong>B:</strong> BA (7) · BAM/CMDT (16) · BASEPRI (13) · BatchNorm (9) · BBR (12) · BDF (3) · BDP (11) · BE (12) · BER (11) · BFD (12) · BFGS (3) · BFS (10) · BGP (12) · BGR (15) · BGR/RGB (15) · BIBO (5) · BLDC (13) · BM25 (9) · BPE (9) · BRIEF (15) · BRP (16) · BRS (16) · BS (16) · BS1 (16) · BS2 (16) · bxCAN (16)<br />
+<strong>B:</strong> BA (7) · BAM/CMDT (16) · BASEPRI (13) · BatchNorm (9) · BBR (12) · BDF (3) · BDP (11) · BE (12) · BER (11) · BFD (12) · BFGS (3) · BFS (10) · BGP (12) · BGR (15) · BGR/RGB (15) · BIBO (5) · BLDC (13) · BM25 (9) · BPE (9) · BRIEF (15) · BRP (16) · BRS (16) · BS (16) · BS1 (16) · BS2 (16) · BSP (13) · bxCAN (16)<br />
 <strong>C:</strong> CAN (16) · CAN FD (16) · CAN XL (16) · CCCR (16) · CCR (13) · CDF (2) · CF (16) · ChArUco (7) · CiA (17) · CIoU (9) · CLAHE (15) · CMOS (4) · CMSIS-DSP (5) · CNN (9) · CNT (13) · COB-ID (17) · COCO (9) · COLAMD (1) · CPHA (13) · CPOL (13) · CPU (13) · CRC (10) · CRC-15 (10) · CRC-16 (10) · CRC-8 (10) · CRC32 (10) · CS (13) · CSM (14) · CSMA/CD (12) · CSP (17) · CSR/CSC (1) · CST (17) · CSV (17)<br />
 <strong>D:</strong> DAR (16) · DBC (16) · DC (4) · DCF (17) · DCU (16) · DDS (12) · DETR (9) · DF (12) · DFS (10) · DFT (5) · DHCP (12) · DID (16) · DIoU (9) · DIP (17) · DLC (16) · DLT (7) · DMA (13) · DNS (12) · DoG (15) · DORA (12) · DP (16) · DSCP (12) · DTFT (5) · DWA (14)<br />
 <strong>E:</strong> E2E (16) · eBGP (12) · ECE (9) · ECMP (12) · ECU (16) · EDF (13) · EDL (16) · EDP (16) · EDS (17) · EEC1 (16) · EF (12) · EGP (12) · EKF (8) · EMA (5) · EMCY (17) · EOF (16) · ESI (16) · ESKF (8)<br />
 <strong>F:</strong> FAST (15) · FCS (12) · FDCAN (16) · FDF (16) · FEJ (8) · FF (16) · FFN (9) · FFT (5) · FIFO (13) · FIR (5) · FLOP (9) · FP16/BF16 (3) · FPN (9) · FPR (9) · FPU (13)<br />
 <strong>G:</strong> GB (18) · GBW (4) · GD (3) · GELU (9) · GiB (18) · GICP (14) · GIoU (9) · GM (6) · GND (4) · GPU (9) · GRE (12) · GroupNorm (9)<br />
-<strong>H:</strong> HDTV (15) · HMAC (10) · HNSW (9) · HOTA (9) · HSI (13) · HSV (15) · HTTP/3 (12) · HTTPS (12)<br />
+<strong>H:</strong> HAL (13) · HDTV (15) · HMAC (10) · HNSW (9) · HOTA (9) · HSI (13) · HSV (15) · HTTP/3 (12) · HTTPS (12)<br />
 <strong>I:</strong> iBGP (12) · ICMP (12) · ICP (14) · ID (18) · IDE (16) · IDF1 (9) · IEEE (3) · IEKF (8) · IFG (12) · IFS (16) · IGP (12) · IIR (5) · IMU (7) · InfoNCE (9) · IoT (11) · IoU (9) · IP (11) · IR (7) · IS-IS (12) · ISO (18) · ISO-TP (16) · ISR (13) · ITU-T (11) · IVF (9) · IW (12) · IWDG (13) · I²C (13)<br />
 <strong>J:</strong> JPEG (15)<br />
 <strong>K:</strong> KCL (4) · KiB (18) · KKT (1) · KL (9) · KV (9) · KVL (4)<br />
-<strong>L:</strong> LACP (12) · LAN (11) · LayerNorm (9) · LDREX/STREX (13) · LiDAR (7) · LIO (14) · LLM (9) · LM (3) · LoG (15) · LoRA (9) · LQR (6) · LR (9) · LSA (12) · LSB (3) · LSI (13) · LSS (17) · LTI (5) · LU (1)<br />
+<strong>L:</strong> LACP (12) · LAN (11) · LayerNorm (9) · LDREX/STREX (13) · LiDAR (7) · LIO (14) · LL (13) · LLM (9) · LM (3) · LoG (15) · LoRA (9) · LQR (6) · LR (9) · LSA (12) · LSB (3) · LSI (13) · LSS (17) · LTI (5) · LU (1)<br />
 <strong>M:</strong> MAC (9) · MAC (10) · MAC (12) · MAE (9) · MAP (2) · mAP (9) · MB (18) · MCC (9) · MCMC (2) · MCU (13) · MED (12) · mIoU (9) · MISO (13) · MLE (2) · MLP (9) · MOSFET (4) · MOSI (13) · MOTA (9) · MPC (6) · MPPI (14) · MQTT (12) · MRR (9) · MSB (3) · MSL (12) · MSP (13) · MSS (11) · MTU (11)<br />
 <strong>N:</strong> NaN (3) · NBT (16) · NDT (14) · NEES (8) · NF (11) · NIS (8) · NLL (9) · NMS (9) · NMT (17) · NRC (16) · NTP (12) · NumPy (3) · NVIC (13)<br />
 <strong>O:</strong> OAEP (10) · OBD-II (16) · OD (17) · ONNX (9) · OPC UA (12) · OpenCV (15) · ORB (15) · OSPF (12)<br />

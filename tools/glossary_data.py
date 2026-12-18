@@ -312,6 +312,9 @@ add("GiB", "gibibyte (1024³ bytes)", "gibi byte", D_UNIT)
 add("ISO", "International Organization for Standardization", "Tổ chức Tiêu chuẩn hóa Quốc tế", D_UNIT)
 
 # ---- Vi điều khiển, RTOS
+add("BSP", "Board Support Package", "phần firmware phụ thuộc bảng mạch: bảng chân, clock, trạng thái an toàn", D_MCU)
+add("HAL", "Hardware Abstraction Layer", "lớp trừu tượng phần cứng (thư viện của hãng cho chip)", D_MCU, sheets=[14])
+add("LL", "Low-Layer", "thư viện truy cập thanh ghi mức thấp của ST", D_MCU, sheets=[14])
 add("MCU", "Microcontroller Unit", "vi điều khiển", D_MCU)
 add("CPU", "Central Processing Unit", "bộ xử lý trung tâm", D_MCU)
 add("RAM", "Random-Access Memory", "bộ nhớ truy cập ngẫu nhiên", D_MCU)

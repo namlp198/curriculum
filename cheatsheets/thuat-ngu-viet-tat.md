@@ -20,7 +20,7 @@ Bảng này và phần chèn tên đầy đủ được sinh từ `tools/glossar
 10. [Toán rời rạc, thuật toán, mật mã](#10-toán-rời-rạc-thuật-toán-mật-mã) (12)
 11. [Thông tin, truyền thông và mạng](#11-thông-tin-truyền-thông-và-mạng) (16)
 12. [Giao thức mạng](#12-giao-thức-mạng) (57)
-13. [Vi điều khiển, ngoại vi và RTOS](#13-vi-điều-khiển-ngoại-vi-và-rtos) (47)
+13. [Vi điều khiển, ngoại vi và RTOS](#13-vi-điều-khiển-ngoại-vi-và-rtos) (50)
 14. [Robot: bản đồ, định vị, lập kế hoạch](#14-robot-bản-đồ-định-vị-lập-kế-hoạch) (15)
 15. [Xử lý ảnh](#15-xử-lý-ảnh) (18)
 16. [CAN bus](#16-can-bus) (60)
@@ -337,6 +337,7 @@ Bảng này và phần chèn tên đầy đủ được sinh từ `tools/glossar
 | **ARR** | Auto-Reload Register | thanh ghi nạp lại tự động | [14](14-vi-dieu-khien-rtos.md) |
 | **BASEPRI** | Base Priority register | thanh ghi ngưỡng ưu tiên ngắt | [14](14-vi-dieu-khien-rtos.md) |
 | **BLDC** | Brushless DC | động cơ DC không chổi than | [14](14-vi-dieu-khien-rtos.md) |
+| **BSP** | Board Support Package | phần firmware phụ thuộc bảng mạch: bảng chân, clock, trạng thái an toàn | [14](14-vi-dieu-khien-rtos.md) |
 | **CCR** | Capture/Compare Register | thanh ghi bắt/so sánh của timer | [14](14-vi-dieu-khien-rtos.md) |
 | **CNT** | Counter register | thanh ghi đếm của timer | [14](14-vi-dieu-khien-rtos.md) |
 | **CPHA** | Clock Phase | pha xung nhịp SPI | [14](14-vi-dieu-khien-rtos.md) |
@@ -347,11 +348,13 @@ Bảng này và phần chèn tên đầy đủ được sinh từ `tools/glossar
 | **EDF** | Earliest Deadline First | lập lịch hạn chót sớm nhất trước | [11](11-toan-roi-rac-thuat-toan.md), [14](14-vi-dieu-khien-rtos.md) |
 | **FIFO** | First In, First Out | vào trước ra trước | [18](18-can-bus.md) |
 | **FPU** | Floating-Point Unit | đơn vị số thực dấu phẩy động | [14](14-vi-dieu-khien-rtos.md) |
-| **HSI** | High-Speed Internal oscillator | dao động nội tốc độ cao | [18](18-can-bus.md) |
+| **HAL** | Hardware Abstraction Layer | lớp trừu tượng phần cứng (thư viện của hãng cho chip) | [14](14-vi-dieu-khien-rtos.md) |
+| **HSI** | High-Speed Internal oscillator | dao động nội tốc độ cao | [14](14-vi-dieu-khien-rtos.md), [18](18-can-bus.md) |
 | **ISR** | Interrupt Service Routine | chương trình phục vụ ngắt | [11](11-toan-roi-rac-thuat-toan.md), [14](14-vi-dieu-khien-rtos.md), [19](19-canopen.md) |
 | **IWDG** | Independent Watchdog | watchdog độc lập | [14](14-vi-dieu-khien-rtos.md) |
 | **I²C** | Inter-Integrated Circuit | bus hai dây giữa các IC | [14](14-vi-dieu-khien-rtos.md), [18](18-can-bus.md) |
 | **LDREX/STREX** | Load-Exclusive / Store-Exclusive | cặp lệnh truy cập độc quyền | [14](14-vi-dieu-khien-rtos.md) |
+| **LL** | Low-Layer | thư viện truy cập thanh ghi mức thấp của ST | [14](14-vi-dieu-khien-rtos.md) |
 | **LSI** | Low-Speed Internal oscillator | dao động nội tốc độ thấp | [14](14-vi-dieu-khien-rtos.md) |
 | **MCU** | Microcontroller Unit | vi điều khiển | [18](18-can-bus.md), [19](19-canopen.md) |
 | **MISO** | Master In, Slave Out | dữ liệu từ slave sang master (SPI) | [14](14-vi-dieu-khien-rtos.md) |
@@ -536,17 +539,17 @@ Bảng này và phần chèn tên đầy đủ được sinh từ `tools/glossar
 Mỗi mục ghi số lĩnh vực ở trên.
 
 **A:** ABOM (16) · ACK (13) · ACK/NACK (13) · AD (12) · AdamW (9) · ADC (4) · AIMD (12) · AKAZE (15) · AMD (1) · ANOVA (2) · AP (9) · APB1 (13) · API (9) · AR(1) (2) · ARP (12) · ARPE (13) · ARR (13) · ARW (8) · AS (12) · ATE (14) · AUC (9) · AUTOSAR (16)  
-**B:** BA (7) · BAM/CMDT (16) · BASEPRI (13) · BatchNorm (9) · BBR (12) · BDF (3) · BDP (11) · BE (12) · BER (11) · BFD (12) · BFGS (3) · BFS (10) · BGP (12) · BGR (15) · BGR/RGB (15) · BIBO (5) · BLDC (13) · BM25 (9) · BPE (9) · BRIEF (15) · BRP (16) · BRS (16) · BS (16) · BS1 (16) · BS2 (16) · bxCAN (16)  
+**B:** BA (7) · BAM/CMDT (16) · BASEPRI (13) · BatchNorm (9) · BBR (12) · BDF (3) · BDP (11) · BE (12) · BER (11) · BFD (12) · BFGS (3) · BFS (10) · BGP (12) · BGR (15) · BGR/RGB (15) · BIBO (5) · BLDC (13) · BM25 (9) · BPE (9) · BRIEF (15) · BRP (16) · BRS (16) · BS (16) · BS1 (16) · BS2 (16) · BSP (13) · bxCAN (16)  
 **C:** CAN (16) · CAN FD (16) · CAN XL (16) · CCCR (16) · CCR (13) · CDF (2) · CF (16) · ChArUco (7) · CiA (17) · CIoU (9) · CLAHE (15) · CMOS (4) · CMSIS-DSP (5) · CNN (9) · CNT (13) · COB-ID (17) · COCO (9) · COLAMD (1) · CPHA (13) · CPOL (13) · CPU (13) · CRC (10) · CRC-15 (10) · CRC-16 (10) · CRC-8 (10) · CRC32 (10) · CS (13) · CSM (14) · CSMA/CD (12) · CSP (17) · CSR/CSC (1) · CST (17) · CSV (17)  
 **D:** DAR (16) · DBC (16) · DC (4) · DCF (17) · DCU (16) · DDS (12) · DETR (9) · DF (12) · DFS (10) · DFT (5) · DHCP (12) · DID (16) · DIoU (9) · DIP (17) · DLC (16) · DLT (7) · DMA (13) · DNS (12) · DoG (15) · DORA (12) · DP (16) · DSCP (12) · DTFT (5) · DWA (14)  
 **E:** E2E (16) · eBGP (12) · ECE (9) · ECMP (12) · ECU (16) · EDF (13) · EDL (16) · EDP (16) · EDS (17) · EEC1 (16) · EF (12) · EGP (12) · EKF (8) · EMA (5) · EMCY (17) · EOF (16) · ESI (16) · ESKF (8)  
 **F:** FAST (15) · FCS (12) · FDCAN (16) · FDF (16) · FEJ (8) · FF (16) · FFN (9) · FFT (5) · FIFO (13) · FIR (5) · FLOP (9) · FP16/BF16 (3) · FPN (9) · FPR (9) · FPU (13)  
 **G:** GB (18) · GBW (4) · GD (3) · GELU (9) · GiB (18) · GICP (14) · GIoU (9) · GM (6) · GND (4) · GPU (9) · GRE (12) · GroupNorm (9)  
-**H:** HDTV (15) · HMAC (10) · HNSW (9) · HOTA (9) · HSI (13) · HSV (15) · HTTP/3 (12) · HTTPS (12)  
+**H:** HAL (13) · HDTV (15) · HMAC (10) · HNSW (9) · HOTA (9) · HSI (13) · HSV (15) · HTTP/3 (12) · HTTPS (12)  
 **I:** iBGP (12) · ICMP (12) · ICP (14) · ID (18) · IDE (16) · IDF1 (9) · IEEE (3) · IEKF (8) · IFG (12) · IFS (16) · IGP (12) · IIR (5) · IMU (7) · InfoNCE (9) · IoT (11) · IoU (9) · IP (11) · IR (7) · IS-IS (12) · ISO (18) · ISO-TP (16) · ISR (13) · ITU-T (11) · IVF (9) · IW (12) · IWDG (13) · I²C (13)  
 **J:** JPEG (15)  
 **K:** KCL (4) · KiB (18) · KKT (1) · KL (9) · KV (9) · KVL (4)  
-**L:** LACP (12) · LAN (11) · LayerNorm (9) · LDREX/STREX (13) · LiDAR (7) · LIO (14) · LLM (9) · LM (3) · LoG (15) · LoRA (9) · LQR (6) · LR (9) · LSA (12) · LSB (3) · LSI (13) · LSS (17) · LTI (5) · LU (1)  
+**L:** LACP (12) · LAN (11) · LayerNorm (9) · LDREX/STREX (13) · LiDAR (7) · LIO (14) · LL (13) · LLM (9) · LM (3) · LoG (15) · LoRA (9) · LQR (6) · LR (9) · LSA (12) · LSB (3) · LSI (13) · LSS (17) · LTI (5) · LU (1)  
 **M:** MAC (9) · MAC (10) · MAC (12) · MAE (9) · MAP (2) · mAP (9) · MB (18) · MCC (9) · MCMC (2) · MCU (13) · MED (12) · mIoU (9) · MISO (13) · MLE (2) · MLP (9) · MOSFET (4) · MOSI (13) · MOTA (9) · MPC (6) · MPPI (14) · MQTT (12) · MRR (9) · MSB (3) · MSL (12) · MSP (13) · MSS (11) · MTU (11)  
 **N:** NaN (3) · NBT (16) · NDT (14) · NEES (8) · NF (11) · NIS (8) · NLL (9) · NMS (9) · NMT (17) · NRC (16) · NTP (12) · NumPy (3) · NVIC (13)  
 **O:** OAEP (10) · OBD-II (16) · OD (17) · ONNX (9) · OPC UA (12) · OpenCV (15) · ORB (15) · OSPF (12)  

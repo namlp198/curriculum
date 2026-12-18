@@ -126,7 +126,25 @@ $$
 
 **Watchdog.** Prescaler 64, reload 499, LSI (Low-Speed Internal oscillator) danh định 32 kHz: timeout 1,0 s. LSI của STM32F4 dao động khoảng 17–47 kHz nên timeout thật là 0,68–1,88 s: đặt timeout theo trường hợp ngắn nhất. Chỉ "cho ăn" watchdog khi mọi task quan trọng đều báo còn sống, không cho ăn trong một ISR timer.
 
-## 7. Lỗi hay gặp
+## 7. BSP: lớp phụ thuộc board
+
+BSP (Board Support Package) gom những gì thay đổi khi đổi bảng mạch, để Application và driver chip không phải sửa.
+
+| Thuộc BSP | Không thuộc BSP |
+|---|---|
+| Bảng chân theo chức năng (`LED_STATUS` = PA5, `RS485_DE` = PB1) | Cấu hình thanh ghi ngoại vi (driver) |
+| Nguồn xung nhịp theo phần cứng (HSE bao nhiêu MHz, bypass hay thạch anh) | Giao thức, bộ lọc, state machine |
+| Thiết bị gắn trên board (địa chỉ I²C, chân chọn chip) | Quyết định bật/tắt tải lúc chạy |
+| Mức an toàn của ngõ ra lúc reset | Hiệu chuẩn lưu trong flash |
+
+- **Thứ tự `board_init()`:** đưa ngõ ra nguy hiểm về mức an toàn trước hết (ghi mức, rồi mới đặt chế độ output) → clock (wait state flash, chờ clock ổn định, đường lùi về HSI (High-Speed Internal oscillator)) → chân còn lại → ngoại vi cấp board cần sớm.
+- **Đặt tên theo chức năng**, không theo nhãn PCB; chân nằm trong bảng `const` để test host kiểm: không trùng chân, mọi ngõ ra có mức an toàn.
+- **HAL (Hardware Abstraction Layer) hay LL (Low-Layer) điều khiển chip; BSP biết board.** Cùng chip, hai board khác nhau dùng chung driver nhưng khác BSP.
+- Tên "BSP" còn chỉ thư mục `Drivers/BSP` của STM32Cube, thư mục `boards/` của Zephyr, hay cả gói bootloader, kernel, device tree của một board Linux nhúng: đọc tài liệu cần biết đang nói cái nào.
+
+Chi tiết và danh sách đưa board mới lên: Module 14, Mục 3.6.
+
+## 8. Lỗi hay gặp
 
 - **Không xóa cờ ngắt ở ngoại vi.** ISR chạy lặp lại ngay khi thoát, chương trình chính đứng hình.
 - **Gọi API RTOS từ ngắt có ưu tiên cao hơn ngưỡng syscall.** Hỏng cấu trúc kernel một cách ngẫu nhiên; bật `configASSERT` để bắt sớm.
@@ -135,6 +153,8 @@ $$
 - **I²C kéo lên quá yếu.** Cạnh lên chậm, lỗi chỉ xuất hiện khi dây dài hoặc thêm thiết bị.
 - **Quên quản lý cache với DMA trên Cortex-M7.** CPU đọc dữ liệu cũ dù DMA đã ghi xong.
 - **Ước lượng stack bằng cảm giác.** Tràn stack ghi đè dữ liệu bên cạnh và gây lỗi ở nơi không liên quan.
+- **Đặt chân PWM là output rồi mới ghi mức an toàn.** Xung ngắn trên cầu H ngay lúc reset.
+- **Rải `#ifdef BOARD_X` trong driver và Application** thay vì đưa khác biệt vào BSP.
 
 ## Nguồn
 

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 290" width="740" height="290" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Giải số phương trình vi phân</title>
+<rect width="740" height="290" fill="#fff"/>
+<clipPath id="c1"><rect x="50" y="35" width="290" height="195"/></clipPath>
+<path d="M50.0 35.0 L50.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<path d="M122.5 35.0 L122.5 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="122.5" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>1</tspan></text>
+<path d="M195.0 35.0 L195.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>2</tspan></text>
+<path d="M267.5 35.0 L267.5 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="267.5" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>3</tspan></text>
+<path d="M340.0 35.0 L340.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="340.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>4</tspan></text>
+<path d="M50.0 230.0 L340.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.0" y="234.0" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<path d="M50.0 137.1 L340.0 137.1" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.0" y="141.1" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0,5</tspan></text>
+<path d="M50.0 44.3 L340.0 44.3" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="44.0" y="48.3" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>1</tspan></text>
+<path d="M50.0 35.0 L50.0 230.0 L340.0 230.0" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="25.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>ẋ = −x, bước h = 1</tspan></text>
+<text x="195.0" y="264.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>t</tspan></text>
+<text x="12.0" y="132.5" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 12.0 132.5)" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>x</tspan></text>
+<path d="M50.0 44.3 L51.2 47.4 L52.4 50.4 L53.6 53.4 L54.9 56.3 L56.1 59.2 L57.3 62.0 L58.5 64.8 L59.7 67.6 L60.9 70.3 L62.1 72.9 L63.3 75.5 L64.6 78.1 L65.8 80.6 L67.0 83.1 L68.2 85.5 L69.4 87.9 L70.6 90.3 L71.8 92.6 L73.1 94.9 L74.3 97.1 L75.5 99.3 L76.7 101.5 L77.9 103.6 L79.1 105.7 L80.3 107.8 L81.5 109.8 L82.8 111.8 L84.0 113.8 L85.2 115.7 L86.4 117.6 L87.6 119.5 L88.8 121.3 L90.0 123.1 L91.3 124.9 L92.5 126.6 L93.7 128.3 L94.9 130.0 L96.1 131.7 L97.3 133.3 L98.5 134.9 L99.7 136.5 L101.0 138.0 L102.2 139.6 L103.4 141.1 L104.6 142.5 L105.8 144.0 L107.0 145.4 L108.2 146.8 L109.5 148.2 L110.7 149.6 L111.9 150.9 L113.1 152.2 L114.3 153.5 L115.5 154.8 L116.7 156.0 L117.9 157.3 L119.2 158.5 L120.4 159.6 L121.6 160.8 L122.8 162.0 L124.0 163.1 L125.2 164.2 L126.4 165.3 L127.7 166.4 L128.9 167.4 L130.1 168.5 L131.3 169.5 L132.5 170.5 L133.7 171.5 L134.9 172.4 L136.2 173.4 L137.4 174.3 L138.6 175.3 L139.8 176.2 L141.0 177.1 L142.2 177.9 L143.4 178.8 L144.6 179.7 L145.9 180.5 L147.1 181.3 L148.3 182.1 L149.5 182.9 L150.7 183.7 L151.9 184.5 L153.1 185.2 L154.4 186.0 L155.6 186.7 L156.8 187.4 L158.0 188.1 L159.2 188.8 L160.4 189.5 L161.6 190.2 L162.8 190.8 L164.1 191.5 L165.3 192.1 L166.5 192.8 L167.7 193.4 L168.9 194.0 L170.1 194.6 L171.3 195.2 L172.6 195.7 L173.8 196.3 L175.0 196.9 L176.2 197.4 L177.4 198.0 L178.6 198.5 L179.8 199.0 L181.0 199.5 L182.3 200.0 L183.5 200.5 L184.7 201.0 L185.9 201.5 L187.1 202.0 L188.3 202.4 L189.5 202.9 L190.8 203.4 L192.0 203.8 L193.2 204.2 L194.4 204.7 L195.6 205.1 L196.8 205.5 L198.0 205.9 L199.2 206.3 L200.5 206.7 L201.7 207.1 L202.9 207.5 L204.1 207.8 L205.3 208.2 L206.5 208.6 L207.7 208.9 L209.0 209.3 L210.2 209.6 L211.4 209.9 L212.6 210.3 L213.8 210.6 L215.0 210.9 L216.2 211.2 L217.4 211.6 L218.7 211.9 L219.9 212.2 L221.1 212.5 L222.3 212.8 L223.5 213.0 L224.7 213.3 L225.9 213.6 L227.2 213.9 L228.4 214.1 L229.6 214.4 L230.8 214.7 L232.0 214.9 L233.2 215.2 L234.4 215.4 L235.6 215.7 L236.9 215.9 L238.1 216.1 L239.3 216.4 L240.5 216.6 L241.7 216.8 L242.9 217.0 L244.1 217.2 L245.4 217.5 L246.6 217.7 L247.8 217.9 L249.0 218.1 L250.2 218.3 L251.4 218.5 L252.6 218.6 L253.8 218.8 L255.1 219.0 L256.3 219.2 L257.5 219.4 L258.7 219.6 L259.9 219.7 L261.1 219.9 L262.3 220.1 L263.6 220.2 L264.8 220.4 L266.0 220.6 L267.2 220.7 L268.4 220.9 L269.6 221.0 L270.8 221.2 L272.1 221.3 L273.3 221.5 L274.5 221.6 L275.7 221.7 L276.9 221.9 L278.1 222.0 L279.3 222.1 L280.5 222.3 L281.8 222.4 L283.0 222.5 L284.2 222.7 L285.4 222.8 L286.6 222.9 L287.8 223.0 L289.0 223.1 L290.3 223.2 L291.5 223.4 L292.7 223.5 L293.9 223.6 L295.1 223.7 L296.3 223.8 L297.5 223.9 L298.7 224.0 L300.0 224.1 L301.2 224.2 L302.4 224.3 L303.6 224.4 L304.8 224.5 L306.0 224.6 L307.2 224.7 L308.5 224.7 L309.7 224.8 L310.9 224.9 L312.1 225.0 L313.3 225.1 L314.5 225.2 L315.7 225.2 L316.9 225.3 L318.2 225.4 L319.4 225.5 L320.6 225.6 L321.8 225.6 L323.0 225.7 L324.2 225.8 L325.4 225.8 L326.7 225.9 L327.9 226.0 L329.1 226.0 L330.3 226.1 L331.5 226.2 L332.7 226.2 L333.9 226.3 L335.1 226.4 L336.4 226.4 L337.6 226.5 L338.8 226.5 L340.0 226.6" fill="none" stroke="#191919" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c1)"/>
+<path d="M50.0 44.3 L122.5 137.1 L195.0 183.6 L267.5 206.8 L340.0 218.4" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" clip-path="url(#c1)"/>
+<circle cx="50.0" cy="44.3" r="4.0" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="122.5" cy="137.1" r="4.0" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="195.0" cy="183.6" r="4.0" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="267.5" cy="206.8" r="4.0" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="340.0" cy="218.4" r="4.0" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<path d="M50.0 44.3 L122.5 160.4 L195.0 203.9 L267.5 220.2 L340.0 226.3" fill="none" stroke="#00b894" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" clip-path="url(#c1)"/>
+<circle cx="50.0" cy="44.3" r="4.0" fill="#00b894" stroke="#fff" stroke-width="1.2"/>
+<circle cx="122.5" cy="160.4" r="4.0" fill="#00b894" stroke="#fff" stroke-width="1.2"/>
+<circle cx="195.0" cy="203.9" r="4.0" fill="#00b894" stroke="#fff" stroke-width="1.2"/>
+<circle cx="267.5" cy="220.2" r="4.0" fill="#00b894" stroke="#fff" stroke-width="1.2"/>
+<circle cx="340.0" cy="226.3" r="4.0" fill="#00b894" stroke="#fff" stroke-width="1.2"/>
+<path d="M50.0 44.3 L122.5 230.0 L195.0 230.0 L267.5 230.0 L340.0 230.0" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" clip-path="url(#c1)"/>
+<circle cx="50.0" cy="44.3" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="122.5" cy="230.0" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="195.0" cy="230.0" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="267.5" cy="230.0" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="340.0" cy="230.0" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<path d="M170.0 58.0 L188.0 58.0" fill="none" stroke="#191919" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="62.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>nghiệm đúng</tspan></text>
+<path d="M170.0 76.0 L188.0 76.0" fill="none" stroke="#257de0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="80.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Euler tiến</tspan></text>
+<path d="M170.0 94.0 L188.0 94.0" fill="none" stroke="#f47230" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="98.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Euler lùi</tspan></text>
+<path d="M170.0 112.0 L188.0 112.0" fill="none" stroke="#00b894" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="195.0" y="116.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>RK4</tspan></text>
+<clipPath id="c2"><rect x="420" y="35" width="290" height="195"/></clipPath>
+<path d="M420.0 35.0 L420.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="420.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<path d="M492.5 35.0 L492.5 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="492.5" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0,1</tspan></text>
+<path d="M565.0 35.0 L565.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="565.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0,2</tspan></text>
+<path d="M637.5 35.0 L637.5 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="637.5" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0,3</tspan></text>
+<path d="M710.0 35.0 L710.0 230.0" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="710.0" y="246.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0,4</tspan></text>
+<path d="M420.0 213.8 L710.0 213.8" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="414.0" y="217.8" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>−10</tspan></text>
+<path d="M420.0 132.5 L710.0 132.5" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="414.0" y="136.5" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0</tspan></text>
+<path d="M420.0 51.2 L710.0 51.2" fill="none" stroke="#e6e6e6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="414.0" y="55.2" font-size="11" fill="#666666" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>10</tspan></text>
+<path d="M420.0 35.0 L420.0 230.0 L710.0 230.0" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="565.0" y="25.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>ẋ = −50x, bước h = 0,05</tspan></text>
+<text x="565.0" y="264.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>t</tspan></text>
+<text x="382.0" y="132.5" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 382.0 132.5)" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>x</tspan></text>
+<path d="M420.0 124.4 L421.2 125.0 L422.4 125.6 L423.6 126.2 L424.9 126.7 L426.1 127.2 L427.3 127.6 L428.5 128.0 L429.7 128.3 L430.9 128.7 L432.1 129.0 L433.3 129.3 L434.6 129.5 L435.8 129.8 L437.0 130.0 L438.2 130.2 L439.4 130.4 L440.6 130.5 L441.8 130.7 L443.1 130.8 L444.3 131.0 L445.5 131.1 L446.7 131.2 L447.9 131.3 L449.1 131.4 L450.3 131.5 L451.5 131.6 L452.8 131.7 L454.0 131.7 L455.2 131.8 L456.4 131.8 L457.6 131.9 L458.8 131.9 L460.0 132.0 L461.3 132.0 L462.5 132.1 L463.7 132.1 L464.9 132.1 L466.1 132.2 L467.3 132.2 L468.5 132.2 L469.7 132.2 L471.0 132.3 L472.2 132.3 L473.4 132.3 L474.6 132.3 L475.8 132.3 L477.0 132.3 L478.2 132.4 L479.5 132.4 L480.7 132.4 L481.9 132.4 L483.1 132.4 L484.3 132.4 L485.5 132.4 L486.7 132.4 L487.9 132.4 L489.2 132.4 L490.4 132.4 L491.6 132.4 L492.8 132.4 L494.0 132.5 L495.2 132.5 L496.4 132.5 L497.7 132.5 L498.9 132.5 L500.1 132.5 L501.3 132.5 L502.5 132.5 L503.7 132.5 L504.9 132.5 L506.2 132.5 L507.4 132.5 L508.6 132.5 L509.8 132.5 L511.0 132.5 L512.2 132.5 L513.4 132.5 L514.6 132.5 L515.9 132.5 L517.1 132.5 L518.3 132.5 L519.5 132.5 L520.7 132.5 L521.9 132.5 L523.1 132.5 L524.4 132.5 L525.6 132.5 L526.8 132.5 L528.0 132.5 L529.2 132.5 L530.4 132.5 L531.6 132.5 L532.8 132.5 L534.1 132.5 L535.3 132.5 L536.5 132.5 L537.7 132.5 L538.9 132.5 L540.1 132.5 L541.3 132.5 L542.6 132.5 L543.8 132.5 L545.0 132.5 L546.2 132.5 L547.4 132.5 L548.6 132.5 L549.8 132.5 L551.0 132.5 L552.3 132.5 L553.5 132.5 L554.7 132.5 L555.9 132.5 L557.1 132.5 L558.3 132.5 L559.5 132.5 L560.8 132.5 L562.0 132.5 L563.2 132.5 L564.4 132.5 L565.6 132.5 L566.8 132.5 L568.0 132.5 L569.2 132.5 L570.5 132.5 L571.7 132.5 L572.9 132.5 L574.1 132.5 L575.3 132.5 L576.5 132.5 L577.7 132.5 L579.0 132.5 L580.2 132.5 L581.4 132.5 L582.6 132.5 L583.8 132.5 L585.0 132.5 L586.2 132.5 L587.4 132.5 L588.7 132.5 L589.9 132.5 L591.1 132.5 L592.3 132.5 L593.5 132.5 L594.7 132.5 L595.9 132.5 L597.2 132.5 L598.4 132.5 L599.6 132.5 L600.8 132.5 L602.0 132.5 L603.2 132.5 L604.4 132.5 L605.6 132.5 L606.9 132.5 L608.1 132.5 L609.3 132.5 L610.5 132.5 L611.7 132.5 L612.9 132.5 L614.1 132.5 L615.4 132.5 L616.6 132.5 L617.8 132.5 L619.0 132.5 L620.2 132.5 L621.4 132.5 L622.6 132.5 L623.8 132.5 L625.1 132.5 L626.3 132.5 L627.5 132.5 L628.7 132.5 L629.9 132.5 L631.1 132.5 L632.3 132.5 L633.6 132.5 L634.8 132.5 L636.0 132.5 L637.2 132.5 L638.4 132.5 L639.6 132.5 L640.8 132.5 L642.1 132.5 L643.3 132.5 L644.5 132.5 L645.7 132.5 L646.9 132.5 L648.1 132.5 L649.3 132.5 L650.5 132.5 L651.8 132.5 L653.0 132.5 L654.2 132.5 L655.4 132.5 L656.6 132.5 L657.8 132.5 L659.0 132.5 L660.3 132.5 L661.5 132.5 L662.7 132.5 L663.9 132.5 L665.1 132.5 L666.3 132.5 L667.5 132.5 L668.7 132.5 L670.0 132.5 L671.2 132.5 L672.4 132.5 L673.6 132.5 L674.8 132.5 L676.0 132.5 L677.2 132.5 L678.5 132.5 L679.7 132.5 L680.9 132.5 L682.1 132.5 L683.3 132.5 L684.5 132.5 L685.7 132.5 L686.9 132.5 L688.2 132.5 L689.4 132.5 L690.6 132.5 L691.8 132.5 L693.0 132.5 L694.2 132.5 L695.4 132.5 L696.7 132.5 L697.9 132.5 L699.1 132.5 L700.3 132.5 L701.5 132.5 L702.7 132.5 L703.9 132.5 L705.1 132.5 L706.4 132.5 L707.6 132.5 L708.8 132.5 L710.0 132.5" fill="none" stroke="#191919" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#c2)"/>
+<path d="M420.0 124.4 L456.2 144.7 L492.5 114.2 L528.8 159.9 L565.0 91.4 L601.2 194.2 L637.5 40.0" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3" clip-path="url(#c2)"/>
+<circle cx="420.0" cy="124.4" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="456.2" cy="144.7" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="492.5" cy="114.2" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="528.8" cy="159.9" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="565.0" cy="91.4" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="601.2" cy="194.2" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="637.5" cy="40.0" r="4.0" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="420.0" cy="124.4" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="456.2" cy="130.2" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="492.5" cy="131.8" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="528.8" cy="132.3" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="565.0" cy="132.4" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="601.2" cy="132.5" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="637.5" cy="132.5" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="673.8" cy="132.5" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<circle cx="710.0" cy="132.5" r="3.4" fill="#f47230" stroke="#fff" stroke-width="1.2"/>
+<text x="395.0" y="282.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Hình phải: hệ cứng. Euler tiến mất ổn định vì hλ = 2,5 &gt; 2; Euler lùi vẫn bám nghiệm.</tspan></text>
+</svg>

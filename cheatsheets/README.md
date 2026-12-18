@@ -4,9 +4,9 @@
 
 | # | Môn | Nội dung chính | HTML | PDF |
 |---|---|---|---|---|
-| 01 | [Đại số tuyến tính](01-dai-so-tuyen-tinh.md) | Trị riêng, SVD, bình phương tối thiểu, số điều kiện | [HTML](export/01-dai-so-tuyen-tinh.html) | [PDF](export/01-dai-so-tuyen-tinh.pdf) |
-| 02 | [Giải tích](02-giai-tich.md) | Đạo hàm, Taylor, gradient, Jacobian, phương trình vi phân | [HTML](export/02-giai-tich.html) | [PDF](export/02-giai-tich.pdf) |
-| 03 | [Xác suất thống kê](03-xac-suat-thong-ke.md) | Bayes, phân phối, hiệp phương sai, khoảng tin cậy | [HTML](export/03-xac-suat-thong-ke.html) | [PDF](export/03-xac-suat-thong-ke.pdf) |
+| 01 | [Đại số tuyến tính](01-dai-so-tuyen-tinh.md) | Hạng, QR, trị riêng, SPD, SVD, PCA, bình phương tối thiểu, Schur, số điều kiện | [HTML](export/01-dai-so-tuyen-tinh.html) | [PDF](export/01-dai-so-tuyen-tinh.pdf) |
+| 02 | [Giải tích](02-giai-tich.md) | Đạo hàm, Taylor, Jacobian, Lagrange, lan truyền ngược, phương trình vi phân, đạo hàm số | [HTML](export/02-giai-tich.html) | [PDF](export/02-giai-tich.pdf) |
+| 03 | [Xác suất thống kê](03-xac-suat-thong-ke.md) | Bayes, phân phối, ước lượng, Monte Carlo, bootstrap, kiểm định, cỡ mẫu, hồi quy | [HTML](export/03-xac-suat-thong-ke.html) | [PDF](export/03-xac-suat-thong-ke.pdf) |
 | 04 | [Tối ưu và phương pháp số](04-toi-uu-phuong-phap-so.md) | Gradient descent, Gauss–Newton, LM, RANSAC, dấu phẩy động | [HTML](export/04-toi-uu-phuong-phap-so.html) | [PDF](export/04-toi-uu-phuong-phap-so.pdf) |
 | 05 | [Mạch điện và xử lý tín hiệu tương tự](05-mach-dien-tin-hieu-tuong-tu.md) | RC, Laplace, op-amp, bộ lọc, nhiễu, ADC, MOSFET | [HTML](export/05-mach-dien-tin-hieu-tuong-tu.html) | [PDF](export/05-mach-dien-tin-hieu-tuong-tu.pdf) |
 | 06 | [Xử lý tín hiệu số](06-xu-ly-tin-hieu-so.md) | Lấy mẫu, FFT, cửa sổ, biến đổi Z, FIR, IIR, fixed-point | [HTML](export/06-xu-ly-tin-hieu-so.html) | [PDF](export/06-xu-ly-tin-hieu-so.pdf) |

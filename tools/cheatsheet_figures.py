@@ -1941,6 +1941,232 @@ def can_fd_throughput():
     return f
 
 
+# ---------------------------------------------------------------- 01–03 (mở rộng)
+
+@figure
+def la_quadratic():
+    f = Fig(740, 270, "Dấu trị riêng quyết định hình dạng của dạng toàn phương")
+    titles = ("Xác định dương: λ = 3; 1", "Nửa xác định: λ = 2; 0", "Không xác định: λ = 1; −1")
+    forms = (lambda x, y: 2 * x * x + 2 * x * y + 2 * y * y, lambda x, y: (x + y) ** 2, lambda x, y: 2 * x * y)
+    notes = ("cực tiểu duy nhất", "máng: cả một đường cực tiểu", "điểm yên ngựa")
+    for i, (title, g, note) in enumerate(zip(titles, forms, notes)):
+        a = f.axes(35 + 240 * i, 35, 190, 180, (-2, 2), (-1.9, 1.9), title, "", "", (-1, 0, 1), (-1, 0, 1), grid=False)
+        a.contour(g, (.5, 1.5, 3, 5, 8), BLUE)
+        if i == 2:
+            a.contour(g, (-.5, -1.5, -3, -5), ORANGE)
+        if i == 1:
+            a.line([-2, 2], [2, -2], INK, 2)
+        else:
+            a.dots([0], [0], INK)
+        f.text(130 + 240 * i, 250, note, 12, MUTED, "middle")
+    return f
+
+
+@figure
+def la_pca():
+    f = Fig(700, 320, "PCA và hồi quy trên cùng năm điểm")
+    pts = [(1, 1), (2, 3), (3, 2), (4, 5), (5, 4)]
+    a = f.axes(50, 25, 290, 245, (0, 6.5), (0, 5.5), "", "x", "y", range(7), range(6))
+    a.line([0, 5.5], [0, 5.5], BLUE, 2.4)
+    a.line([0, 6.5], [.6, 5.8], ORANGE, 2, "6 4")
+    for x, y in pts:
+        m = (x + y) / 2
+        a.line([x, m], [y, m], BLUE, 1.2, "3 3")
+    r = 1 / math.sqrt(2)
+    a.arrow(3, 3, 3 + r * math.sqrt(4.5), 3 + r * math.sqrt(4.5), INK, 2.6)
+    a.arrow(3, 3, 3 - r * math.sqrt(.5), 3 + r * math.sqrt(.5), INK, 2.6)
+    a.dots([q[0] for q in pts], [q[1] for q in pts], AQUA, 5)
+    f.legend(365, 60, [(BLUE, "trục PCA thứ nhất, độ dốc 1"), (ORANGE, "hồi quy y theo x, độ dốc 0,8")], 24)
+    f.text(365, 125, "Mũi tên: √λ_{1} = 2,12 và √λ_{2} = 0,71", 12)
+    f.text(365, 150, "Nét đứt xanh: khoảng cách vuông góc mà", 12, MUTED)
+    f.text(365, 168, "PCA tối thiểu.", 12, MUTED)
+    f.text(365, 193, "Trục 1 giữ 4,5/5 = 90% phương sai.", 12, MUTED)
+    return f
+
+
+@figure
+def la_conditioning():
+    f = Fig(720, 290, "Số điều kiện: nhiễu nhỏ ở vế phải, nghiệm đổi nhiều hay ít")
+    for i, (m, title) in enumerate(((1.0, "Hai đường vuông góc: κ = 1"), (-.8, "Hai đường gần song song"))):
+        a = f.axes(45 + 350 * i, 35, 259, 190, (0, 3), (0, 2.2), title, "x", "y", range(4), range(3))
+        l1 = lambda x: 2 - x
+        a.fn(l1, BLUE)
+        for d, c in ((0, ORANGE), (.15, RED)):
+            g = lambda x, d=d: 1 + m * (x - 1) + d
+            a.fn(g, c, dash="" if d == 0 else "5 4")
+            x = (1 + m - d) / (m + 1)
+            a.dots([x], [l1(x)], c, 5)
+    f.text(360, 282, "Nét đứt đỏ: đường cam dịch lên 0,15. Giao điểm dịch 0,11 ở hình trái và 1,06 ở hình phải.", 12, MUTED, "middle")
+    return f
+
+
+@figure
+def ca_lagrange():
+    f = Fig(660, 310, "Nhân tử Lagrange: đường mức tiếp xúc với ràng buộc")
+    a = f.axes(50, 25, 340, 238, (-1, 4), (-.5, 3), "", "x", "y", range(-1, 5), range(4), grid=False)
+    a.contour(lambda x, y: x * x + y * y, (1, 2.5, 7.5, 10), "#c9ced6")
+    a.contour(lambda x, y: x * x + y * y, (5,), BLUE, w=2.4)
+    a.line([-1, 4], [3, .5], ORANGE, 2.4)
+    a.arrow(1, 2, 1.4, 2.8, INK, 2.4)
+    a.dots([1], [2], RED, 5.5)
+    a.text(1, 2, "(1; 2)", 12, dx=-10, dy=16, anchor="end")
+    a.text(1.4, 2.8, "∇f ∥ ∇g", 12, dx=8, dy=6)
+    f.legend(410, 70, [("#c9ced6", "các đường mức của x² + y²"), (BLUE, "đường mức tối ưu, f = 5"), (ORANGE, "ràng buộc x + 2y = 5")], 24)
+    f.text(410, 160, "Nếu hai đường cắt nhau, đi dọc ràng", 12, MUTED)
+    f.text(410, 178, "buộc vẫn giảm được f. Chỉ khi tiếp", 12, MUTED)
+    f.text(410, 196, "xúc mới không giảm được nữa.", 12, MUTED)
+    return f
+
+
+@figure
+def ca_backprop():
+    f = Fig(760, 240, "Lan truyền ngược qua đồ thị tính toán")
+    w, x, b, t = .5, 2, -.5, 1
+    z = w * x + b
+    y = 1 / (1 + math.exp(-z))
+    L = (y - t) ** 2 / 2
+    dy = y - t
+    dz = dy * y * (1 - y)
+    nodes = ((60, 40, "w"), (60, 170, "b"), (270, 105, "z = wx + b"), (470, 105, "y = σ(z)"), (670, 105, "L = ½(y − t)²"))
+    for (x1, y1), (x2, y2), fwd, bwd in (
+            ((95, 46), (207, 90), f"{vi(w)}", f"{vi(dz * x, 3)}"), ((95, 164), (207, 120), f"{vi(b)}", f"{vi(dz, 4)}"),
+            ((333, 105), (415, 105), f"{vi(z)}", f"{vi(dz, 4)}"), ((525, 105), (607, 105), f"{vi(y, 3)}", f"{vi(dy, 3)}")):
+        f.arrow(x1, y1, x2, y2, INK, 1.8)
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        off = 14 if y1 != y2 else 10
+        f.text(mx, my - off, fwd, 13, BLUE, "middle", bold=True)
+        f.text(mx, my + off + 11, bwd, 13, ORANGE, "middle", bold=True)
+    for i, (px, py, lab) in enumerate(nodes):
+        f.box(px, py, 66 if i < 2 else 120 if i != 3 else 106, 40, lab)
+    f.text(670, 147, f"L = {vi(L, 4)}", 13, BLUE, "middle", bold=True)
+    f.legend(60, 226, [(BLUE, "giá trị khi đi tiến")])
+    f.legend(260, 226, [(ORANGE, "đạo hàm ∂L/∂(·) khi đi ngược")])
+    f.text(740, 226, "x = 2; t = 1", 12, MUTED, "end")
+    return f
+
+
+@figure
+def ca_ode():
+    f = Fig(740, 290, "Giải số phương trình vi phân")
+    a = f.axes(50, 35, 290, 195, (0, 4), (0, 1.05), "ẋ = −x, bước h = 1", "t", "x", range(5), (0, .5, 1), yfmt=vi)
+    a.fn(lambda t: math.exp(-t), INK, w=2.6)
+    h = 1.0
+    rk = 1 - h + h ** 2 / 2 - h ** 3 / 6 + h ** 4 / 24
+    for g, c in ((1 / (1 + h), ORANGE), (rk, AQUA), (1 - h, BLUE)):
+        ys = [g ** k for k in range(5)]
+        a.line(range(5), ys, c, 1.6, "4 3")
+        a.dots(range(5), ys, c)
+    f.legend(170, 62, [(INK, "nghiệm đúng"), (BLUE, "Euler tiến"), (ORANGE, "Euler lùi"), (AQUA, "RK4")], 18)
+    a = f.axes(420, 35, 290, 195, (0, .4), (-12, 12), "ẋ = −50x, bước h = 0,05", "t", "x", (0, .1, .2, .3, .4), (-10, 0, 10), xfmt=vi)
+    a.fn(lambda t: math.exp(-50 * t), INK, w=2.6)
+    ts = [.05 * k for k in range(7)]
+    a.line(ts, [(-1.5) ** k for k in range(7)], BLUE, 1.6, "4 3")
+    a.dots(ts, [(-1.5) ** k for k in range(7)], BLUE)
+    ts = [.05 * k for k in range(9)]
+    a.dots(ts, [(1 / 3.5) ** k for k in range(9)], ORANGE, 3.4)
+    f.text(395, 282, "Hình phải: hệ cứng. Euler tiến mất ổn định vì hλ = 2,5 > 2; Euler lùi vẫn bám nghiệm.", 12, MUTED, "middle")
+    return f
+
+
+@figure
+def ca_fd_error():
+    f = Fig(700, 300, "Sai số đạo hàm số của sin x tại x = 1")
+    a = f.axes(70, 25, 400, 215, (1e-13, 1), (-12, 0), "", "bước h", "sai số tuyệt đối", (1e-12, 1e-9, 1e-6, 1e-3, 1),
+               range(-12, 1, 3), logx=True, xfmt=lambda v: f"10^{{{round(math.log10(v))}}}".replace("-", "−"),
+               yfmt=lambda v: f"10^{{{v}}}".replace("-", "−"))
+    hs = [10 ** (-13 + 13 * k / 90) for k in range(91)]
+    fw = lambda h: (math.sin(1 + h) - math.sin(1)) / h
+    ce = lambda h: (math.sin(1 + h) - math.sin(1 - h)) / (2 * h)
+    for g, c in ((fw, BLUE), (ce, ORANGE)):
+        a.line(hs, [math.log10(max(abs(g(h) - math.cos(1)), 1e-13)) for h in hs], c, 1.8)
+    f.legend(490, 60, [(BLUE, "sai phân tiến"), (ORANGE, "sai phân trung tâm")], 24)
+    f.text(490, 125, "Bước tốt nhất:", 12, bold=True)
+    f.text(490, 145, "tiến ≈ 10^{−8}", 12)
+    f.text(490, 163, "trung tâm ≈ 10^{−5}", 12)
+    f.text(490, 190, "Trái: làm tròn, ~ε/h.", 12, MUTED)
+    f.text(490, 208, "Phải: cắt cụt, ~h hoặc h².", 12, MUTED)
+    return f
+
+
+@figure
+def st_beta():
+    f = Fig(680, 280, "Cập nhật Beta–nhị thức")
+    a = f.axes(50, 25, 430, 200, (0, 1), (0, 10), "", "độ chính xác p", "mật độ", (0, .2, .4, .6, .8, 1), range(0, 11, 2), xfmt=vi)
+
+    def beta(x, p, q):
+        if not 0 < x < 1:
+            return 1.0 if p == q == 1 else 0.0
+        return math.exp(math.lgamma(p + q) - math.lgamma(p) - math.lgamma(q) + (p - 1) * math.log(x) + (q - 1) * math.log(1 - x))
+    items = (((1, 1), MUTED, "chưa có dữ liệu: Beta(1, 1)"), ((10, 2), BLUE, "9/10 đúng: Beta(10, 2)"), ((46, 6), ORANGE, "45/50 đúng: Beta(46, 6)"))
+    for (p, q), c, _ in items:
+        a.fn(lambda x: beta(x, p, q), c, n=400)
+    f.legend(495, 70, [(c, lab) for _, c, lab in items], 26)
+    f.text(495, 160, "Cùng tỉ lệ 90% đúng,", 12, MUTED)
+    f.text(495, 178, "nhiều mẫu hơn thì hẹp hơn.", 12, MUTED)
+    return f
+
+
+@figure
+def st_clt():
+    f = Fig(740, 275, "Trung bình của n mẫu phân phối mũ, λ = 1")
+    for i, n in enumerate((1, 5, 30)):
+        hi = 4 if n == 1 else 2.5
+        top = {1: 1.1, 5: 1.1, 30: 2.5}[n]
+        a = f.axes(40 + 240 * i, 35, 200, 170, (0, hi), (0, top), f"n = {n}", "trung bình mẫu", "", (0, 1, 2, 3, 4) if n == 1 else (0, 1, 2), ())
+        # Trung bình n biến mũ có phân phối Gamma(n, 1/n)
+        g = lambda x, n=n: 0 if x < 0 else math.exp(n * math.log(n) + ((n - 1) * math.log(x) if x > 0 else (0 if n == 1 else -1e3)) - n * x - math.lgamma(n))
+        a.area(g, 0, hi)
+        a.fn(g, BLUE)
+        a.fn(lambda x, n=n: gauss(x, 1, 1 / math.sqrt(n)), ORANGE, dash="5 4", w=1.8)
+    f.legend(190, 267, [(BLUE, "phân phối đúng")])
+    f.legend(370, 267, [(ORANGE, "xấp xỉ N(1, 1/n)")])
+    return f
+
+
+@figure
+def st_ci():
+    f = Fig(740, 265, "40 khoảng tin cậy 95% cho kỳ vọng, n = 25")
+    rnd = random.Random(4)
+    a = f.axes(50, 30, 660, 165, (0, 41), (-1.1, 1.1), "", "thí nghiệm thứ", "", (1, 10, 20, 30, 40), (-1, 0, 1))
+    miss = 0
+    for k in range(1, 41):
+        xs = [rnd.gauss(0, 1) for _ in range(25)]
+        m = sum(xs) / 25
+        e = 2.064 * math.sqrt(sum((v - m) ** 2 for v in xs) / 24) / 5
+        bad = abs(m) > e
+        miss += bad
+        a.line([k, k], [m - e, m + e], RED if bad else BLUE, 2.2)
+        a.dots([k], [m], RED if bad else BLUE, 3)
+    a.hline(0, INK, "", 1.4)
+    f.text(380, 256, f"Đường đen: giá trị thật. Trong 40 khoảng có {miss} khoảng (đỏ) không chứa nó; trung bình dài hạn là 2.", 12, MUTED, "middle")
+    return f
+
+
+@figure
+def st_power():
+    f = Fig(700, 270, "Sai lầm loại I, loại II và lực kiểm định")
+    d, zc = 2.8, 1.96
+    a = f.axes(40, 25, 440, 190, (-3.5, 6.5), (0, .45), "", "thống kê kiểm định z", "", range(-3, 7), ())
+    a.area(lambda x: gauss(x, d), zc, 6.5, AQUA_L)
+    a.area(lambda x: gauss(x, d), -1.5, zc, ORANGE_L)
+    a.area(gauss, zc, 4, "#f7b5b5", opacity=1)
+    a.area(gauss, -3.5, -zc, "#f7b5b5", opacity=1)
+    a.fn(gauss, BLUE)
+    a.fn(lambda x: gauss(x, d), AQUA)
+    a.vline(zc, INK)
+    a.text(0, .41, "H_{0}", 13, BLUE, "middle", bold=True)
+    a.text(d, .41, "H_{1}", 13, AQUA, "middle", bold=True)
+    a.text(zc, .435, "1,96", 11, INK, dx=-4, anchor="end")
+    for y, c, t in ((70, "#f7b5b5", "α/2 mỗi bên = 2,5%"), (96, ORANGE_L, "β = 20%: bỏ sót"), (122, AQUA_L, "lực 1 − β = 80%")):
+        f.rect(500, y - 11, 14, 14, c, AXIS, 1)
+        f.text(522, y, t, 12)
+    f.text(500, 158, "Khoảng cách hai đỉnh là", 12, MUTED)
+    f.text(500, 176, "Δ/SE = 1,96 + 0,84 = 2,8.", 12, MUTED)
+    f.text(500, 194, "Thêm mẫu thì SE giảm và", 12, MUTED)
+    f.text(500, 212, "hai đỉnh tách xa nhau.", 12, MUTED)
+    return f
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for func in FIGURES:

@@ -4,7 +4,7 @@
 >
 > **Đọc trước:** [08. Hình học 3D](08-hinh-hoc-3d.md), [09. Ước lượng trạng thái](09-uoc-luong-trang-thai.md), [11. Dijkstra và A*](11-toan-roi-rac-thuat-toan.md), [07. Điều khiển](07-dieu-khien-tu-dong.md).
 >
-> **Quy ước:** khung robot theo REP-103 (x tiến, y trái, z lên); khoảng cách tính bằng mét.
+> **Quy ước:** khung robot theo REP-103 (ROS Enhancement Proposal 103) (x tiến, y trái, z lên); khoảng cách tính bằng mét.
 
 ## 1. Lưới chiếm dụng
 
@@ -23,8 +23,8 @@ $$
 | Tiên nghiệm $p_0 = 0{,}5$ | $l_0 = 0$; ô chưa quan sát khác với ô trống |
 | Quét tia (Bresenham) | Các ô trên tia nhận $l_{free}$, ô cuối tia nhận $l_{occ}$; tia dài hơn tầm đo tối đa chỉ xóa, không đánh dấu |
 | `nav_msgs/OccupancyGrid` | 0–100 là xác suất theo phần trăm, −1 là chưa biết |
-| Bộ nhớ | 100 m × 100 m ở 5 cm: 2000 × 2000 = 4 triệu ô, 4 MB nếu 1 byte mỗi ô |
-| Biểu diễn khác | OctoMap (3D, cây bát phân), bản đồ độ cao 2,5D, TSDF/ESDF (khoảng cách tới bề mặt) |
+| Bộ nhớ | 100 m × 100 m ở 5 cm: 2000 × 2000 = 4 triệu ô, 4 MB (megabyte) nếu 1 byte mỗi ô |
+| Biểu diễn khác | OctoMap (3D, cây bát phân), bản đồ độ cao 2,5D, TSDF/ESDF (Truncated / Euclidean Signed Distance Field) (khoảng cách tới bề mặt) |
 
 **Ví dụ số.** Ba lần trúng: l = 2,54, p = 0,927. Sau đó hai lần trượt: l = 1,73, p = 0,85. Ô cần nhiều quan sát trái ngược mới đổi trạng thái: lọc được nhiễu nhưng phản ứng chậm với vật di động.
 
@@ -40,16 +40,16 @@ Trong 2D: $\theta = \mathrm{atan2}(H_{12} - H_{21},\ H_{11} + H_{22})$. Thêm h�
 
 | Phương pháp | Hàm chi phí hoặc ý tưởng | Đặc điểm |
 |---|---|---|
-| ICP điểm–điểm | $\sum \lVert R p_i + t - q_i\rVert^2$, $q_i$ là điểm gần nhất | Đơn giản; hội tụ chậm, cần khởi tạo tốt |
+| ICP (Iterative Closest Point) điểm–điểm | $\sum \lVert R p_i + t - q_i\rVert^2$, $q_i$ là điểm gần nhất | Đơn giản; hội tụ chậm, cần khởi tạo tốt |
 | ICP điểm–mặt | $\sum \left(n_i^T(R p_i + t - q_i)\right)^2$ | Hội tụ nhanh hơn nhiều trên bề mặt phẳng; cần pháp tuyến |
-| GICP | Mỗi điểm có hiệp phương sai cục bộ | Gộp hai cách trên; bền hơn |
-| NDT | Mỗi ô lưới là một phân phối Gauss | Hàm chi phí trơn, không cần tìm điểm gần nhất |
-| Correlative (CSM) | Vét cạn một cửa sổ $(x, y, \theta)$ trên lưới xác suất, đa phân giải | Bền với khởi tạo kém; dùng trong slam_toolbox, Cartographer |
+| GICP (Generalized Iterative Closest Point) | Mỗi điểm có hiệp phương sai cục bộ | Gộp hai cách trên; bền hơn |
+| NDT (Normal Distributions Transform) | Mỗi ô lưới là một phân phối Gauss | Hàm chi phí trơn, không cần tìm điểm gần nhất |
+| Correlative CSM (Correlative Scan Matching) | Vét cạn một cửa sổ $(x, y, \theta)$ trên lưới xác suất, đa phân giải | Bền với khởi tạo kém; dùng trong slam_toolbox, Cartographer |
 
 - **Tìm điểm gần nhất:** KD-tree dựng mất $O(n\log n)$, mỗi truy vấn khoảng $O(\log n)$. Hạ mẫu bằng voxel grid trước.
 - **Loại cặp xấu:** bỏ cặp xa hơn một ngưỡng, hoặc dùng hàm mất mát bền (Huber, Cauchy) như ở cheatsheet 04.
 - **Hiệp phương sai của kết quả:** $\approx \sigma^2 (J^T J)^{-1}$; dùng làm nhiễu cho cạnh trong pose graph.
-- **Suy biến:** hành lang thẳng, đường hầm, cánh đồng trống. Trị riêng nhỏ nhất của $J^T J$ gần 0 chỉ ra hướng không được ràng buộc; thuật toán vẫn báo hội tụ nhưng vị trí trôi theo hướng đó. Cách xử lý: gộp odometry/IMU, chỉ cập nhật theo các hướng đủ ràng buộc.
+- **Suy biến:** hành lang thẳng, đường hầm, cánh đồng trống. Trị riêng nhỏ nhất của $J^T J$ gần 0 chỉ ra hướng không được ràng buộc; thuật toán vẫn báo hội tụ nhưng vị trí trôi theo hướng đó. Cách xử lý: gộp odometry/IMU (Inertial Measurement Unit), chỉ cập nhật theo các hướng đủ ràng buộc.
 
 ## 3. Costmap
 
@@ -81,8 +81,8 @@ với $k$ là tham số `cost_scaling_factor`, $r_{ins}$ là bán kính nội ti
 | Dijkstra, A* (NavFn, Smac 2D) | Lưới $(x, y)$ | Tối ưu trên lưới; bỏ qua hướng và động học | Robot vi sai, tròn |
 | Hybrid-A* | $(x, y, \theta)$ liên tục, cung Dubins/Reeds–Shepp | Tôn trọng bán kính quay tối thiểu | Xe kiểu Ackermann, xe kéo |
 | State lattice | Tập chuyển động nguyên thủy tính trước | Mọi mô hình động học | Robot có ràng buộc phức tạp |
-| RRT / RRT* | Lấy mẫu ngẫu nhiên | Đầy đủ theo xác suất; RRT* tối ưu tiệm cận | Không gian nhiều chiều (tay máy) |
-| PRM | Đồ thị mẫu dựng trước | Truy vấn nhiều lần trên cùng bản đồ | Môi trường tĩnh |
+| RRT (Rapidly-exploring Random Tree) / RRT* | Lấy mẫu ngẫu nhiên | Đầy đủ theo xác suất; RRT* tối ưu tiệm cận | Không gian nhiều chiều (tay máy) |
+| PRM (Probabilistic Roadmap) | Đồ thị mẫu dựng trước | Truy vấn nhiều lần trên cùng bản đồ | Môi trường tĩnh |
 
 **Độ dài dư của lưới.** So với đường thẳng Euclid, đường trên lưới 4 hướng dài hơn tới √2 (41%); lưới 8 hướng dài hơn tới 8,2% (ở góc 22,5°). Cần làm mượt (smoother) hoặc dùng planner any-angle nếu muốn đường ngắn thật.
 
@@ -104,9 +104,9 @@ $$
 
 | Controller (Nav2) | Ý tưởng | Hợp với |
 |---|---|---|
-| DWB (DWA) | Lấy mẫu $(v, \omega)$ trong cửa sổ động $[v_c \pm a\Delta t]$, mô phỏng ngắn, chấm điểm bằng các critic | Robot vi sai, holonomic; dễ chỉnh từng tiêu chí |
+| DWB DWA (Dynamic Window Approach) | Lấy mẫu $(v, \omega)$ trong cửa sổ động $[v_c \pm a\Delta t]$, mô phỏng ngắn, chấm điểm bằng các critic | Robot vi sai, holonomic; dễ chỉnh từng tiêu chí |
 | Regulated Pure Pursuit | Pure Pursuit + giảm tốc khi cong gắt hoặc gần vật cản; $L$ tỉ lệ với $v$ | Đường đã mượt, kho bãi, Ackermann |
-| MPPI | Lấy mẫu hàng nghìn chuỗi điều khiển, trọng số $w_k \propto e^{-(S_k - S_{min})/\lambda}$ | Chi phí phức tạp, cần né vật cản động |
+| MPPI (Model Predictive Path Integral) | Lấy mẫu hàng nghìn chuỗi điều khiển, trọng số $w_k \propto e^{-(S_k - S_{min})/\lambda}$ | Chi phí phức tạp, cần né vật cản động |
 | Rotation Shim | Quay tại chỗ về hướng đường trước khi giao cho controller khác | Robot vi sai xuất phát lệch hướng nhiều |
 
 **Quãng đường dừng:** $d = v\,t_{phản\ ứng} + \dfrac{v^2}{2a}$. v = 1 m/s, 0,2 s, a = 0,5 m/s²: 1,2 m. Vùng an toàn và tầm nhìn của cảm biến phải lớn hơn con số này.
@@ -115,21 +115,21 @@ $$
 
 | Chỉ số | Định nghĩa | Đo gì |
 |---|---|---|
-| ATE | RMSE của sai số vị trí sau khi căn chỉnh toàn quỹ đạo: $\sqrt{\frac{1}{N}\sum \lVert \mathrm{trans}(Q_i^{-1} S P_i)\rVert^2}$ | Độ chính xác tổng thể; phụ thuộc cách căn chỉnh |
-| RPE | Sai số chuyển động tương đối trên khoảng $\Delta$: $(Q_i^{-1}Q_{i+\Delta})^{-1}(P_i^{-1}P_{i+\Delta})$ | Độ trôi cục bộ, không phụ thuộc căn chỉnh |
+| ATE (Absolute Trajectory Error) | RMSE (Root Mean Square Error) của sai số vị trí sau khi căn chỉnh toàn quỹ đạo: $\sqrt{\frac{1}{N}\sum \lVert \mathrm{trans}(Q_i^{-1} S P_i)\rVert^2}$ | Độ chính xác tổng thể; phụ thuộc cách căn chỉnh |
+| RPE (Relative Pose Error) | Sai số chuyển động tương đối trên khoảng $\Delta$: $(Q_i^{-1}Q_{i+\Delta})^{-1}(P_i^{-1}P_{i+\Delta})$ | Độ trôi cục bộ, không phụ thuộc căn chỉnh |
 | Trôi | Sai số tịnh tiến / quãng đường, theo % | So sánh odometry |
 
 | Căn chỉnh | Bậc tự do | Dùng khi |
 |---|---|---|
-| SE(3) | 6 | LiDAR, stereo, có tỉ lệ thật |
-| 4-DoF (yaw + tịnh tiến) | 4 | VIO, LIO: trọng lực đã cố định roll và pitch |
+| SE(3) (Special Euclidean group in 3D) | 6 | LiDAR (Light Detection and Ranging), stereo, có tỉ lệ thật |
+| 4-DoF (yaw + tịnh tiến) | 4 | VIO (Visual-Inertial Odometry), LIO (LiDAR-Inertial Odometry): trọng lực đã cố định roll và pitch |
 | Sim(3) | 7 | Chỉ camera đơn, khi tỉ lệ không quan sát được |
 
 Báo cáo nhiều lần chạy, ghi rõ cách ghép thời gian và căn chỉnh; công cụ thường dùng là `evo`.
 
 ## 7. Lỗi hay gặp
 
-- **TF hoặc dấu thời gian sai.** Bản đồ nhòe, scan matching thất bại; kiểm tra TF và đồng bộ đồng hồ trước khi chỉnh tham số.
+- **TF (Transform) hoặc dấu thời gian sai.** Bản đồ nhòe, scan matching thất bại; kiểm tra TF và đồng bộ đồng hồ trước khi chỉnh tham số.
 - **Coi ô chưa biết là trống.** Planner lao vào vùng chưa quét.
 - **Inflation quá lớn.** Cửa hẹp bị chặn; inflation quá nhỏ thì đường đi ôm sát tường.
 - **Lookahead quá ngắn.** Robot dao động quanh đường; quá dài thì cắt góc và đâm vào cạnh.

@@ -146,7 +146,7 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>f</mi><mo>&#x0002F;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></math></span> (rad/mẫu), Nyquist tại <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi></mrow></math></span></td>
 </tr>
 <tr>
-<td>Độ phân giải DFT <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> điểm</td>
+<td>Độ phân giải DFT (Discrete Fourier Transform) <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> điểm</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>f</mi><mo>&#x0003D;</mo><msub><mi>f</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>N</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><msub><mi>T</mi><mrow><mtext>quan&#x000A0;sát</mtext></mrow></msub></mrow></math></span></td>
 </tr>
 </tbody>
@@ -157,7 +157,7 @@ math[display="block"] { margin: .7em 0; }
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002A;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>k</mi></munder><mi>h</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo>&#x02212;</mo><mi>k</mi><mo stretchy="false">]</mo></mrow></math>
 </div>
 <ul>
-<li>LTI được mô tả hoàn toàn bởi đáp ứng xung <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo></mrow></math></span>. Ổn định BIBO khi <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x0007C;</mo><mi>h</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x0007C;</mo><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span>.</li>
+<li>LTI (Linear Time-Invariant) được mô tả hoàn toàn bởi đáp ứng xung <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo></mrow></math></span>. Ổn định BIBO (Bounded-Input Bounded-Output) khi <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x0007C;</mo><mi>h</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x0007C;</mo><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math></span>.</li>
 <li>Độ dài tích chập: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>x</mi></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mi>h</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>.</li>
 <li>Tích chập trong thời gian là phép nhân trong tần số, và ngược lại.</li>
 <li>Tương quan chéo: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>n</mi></msub><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">]</mo></mrow></math></span>. Vị trí đỉnh cho biết độ trễ của <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math></span> so với <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math></span>.</li>
@@ -187,13 +187,13 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><msub><mo>&#x0222B;</mo><mi>T</mi></msub><mi>x</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>j</mi><mn>2</mn><mi>&#x003C0;</mi><mi>k</mi><mi>t</mi><mo>&#x0002F;</mo><mi>T</mi></mrow></msup><mi>d</mi><mi>t</mi></mrow></math></span></td>
 </tr>
 <tr>
-<td>DTFT</td>
+<td>DTFT (Discrete-Time Fourier Transform)</td>
 <td>Rời rạc</td>
 <td>Liên tục, chu kỳ <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>n</mi></msub><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>j</mi><mi>&#x003C9;</mi><mi>n</mi></mrow></msup></mrow></math></span></td>
 </tr>
 <tr>
-<td>DFT (FFT)</td>
+<td>DFT FFT (Fast Fourier Transform)</td>
 <td>Rời rạc, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> mẫu</td>
 <td>Rời rạc, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span> bin</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>j</mi><mn>2</mn><mi>&#x003C0;</mi><mi>k</mi><mi>n</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></msup></mrow></math></span></td>
@@ -255,7 +255,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Hamming</td>
 <td>4</td>
 <td>−41 dB</td>
-<td>Thiết kế FIR</td>
+<td>Thiết kế FIR (Finite Impulse Response)</td>
 </tr>
 <tr>
 <td>Blackman</td>
@@ -283,7 +283,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <th></th>
 <th>FIR</th>
-<th>IIR</th>
+<th>IIR (Infinite Impulse Response)</th>
 </tr>
 </thead>
 <tbody>
@@ -330,7 +330,7 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mrow><mo>&#x02212;</mo><mn>3</mn><mi>d</mi><mi>B</mi></mrow></msub><mo>&#x02248;</mo><mn>0,443</mn><msub><mi>f</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span>; triệt tại <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><msub><mi>f</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>N</mi></mrow></math></span></td>
 </tr>
 <tr>
-<td>EMA</td>
+<td>EMA (Exponential Moving Average)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x02212;</mo><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi><msub><mi>f</mi><mi>c</mi></msub><mo>&#x0002F;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></msup></mrow></math></span></td>
 </tr>
@@ -350,7 +350,7 @@ math[display="block"] { margin: .7em 0; }
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msup><mi>K</mi><mn>2</mn></msup><mi>n</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>b</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><msup><mi>K</mi><mn>2</mn></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>n</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>a</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mi>K</mi><mo>&#x0002B;</mo><msup><mi>K</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></mrow></math>
 </div>
-<p><strong>Ví dụ số.</strong> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>c</mi></msub></mrow></math></span> = 100 Hz, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math></span> = 1 kHz: b₀ = b₂ = 0,06746; b₁ = 0,13491; a₁ = −1,14298; a₂ = 0,41280. Kiểm tra độ lợi DC: (b₀ + b₁ + b₂)/(1 + a₁ + a₂) = 1.</p>
+<p><strong>Ví dụ số.</strong> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>c</mi></msub></mrow></math></span> = 100 Hz, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math></span> = 1 kHz: b₀ = b₂ = 0,06746; b₁ = 0,13491; a₁ = −1,14298; a₂ = 0,41280. Kiểm tra độ lợi DC (Direct Current): (b₀ + b₁ + b₂)/(1 + a₁ + a₂) = 1.</p>
 <pre><code><span class="cm">/* Direct Form II Transposed: 5 phép nhân, 2 biến trạng thái */</span>
 <span class="kt">float</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">z1</span><span class="p">;</span>
 <span class="n">z1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">z2</span><span class="p">;</span>
@@ -367,7 +367,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Q15 (int16)</td>
+<td>Q15 (Q-format fixed-point with 15 fractional bits) (int16)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo>&#x02212;</mo><mn>15</mn></mrow></msup><mo>&#x02248;</mo><mn>3,05</mn><mo>&#x000B7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math></span></td>
 </tr>
@@ -388,8 +388,8 @@ math[display="block"] { margin: .7em 0; }
 <p>Tích chập 2D: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">[</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></msub><mi>h</mi><mo stretchy="false">[</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">]</mo><mi>f</mi><mo stretchy="false">[</mo><mi>i</mi><mo>&#x02212;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>j</mi><mo>&#x02212;</mo><mi>v</mi><mo stretchy="false">]</mo></mrow></math></span>. Kernel tách được (<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0003D;</mo><msub><mi>h</mi><mi>y</mi></msub><msubsup><mi>h</mi><mi>x</mi><mi>T</mi></msubsup></mrow></math></span>, ví dụ Gauss) giảm chi phí mỗi pixel từ <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>k</mi><mn>2</mn></msup></mrow></math></span> xuống <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>k</mi></mrow></math></span> phép nhân. Làm mờ trước khi giảm kích thước ảnh, vì cùng lý do chống chồng phổ.</p>
 <h2 id="9-lỗi-hay-gặp">9. Lỗi hay gặp</h2>
 <ul>
-<li><strong>Lọc sau ADC để chữa aliasing.</strong> Không có tác dụng; phải lọc tương tự hoặc tăng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math></span>.</li>
-<li><strong>Sai dấu hệ số <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>.</strong> SciPy dùng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><msub><mi>a</mi><mn>1</mn></msub><mi>y</mi></mrow></math></span>; CMSIS-DSP lưu hệ số với dấu ngược lại, nên phải đổi dấu <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mn>2</mn></msub></mrow></math></span>.</li>
+<li><strong>Lọc sau ADC (Analog-to-Digital Converter) để chữa aliasing.</strong> Không có tác dụng; phải lọc tương tự hoặc tăng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math></span>.</li>
+<li><strong>Sai dấu hệ số <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math></span>.</strong> SciPy (Scientific Python) dùng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><msub><mi>a</mi><mn>1</mn></msub><mi>y</mi></mrow></math></span>; CMSIS-DSP (Cortex Microcontroller Software Interface Standard – Digital Signal Processing) lưu hệ số với dấu ngược lại, nên phải đổi dấu <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mn>2</mn></msub></mrow></math></span>.</li>
 <li><strong>Dùng <code>filtfilt</code> khi phân tích rồi kỳ vọng kết quả đó trên thiết bị.</strong> <code>filtfilt</code> không nhân quả, không chạy thời gian thực được.</li>
 <li><strong>Nhân hai FFT mà không chèn 0.</strong> Kết quả là tích chập vòng; cần độ dài FFT ít nhất <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>x</mi></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mi>h</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math></span>.</li>
 <li><strong>Dùng IIR bậc cao dạng một đa thức.</strong> Tách thành chuỗi biquad (<code>output='sos'</code>) để ổn định số.</li>

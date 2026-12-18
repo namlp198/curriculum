@@ -31,7 +31,7 @@ $$
 | Tam giác | $\lVert x + y\rVert \le \lVert x\rVert + \lVert y\rVert$ |
 | Chuẩn của tích | $\lVert AB\rVert \le \lVert A\rVert\lVert B\rVert$ |
 
-**Bốn cách nhìn $AB$.** Từng phần tử: hàng nhân cột. Từng cột: cột $j$ của $AB$ là $A$ nhân cột $j$ của $B$. Từng hàng: hàng $i$ của $AB$ là tổ hợp các hàng của $B$. Tổng hạng 1: $AB = \sum_k a_k b_k^T$ với $a_k$ là cột của $A$, $b_k^T$ là hàng của $B$; đây là cách nhìn dẫn tới SVD.
+**Bốn cách nhìn $AB$.** Từng phần tử: hàng nhân cột. Từng cột: cột $j$ của $AB$ là $A$ nhân cột $j$ của $B$. Từng hàng: hàng $i$ của $AB$ là tổ hợp các hàng của $B$. Tổng hạng 1: $AB = \sum_k a_k b_k^T$ với $a_k$ là cột của $A$, $b_k^T$ là hàng của $B$; đây là cách nhìn dẫn tới SVD (Singular Value Decomposition).
 
 Ma trận 2×2 có nghịch đảo khi $ad - bc \neq 0$:
 
@@ -70,7 +70,7 @@ Nghiệm tổng quát luôn là **một nghiệm riêng cộng không gian khôn
 
 | Hình dạng $A$ (đủ hạng) | Số nghiệm | Cách xử lý |
 |---|---|---|
-| Vuông, $m = n$ | Đúng một | LU |
+| Vuông, $m = n$ | Đúng một | LU (Lower–Upper decomposition) |
 | Cao, $m > n$ | Thường không có | Bình phương tối thiểu |
 | Rộng, $m < n$ | Vô số | Nghiệm chuẩn nhỏ nhất, hoặc thêm hiệu chỉnh |
 
@@ -129,7 +129,7 @@ $$
 
 *Dấu của trị riêng quyết định hình dạng của $x^TAx$: cái bát, máng hoặc yên ngựa.*
 
-**SPD:** $A = A^T$ và $x^TAx > 0$ với mọi $x \neq 0$. Các điều kiện tương đương:
+**SPD (Symmetric Positive Definite):** $A = A^T$ và $x^TAx > 0$ với mọi $x \neq 0$. Các điều kiện tương đương:
 
 - mọi trị riêng $\lambda_i > 0$;
 - mọi định thức con chính góc trên trái dương (Sylvester);
@@ -162,11 +162,11 @@ $$
 | Nghịch đảo giả | $A^+ = V \Sigma^+ U^T$, chỉ nghịch đảo các $\sigma_i$ đủ lớn |
 | Nghiệm của $Ah = 0$ với $\lVert h\rVert = 1$ | Cột cuối của $V$ (homography, ma trận cơ bản) |
 | Ma trận quay gần $M$ nhất | $R = U \cdot \mathrm{diag}(1, 1, \det(UV^T)) \cdot V^T$ |
-| PCA | SVD của dữ liệu đã trừ trung bình; phương sai theo trục $i$ là $\sigma_i^2/(n-1)$ |
+| PCA (Principal Component Analysis) | SVD của dữ liệu đã trừ trung bình; phương sai theo trục $i$ là $\sigma_i^2/(n-1)$ |
 
 **Liên hệ.** $\sigma_i^2$ là trị riêng của $A^TA$ và của $AA^T$. Số $\sigma_i$ khác 0 là hạng. Các cột $u_1..u_r$ là cơ sở trực chuẩn của $C(A)$; các cột $v_{r+1}..v_n$ là cơ sở của $N(A)$.
 
-**Xấp xỉ hạng thấp.** Bỏ các $\sigma_i$ nhỏ gây sai số $\lVert A - A_k\rVert_F = \sqrt{\sigma_{k+1}^2 + \dots + \sigma_r^2}$. Với σ = 10; 5; 1; 0,5, giữ $k = 2$ đã chứa 125/126,25 ≈ 99% năng lượng. Ma trận $m \times n$ khi đó chỉ cần $k(m + n)$ số thay vì $mn$; LoRA dựa trên cùng ý tưởng.
+**Xấp xỉ hạng thấp.** Bỏ các $\sigma_i$ nhỏ gây sai số $\lVert A - A_k\rVert_F = \sqrt{\sigma_{k+1}^2 + \dots + \sigma_r^2}$. Với σ = 10; 5; 1; 0,5, giữ $k = 2$ đã chứa 125/126,25 ≈ 99% năng lượng. Ma trận $m \times n$ khi đó chỉ cần $k(m + n)$ số thay vì $mn$; LoRA (Low-Rank Adaptation) dựa trên cùng ý tưởng.
 
 **PCA từng bước:** (1) trừ trung bình từng cột; (2) chia độ lệch chuẩn nếu các cột khác đơn vị; (3) SVD $X = U\Sigma V^T$; (4) cột của $V$ là các trục chính; (5) tọa độ mới là $XV_k$; (6) tỉ lệ phương sai giữ lại là $\sum_{i \le k}\sigma_i^2/\sum_i\sigma_i^2$.
 
@@ -232,11 +232,11 @@ Nếu trạng thái có 100 chiều và phép đo có 3 chiều, dạng này ch�
 | Trị riêng, $A = Q\Lambda Q^T$ | Đối xứng | $O(n^3)$ | PCA, phân tích elip hiệp phương sai |
 | SVD | Mọi ma trận | $O(mn^2)$, hằng số lớn hơn | Gần suy biến, cần biết hạng |
 
-**Ma trận thưa.** Hệ từ SLAM và bundle adjustment có trên 99% phần tử bằng 0. Lưu dạng CSR/CSC, dùng Cholesky thưa, và **sắp lại thứ tự biến** (AMD, COLAMD) để giảm phần tử mới phát sinh khi phân rã. Hệ rất lớn thì dùng gradient liên hợp có tiền xử lý, chỉ cần phép nhân $Ax$.
+**Ma trận thưa.** Hệ từ SLAM (Simultaneous Localization and Mapping) và bundle adjustment có trên 99% phần tử bằng 0. Lưu dạng CSR/CSC (Compressed Sparse Row / Compressed Sparse Column), dùng Cholesky thưa, và **sắp lại thứ tự biến** (AMD (Approximate Minimum Degree), COLAMD (Column Approximate Minimum Degree)) để giảm phần tử mới phát sinh khi phân rã. Hệ rất lớn thì dùng gradient liên hợp có tiền xử lý, chỉ cần phép nhân $Ax$.
 
 **Trong code:**
 
-| Việc | NumPy | Eigen (C++) |
+| Việc | NumPy (Numerical Python) | Eigen (C++) |
 |---|---|---|
 | Giải hệ vuông | `np.linalg.solve(A, b)` | `A.partialPivLu().solve(b)` |
 | Hệ SPD | `scipy.linalg.cho_solve(cho_factor(A), b)` | `A.llt().solve(b)` hoặc `A.ldlt()` |

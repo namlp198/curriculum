@@ -148,7 +148,7 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002B;</mo><mi>A</mi><mi>B</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math></span></td>
 </tr>
 <tr>
-<td>XOR</td>
+<td>XOR (eXclusive OR)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02295;</mo><mi>A</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x02295;</mo><mi>B</mi><mo>&#x02295;</mo><mi>B</mi><mo>&#x0003D;</mo><mi>A</mi></mrow></math></span></td>
 </tr>
@@ -272,7 +272,7 @@ math[display="block"] { margin: .7em 0; }
 <td></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
-<td>Hàng đợi ISR và task, không cấp phát động</td>
+<td>Hàng đợi ISR (Interrupt Service Routine) và task, không cấp phát động</td>
 </tr>
 <tr>
 <td>Bảng băm</td>
@@ -322,7 +322,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>b</mi></msub><mi>a</mi></mrow></math></span></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mi>d</mi></msup><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
-<td>Merge sort, FFT</td>
+<td>Merge sort, FFT (Fast Fourier Transform)</td>
 </tr>
 <tr>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003C;</mo><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>b</mi></msub><mi>a</mi></mrow></math></span></td>
@@ -344,13 +344,13 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>BFS</td>
+<td>BFS (Breadth-First Search)</td>
 <td>Cạnh cùng trọng số</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x0002B;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td>Số bước ít nhất</td>
 </tr>
 <tr>
-<td>DFS</td>
+<td>DFS (Depth-First Search)</td>
 <td></td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x0002B;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td>Sắp xếp topo, phát hiện chu trình</td>
@@ -359,7 +359,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Dijkstra</td>
 <td>Trọng số không âm</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x0002B;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
-<td>OSPF, NavFn</td>
+<td>OSPF (Open Shortest Path First), NavFn</td>
 </tr>
 <tr>
 <td>A*</td>
@@ -422,9 +422,9 @@ math[display="block"] { margin: .7em 0; }
 </tbody>
 </table>
 <p><strong>Ví dụ số.</strong> Băm 32 bit đạt 50% khả năng va chạm ở khoảng 77.000 phần tử, không phải 2 tỉ.</p>
-<p><strong>RSA thu nhỏ.</strong> p = 3, q = 11 → n = 33, φ = 20; e = 3, d = 7 vì 3·7 ≡ 1 (mod 20). Mã hóa 4: 4³ mod 33 = 31. Giải mã: 31⁷ mod 33 = 4. Thực tế dùng khóa từ 2048 bit và đệm OAEP; không tự viết mật mã.</p>
+<p><strong>RSA (Rivest–Shamir–Adleman) thu nhỏ.</strong> p = 3, q = 11 → n = 33, φ = 20; e = 3, d = 7 vì 3·7 ≡ 1 (mod 20). Mã hóa 4: 4³ mod 33 = 31. Giải mã: 31⁷ mod 33 = 4. Thực tế dùng khóa từ 2048 bit và đệm OAEP (Optimal Asymmetric Encryption Padding); không tự viết mật mã.</p>
 <h2 id="6-crc">6. CRC</h2>
-<p>Coi thông điệp là đa thức hệ số 0/1, thêm <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> số 0, chia XOR cho đa thức sinh bậc <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>; phần dư là CRC.</p>
+<p>Coi thông điệp là đa thức hệ số 0/1, thêm <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span> số 0, chia XOR cho đa thức sinh bậc <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>; phần dư là CRC (Cyclic Redundancy Check).</p>
 <p><strong>Ví dụ số.</strong> Thông điệp 1101, đa thức sinh 1011 (x³ + x + 1): 1101000 chia 1011 dư <strong>001</strong>, khung gửi đi là 1101001. Bên nhận chia lại được dư 000.</p>
 <table>
 <thead>
@@ -452,7 +452,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p>Hai bên phải thống nhất: đa thức, giá trị khởi tạo, đảo bit vào/ra, XOR cuối. CRC không chống được người cố ý sửa; muốn vậy dùng HMAC hoặc chữ ký.</p>
+<p>Hai bên phải thống nhất: đa thức, giá trị khởi tạo, đảo bit vào/ra, XOR cuối. CRC không chống được người cố ý sửa; muốn vậy dùng HMAC (Hash-based Message Authentication Code) hoặc chữ ký.</p>
 <h2 id="7-lập-lịch-thời-gian-thực">7. Lập lịch thời gian thực</h2>
 <table>
 <thead>
@@ -463,7 +463,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Độ tải CPU</td>
+<td>Độ tải CPU (Central Processing Unit)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span></td>
 </tr>
 <tr>
@@ -471,7 +471,7 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02264;</mo><mi>n</mi><mo stretchy="false">&#x00028;</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>: 1; 0,828; 0,780; … → 0,693</td>
 </tr>
 <tr>
-<td>EDF, điều kiện cần và đủ (<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span>)</td>
+<td>EDF (Earliest Deadline First), điều kiện cần và đủ (<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></math></span>)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi><mo>&#x02264;</mo><mn>1</mn></mrow></math></span></td>
 </tr>
 <tr>

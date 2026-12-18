@@ -31,16 +31,16 @@ Với sai số bình phương: sai số kỳ vọng = bias² + variance + nhiễ
 | Hai lớp | $-y\ln\hat{p} - (1-y)\ln(1-\hat{p})$ | Bernoulli |
 | Nhiều lớp | $-\ln\hat{p}_{y}$, với $\hat{p} = \mathrm{softmax}(z)$ | Categorical |
 | Mất cân bằng | Focal: $-(1-\hat{p}_y)^\gamma\ln\hat{p}_y$ | |
-| Phát hiện vật thể | $1 - \mathrm{IoU}$ và các biến thể GIoU, DIoU, CIoU | |
+| Phát hiện vật thể | $1 - \mathrm{IoU}$ và các biến thể GIoU (Generalized Intersection over Union), DIoU (Distance Intersection over Union), CIoU (Complete Intersection over Union) | |
 | Phân đoạn | Dice: $1 - \dfrac{2\lvert A \cap B\rvert}{\lvert A\rvert + \lvert B\rvert}$, thường cộng với cross-entropy | Ít nhạy với lớp nền chiếm đa số |
-| Học tương phản | InfoNCE: $-\ln\dfrac{e^{\mathrm{sim}(z_i, z_j)/\tau}}{\sum_k e^{\mathrm{sim}(z_i, z_k)/\tau}}$ | Cặp dương $(i, j)$, các mẫu khác trong batch là âm |
+| Học tương phản | InfoNCE (Information Noise-Contrastive Estimation): $-\ln\dfrac{e^{\mathrm{sim}(z_i, z_j)/\tau}}{\sum_k e^{\mathrm{sim}(z_i, z_k)/\tau}}$ | Cặp dương $(i, j)$, các mẫu khác trong batch là âm |
 | Chưng cất | $\alpha\,\mathrm{CE}(y, p_s) + (1 - \alpha)\,T^2\,D_{KL}(p_t^{(T)} \Vert p_s^{(T)})$ | $p^{(T)}$ là softmax của logit chia $T$ |
 
 $$
 \mathrm{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}, \qquad \frac{\partial \ell_{CE}}{\partial z} = \hat{p} - y_{onehot}
 $$
 
-Hiệu chỉnh L2 co trọng số về 0; L1 tạo nghiệm thưa. Với Adam, dùng weight decay tách rời (AdamW). Label smoothing $\varepsilon$: nhãn đúng thành $1 - \varepsilon + \varepsilon/K$, nhãn khác $\varepsilon/K$.
+Hiệu chỉnh L2 co trọng số về 0; L1 tạo nghiệm thưa. Với Adam, dùng weight decay tách rời AdamW (Adam with decoupled Weight decay). Label smoothing $\varepsilon$: nhãn đúng thành $1 - \varepsilon + \varepsilon/K$, nhãn khác $\varepsilon/K$.
 
 ## 3. Mạng nơ-ron và lan truyền ngược
 
@@ -58,8 +58,8 @@ $$
 
 | Hàm | Dùng ở | Lưu ý |
 |---|---|---|
-| ReLU | Mặc định cho CNN, MLP | Nơ-ron có thể "chết" khi đầu vào luôn âm |
-| GELU, SiLU | Transformer | Trơn, tốn phép tính hơn |
+| ReLU (Rectified Linear Unit) | Mặc định cho CNN (Convolutional Neural Network), MLP (Multi-Layer Perceptron) | Nơ-ron có thể "chết" khi đầu vào luôn âm |
+| GELU (Gaussian Error Linear Unit), SiLU (Sigmoid Linear Unit) | Transformer | Trơn, tốn phép tính hơn |
 | Sigmoid | Đầu ra hai lớp, cổng | Đạo hàm tối đa 0,25: gradient biến mất |
 
 | Khởi tạo | Phương sai trọng số | Dùng với |
@@ -73,23 +73,23 @@ $$
 
 | Chuẩn hóa | Lấy trung bình và phương sai theo | Lưu ý |
 |---|---|---|
-| BatchNorm | Batch và không gian, từng kênh | Suy luận dùng thống kê chạy; kém khi batch < 8 |
-| LayerNorm | Mọi đặc trưng của một mẫu | Không phụ thuộc batch; mặc định của Transformer |
-| GroupNorm | Từng nhóm kênh của một mẫu | Thay BatchNorm khi batch nhỏ (detection, segmentation) |
-| RMSNorm | Chỉ chia cho căn trung bình bình phương | Rẻ hơn LayerNorm; dùng trong nhiều LLM |
+| BatchNorm (Batch Normalization) | Batch và không gian, từng kênh | Suy luận dùng thống kê chạy; kém khi batch < 8 |
+| LayerNorm (Layer Normalization) | Mọi đặc trưng của một mẫu | Không phụ thuộc batch; mặc định của Transformer |
+| GroupNorm (Group Normalization) | Từng nhóm kênh của một mẫu | Thay BatchNorm khi batch nhỏ (detection, segmentation) |
+| RMSNorm | Chỉ chia cho căn trung bình bình phương | Rẻ hơn LayerNorm; dùng trong nhiều LLM (Large Language Model) |
 
 Công thức chung: $y = \gamma\,\dfrac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$. Dropout tỉ lệ $p$ nhân đầu ra giữ lại với $1/(1 - p)$ khi huấn luyện, tắt khi suy luận.
 
 | Kiến trúc | Ý tưởng chính | Dùng cho |
 |---|---|---|
-| ResNet | Kết nối tắt $y = x + F(x)$: gradient đi thẳng qua phép cộng | Backbone phân loại, phát hiện |
+| ResNet (Residual Network) | Kết nối tắt $y = x + F(x)$: gradient đi thẳng qua phép cộng | Backbone phân loại, phát hiện |
 | U-Net | Encoder–decoder có kết nối tắt giữa các mức phân giải | Phân đoạn, ảnh y tế |
-| FPN | Gộp đặc trưng nhiều tỉ lệ từ trên xuống | Phát hiện vật nhỏ và lớn |
-| ViT | Cắt ảnh thành patch, mỗi patch là một token | Backbone khi có nhiều dữ liệu hoặc tiền huấn luyện (DINOv2, MAE) |
+| FPN (Feature Pyramid Network) | Gộp đặc trưng nhiều tỉ lệ từ trên xuống | Phát hiện vật nhỏ và lớn |
+| ViT (Vision Transformer) | Cắt ảnh thành patch, mỗi patch là một token | Backbone khi có nhiều dữ liệu hoặc tiền huấn luyện (DINOv2, MAE) |
 
 **ViT.** Ảnh 224 × 224, patch 16 → 14 × 14 = 196 token (+ 1 token lớp). Chi phí attention tăng theo bình phương số token: patch 8 cho 784 token, attention tốn gấp 16 lần.
 
-**Học chuyển giao.** Ít dữ liệu, miền gần: đóng băng backbone, chỉ huấn luyện đầu ra. Đủ dữ liệu hoặc miền khác: tinh chỉnh toàn bộ với LR nhỏ. Mô hình lớn: LoRA, $W + \frac{\alpha}{r}BA$ với $B \in \mathbb{R}^{d \times r}$, $A \in \mathbb{R}^{r \times k}$, chỉ huấn luyện $r(d + k)$ tham số: ma trận 4096 × 4096 với hạng 8 cần 65536 thay vì 16,8 triệu (0,4%).
+**Học chuyển giao.** Ít dữ liệu, miền gần: đóng băng backbone, chỉ huấn luyện đầu ra. Đủ dữ liệu hoặc miền khác: tinh chỉnh toàn bộ với LR (Learning Rate) nhỏ. Mô hình lớn: LoRA (Low-Rank Adaptation), $W + \frac{\alpha}{r}BA$ với $B \in \mathbb{R}^{d \times r}$, $A \in \mathbb{R}^{r \times k}$, chỉ huấn luyện $r(d + k)$ tham số: ma trận 4096 × 4096 với hạng 8 cần 65536 thay vì 16,8 triệu (0,4%).
 
 ## 5. Tích chập (CNN)
 
@@ -97,7 +97,7 @@ Công thức chung: $y = \gamma\,\dfrac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \
 |---|---|
 | Kích thước đầu ra | $\left\lfloor\dfrac{n + 2p - d(k-1) - 1}{s}\right\rfloor + 1$ |
 | Số tham số | $(k^2C_{in} + 1)C_{out}$ |
-| Phép nhân–cộng (MAC) | $k^2C_{in}C_{out}H_{out}W_{out}$ |
+| Phép nhân–cộng MAC (Multiply–Accumulate) | $k^2C_{in}C_{out}H_{out}W_{out}$ |
 | Trường nhìn của chuỗi tầng | $r_l = r_{l-1} + (k_l - 1)\prod_{i \lt l}s_i$ |
 
 **Ví dụ số.** Ảnh 224, k = 7, s = 2, p = 3 → đầu ra 112. Từ 3 lên 64 kênh: 9472 tham số (có bias).
@@ -114,7 +114,7 @@ $$
 | Mặt nạ nhân quả $M$ | $-\infty$ tại vị trí tương lai |
 | Chi phí theo độ dài chuỗi $T$ | Tính toán $O(T^2d)$ |
 
-Mã hóa vị trí: sin/cos cố định, vector học được (ViT), hoặc RoPE xoay Q và K theo vị trí (đa số LLM). Phần riêng của LLM (token, sinh văn bản, KV cache, RAG) nằm ở [cheatsheet 13](13-llm-va-rag.md).
+Mã hóa vị trí: sin/cos cố định, vector học được (ViT), hoặc RoPE (Rotary Position Embedding) xoay Q và K theo vị trí (đa số LLM). Phần riêng của LLM (token, sinh văn bản, KV cache, RAG (Retrieval-Augmented Generation)) nằm ở [cheatsheet 13](13-llm-va-rag.md).
 
 ## 7. Huấn luyện trong thực tế
 
@@ -123,17 +123,17 @@ Mã hóa vị trí: sin/cos cố định, vector học được (ViT), hoặc Ro
 | Nội dung | Quy tắc thường dùng |
 |---|---|
 | Tìm learning rate | Quét LR tăng theo cấp số nhân trong vài trăm bước; chọn thấp hơn khoảng 10 lần điểm loss tăng vọt |
-| Đổi batch size | Tăng batch $k$ lần thì tăng LR khoảng $k$ lần (SGD) hoặc $\sqrt{k}$ lần (Adam), kèm warmup |
+| Đổi batch size | Tăng batch $k$ lần thì tăng LR khoảng $k$ lần SGD (Stochastic Gradient Descent) hoặc $\sqrt{k}$ lần (Adam), kèm warmup |
 | Warmup | Tăng LR tuyến tính từ gần 0 trong vài trăm tới vài nghìn bước đầu |
 | Mixed precision | bf16 cùng dải số mũ với fp32, không cần loss scaling; fp16 cần loss scaling động |
-| Gradient clipping | Kẹp chuẩn gradient (thường 1,0); bắt buộc với Transformer và RNN |
+| Gradient clipping | Kẹp chuẩn gradient (thường 1,0); bắt buộc với Transformer và RNN (Recurrent Neural Network) |
 | Augmentation | Lật, cắt, đổi màu, mosaic, mixup; biến đổi cả nhãn (hộp, mặt nạ, điểm mốc trái–phải) cho khớp |
 | Tái lập, checkpoint | Cố định seed, ghi phiên bản thư viện; checkpoint lưu cả optimizer, scheduler, số bước |
 
 | Triệu chứng | Kiểm tra trước |
 |---|---|
 | Loss không giảm ngay từ đầu | Nhãn lệch với ảnh, sai chuẩn hóa đầu vào, LR quá nhỏ hoặc quá lớn, quên `zero_grad` |
-| Loss thành NaN | LR quá lớn, log của 0, chia cho 0, tràn fp16 |
+| Loss thành NaN (Not a Number) | LR quá lớn, log của 0, chia cho 0, tràn fp16 |
 | Validation dao động mạnh | Tập validation quá nhỏ, hoặc BatchNorm với batch nhỏ |
 
 ## 8. Đánh giá
@@ -141,41 +141,41 @@ Mã hóa vị trí: sin/cos cố định, vector học được (ViT), hoặc Ro
 | Chỉ số | Công thức | Dùng khi |
 |---|---|---|
 | Precision | $TP/(TP + FP)$ | Báo nhầm tốn kém |
-| Recall / TPR | $TP/(TP + FN)$ | Bỏ sót tốn kém |
-| FPR | $FP/(FP + TN)$ | Trục hoành của ROC |
+| Recall / TPR (True Positive Rate) | $TP/(TP + FN)$ | Bỏ sót tốn kém |
+| FPR (False Positive Rate) | $FP/(FP + TN)$ | Trục hoành của ROC (Receiver Operating Characteristic) |
 | F1 | $2PR/(P + R)$ | Cân bằng precision và recall |
-| MCC | $\dfrac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}$ | Lớp mất cân bằng |
-| RMSE, MAE | $\sqrt{\frac{1}{n}\sum e^2}$, $\frac{1}{n}\sum\lvert e\rvert$ | Hồi quy; RMSE nhạy với outlier |
-| ECE | $\sum_b\frac{n_b}{n}\lvert acc_b - conf_b\rvert$ | Độ tin cậy có đúng không |
+| MCC (Matthews Correlation Coefficient) | $\dfrac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}$ | Lớp mất cân bằng |
+| RMSE (Root Mean Square Error), MAE | $\sqrt{\frac{1}{n}\sum e^2}$, $\frac{1}{n}\sum\lvert e\rvert$ | Hồi quy; RMSE nhạy với outlier |
+| ECE (Expected Calibration Error) | $\sum_b\frac{n_b}{n}\lvert acc_b - conf_b\rvert$ | Độ tin cậy có đúng không |
 
 ![Phân bố điểm, ROC và PR cho cùng một mô hình](images/ml-roc.svg)
 
-*AUC 0,92 trông tốt, nhưng khi chỉ 10% mẫu là dương, precision tại ngưỡng này chỉ 0,37: xem PR khi lớp dương hiếm.*
+*AUC (Area Under the Curve) 0,92 trông tốt, nhưng khi chỉ 10% mẫu là dương, precision tại ngưỡng này chỉ 0,37: xem PR (Precision–Recall) khi lớp dương hiếm.*
 
 Luôn kèm khoảng tin cậy cho chỉ số ([03](03-xac-suat-thong-ke.md), mục 6). Chọn ngưỡng trên tập validation, không trên tập test.
 
 ## 9. Phát hiện, phân đoạn và theo dõi
 
-**Định dạng hộp:** $(x_1, y_1, x_2, y_2)$ theo pixel (VOC, torchvision); $(x, y, w, h)$ từ góc trên trái (COCO); $(c_x, c_y, w, h)$ chuẩn hóa về [0, 1] (YOLO).
+**Định dạng hộp:** $(x_1, y_1, x_2, y_2)$ theo pixel (VOC (Visual Object Classes), torchvision); $(x, y, w, h)$ từ góc trên trái COCO (Common Objects in Context); $(c_x, c_y, w, h)$ chuẩn hóa về [0, 1] YOLO (You Only Look Once).
 
-**IoU nhạy với vật nhỏ.** Hộp 10 × 10 px lệch 2 px theo cả hai trục: IoU = 64/136 ≈ 0,47, rớt dưới ngưỡng 0,5. Hộp 100 × 100 lệch cùng 2 px: IoU ≈ 0,92.
+**IoU (Intersection over Union) nhạy với vật nhỏ.** Hộp 10 × 10 px lệch 2 px theo cả hai trục: IoU = 64/136 ≈ 0,47, rớt dưới ngưỡng 0,5. Hộp 100 × 100 lệch cùng 2 px: IoU ≈ 0,92.
 
 ![NMS giữ hộp điểm cao nhất và bỏ các hộp trùng](images/ml-nms.svg)
 
-**NMS:** lấy hộp điểm cao nhất, bỏ mọi hộp cùng lớp có IoU với nó vượt ngưỡng (thường 0,45–0,7), lặp lại. Ngưỡng thấp làm mất vật đứng sát nhau; ngưỡng cao để lại hộp trùng. DETR, RT-DETR không cần NMS.
+**NMS (Non-Maximum Suppression):** lấy hộp điểm cao nhất, bỏ mọi hộp cùng lớp có IoU với nó vượt ngưỡng (thường 0,45–0,7), lặp lại. Ngưỡng thấp làm mất vật đứng sát nhau; ngưỡng cao để lại hộp trùng. DETR (DEtection TRansformer), RT-DETR (Real-Time DEtection TRansformer) không cần NMS.
 
 | Chỉ số | Định nghĩa | Ghi nhớ |
 |---|---|---|
-| AP | Diện tích dưới đường PR (nội suy) của một lớp | Gộp mọi ngưỡng điểm |
-| mAP@0,5 | Trung bình AP các lớp, hộp đúng khi IoU ≥ 0,5 | Chỉ số kiểu Pascal VOC |
+| AP (Average Precision) | Diện tích dưới đường PR (nội suy) của một lớp | Gộp mọi ngưỡng điểm |
+| mAP (mean Average Precision)@0,5 | Trung bình AP các lớp, hộp đúng khi IoU ≥ 0,5 | Chỉ số kiểu Pascal VOC |
 | mAP@0,5:0,95 | Trung bình thêm trên 10 ngưỡng IoU 0,5; 0,55; …; 0,95 | Chỉ số chính của COCO; đòi hỏi định vị chính xác |
 | Dice | $\dfrac{2\lvert A \cap B\rvert}{\lvert A\rvert + \lvert B\rvert} = \dfrac{2\,\mathrm{IoU}}{1 + \mathrm{IoU}}$ | IoU 0,5 ứng với Dice 0,67 |
-| mIoU | Trung bình IoU theo lớp trên toàn tập | Phân đoạn ngữ nghĩa |
-| MOTA | $1 - \dfrac{\mathrm{FN} + \mathrm{FP} + \mathrm{IDSW}}{\mathrm{GT}}$ | Thiên về phát hiện |
-| IDF1 | $\dfrac{2\,\mathrm{IDTP}}{2\,\mathrm{IDTP} + \mathrm{IDFP} + \mathrm{IDFN}}$ | Thiên về giữ đúng danh tính |
-| HOTA | $\sqrt{\mathrm{DetA} \cdot \mathrm{AssA}}$ | Cân bằng phát hiện và liên kết |
+| mIoU (mean Intersection over Union) | Trung bình IoU theo lớp trên toàn tập | Phân đoạn ngữ nghĩa |
+| MOTA (Multiple Object Tracking Accuracy) | $1 - \dfrac{\mathrm{FN} + \mathrm{FP} + \mathrm{IDSW}}{\mathrm{GT}}$ | Thiên về phát hiện |
+| IDF1 (Identification F1 score) | $\dfrac{2\,\mathrm{IDTP}}{2\,\mathrm{IDTP} + \mathrm{IDFP} + \mathrm{IDFN}}$ | Thiên về giữ đúng danh tính |
+| HOTA (Higher Order Tracking Accuracy) | $\sqrt{\mathrm{DetA} \cdot \mathrm{AssA}}$ | Cân bằng phát hiện và liên kết |
 
-**Theo dõi bằng phát hiện** (SORT, ByteTrack): dự đoán track bằng Kalman vận tốc không đổi ([cheatsheet 09](09-uoc-luong-trang-thai.md)), ghép với phát hiện mới bằng thuật toán Hungary trên chi phí $1 - \mathrm{IoU}$ (DeepSORT thêm đặc trưng ngoại hình; ByteTrack ghép thêm phát hiện điểm thấp để giữ track bị che).
+**Theo dõi bằng phát hiện** (SORT (Simple Online and Realtime Tracking), ByteTrack): dự đoán track bằng Kalman vận tốc không đổi ([cheatsheet 09](09-uoc-luong-trang-thai.md)), ghép với phát hiện mới bằng thuật toán Hungary trên chi phí $1 - \mathrm{IoU}$ (DeepSORT thêm đặc trưng ngoại hình; ByteTrack ghép thêm phát hiện điểm thấp để giữ track bị che).
 
 ## 10. Mô hình cổ điển và tối ưu mô hình
 
@@ -189,12 +189,12 @@ Luôn kèm khoảng tin cậy cho chỉ số ([03](03-xac-suat-thong-ke.md), m�
 
 | Kỹ thuật | Cách làm | Ghi nhớ |
 |---|---|---|
-| PTQ int8 | Đo dải giá trị kích hoạt trên vài trăm ảnh hiệu chuẩn | Không cần huấn luyện lại; ảnh hiệu chuẩn phải giống dữ liệu thật |
-| QAT | Chèn phép lượng tử hóa giả khi huấn luyện | Dùng khi PTQ mất quá nhiều độ chính xác |
+| PTQ (Post-Training Quantization) int8 | Đo dải giá trị kích hoạt trên vài trăm ảnh hiệu chuẩn | Không cần huấn luyện lại; ảnh hiệu chuẩn phải giống dữ liệu thật |
+| QAT (Quantization-Aware Training) | Chèn phép lượng tử hóa giả khi huấn luyện | Dùng khi PTQ mất quá nhiều độ chính xác |
 | Theo kênh (per-channel) | Mỗi kênh đầu ra một $s$ riêng | Gần như bắt buộc cho trọng số tích chập |
 | Tỉa (pruning) | Bỏ trọng số hoặc kênh nhỏ, rồi tinh chỉnh lại | Chỉ tỉa cả kênh mới chắc chắn nhanh hơn |
 
-FP16/BF16 gần như không mất độ chính xác. Khi triển khai (ONNX, TensorRT): so đầu ra với framework gốc trên cùng đầu vào (lệch cỡ 10⁻³ với fp16) → đo độ chính xác → rồi mới đo tốc độ.
+FP16/BF16 (16-bit Floating Point / Brain Floating Point) gần như không mất độ chính xác. Khi triển khai (ONNX (Open Neural Network Exchange), TensorRT): so đầu ra với framework gốc trên cùng đầu vào (lệch cỡ 10⁻³ với fp16) → đo độ chính xác → rồi mới đo tốc độ.
 
 ## 11. Lỗi hay gặp
 
@@ -204,7 +204,7 @@ FP16/BF16 gần như không mất độ chính xác. Khi triển khai (ONNX, Ten
 - **Báo accuracy khi lớp mất cân bằng.** 99% có thể là mô hình luôn đoán "không lỗi".
 - **Không thử quá khớp một batch nhỏ trước.** Nếu loss không về gần 0, pipeline có lỗi.
 - **Nhầm định dạng hộp** (xyxy, xywh, tâm chuẩn hóa) khi đổi framework: mAP gần 0 mà không có lỗi nào.
-- **Tiền xử lý khi triển khai khác khi huấn luyện** (BGR/RGB, chuẩn hóa, cách resize): độ chính xác giảm âm thầm.
+- **Tiền xử lý khi triển khai khác khi huấn luyện** (BGR/RGB (Blue-Green-Red / Red-Green-Blue), chuẩn hóa, cách resize): độ chính xác giảm âm thầm.
 
 ## Nguồn
 

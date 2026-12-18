@@ -18,7 +18,7 @@ $$
 | Nghịch đảo | $R_{BA} = R_{AB}^T$, $t_{BA} = -R_{AB}^T t_{AB}$ |
 | Pose tương đối | $T_{12} = T_{W1}^{-1}T_{W2}$ |
 | Điểm / hướng | Điểm chịu $R$ và $t$; vector hướng chỉ chịu $R$ |
-| SE(2) | $x_A = x_B\cos\theta - y_B\sin\theta + t_x$; $y_A = x_B\sin\theta + y_B\cos\theta + t_y$ |
+| SE(2) (Special Euclidean group in 2D) | $x_A = x_B\cos\theta - y_B\sin\theta + t_x$; $y_A = x_B\sin\theta + y_B\cos\theta + t_y$ |
 
 Quay quanh trục $z$ một góc $\theta$, dương khi ngược chiều kim đồng hồ nhìn từ đầu mút trục z:
 
@@ -31,7 +31,7 @@ $$
 | Biểu diễn | Số tham số | Ưu điểm | Nhược điểm |
 |---|---|---|---|
 | Ma trận $R$ | 9 | Ghép và áp dụng trực tiếp | Cần giữ $R^TR = I$, $\det R = 1$ |
-| Euler / RPY | 3 | Dễ đọc | Suy biến khi pitch = ±90°; nhiều quy ước |
+| Euler / RPY (Roll–Pitch–Yaw) | 3 | Dễ đọc | Suy biến khi pitch = ±90°; nhiều quy ước |
 | Trục–góc $\phi = \theta u$ | 3 | Tối thiểu, hợp để tối ưu | Không duy nhất tại $\theta = \pi$ |
 | Quaternion đơn vị | 4 | Gọn, nội suy tốt | $q$ và $-q$ là một phép quay |
 
@@ -40,7 +40,7 @@ $$
 | Trục–góc → $R$ (Rodrigues) | $R = I + \sin\theta [u]_\times + (1-\cos\theta)[u]_\times^2$ |
 | $R$ → góc | $\theta = \arccos\dfrac{\mathrm{tr}(R) - 1}{2}$ |
 | Trục–góc → quaternion | $q_w = \cos\frac{\theta}{2}$, $q_v = u\sin\frac{\theta}{2}$ |
-| RPY → $R$ (REP-103) | $R = R_z(\psi)R_y(\theta)R_x(\phi)$ |
+| RPY → $R$ REP-103 (ROS Enhancement Proposal 103) | $R = R_z(\psi)R_y(\theta)R_x(\phi)$ |
 | Yaw từ quaternion | $\psi = \mathrm{atan2}(2(wz + xy), 1 - 2(y^2 + z^2))$ |
 
 Ma trận phản đối xứng, với $[a]_\times b = a \times b$:
@@ -53,14 +53,14 @@ $$
 
 | Nơi dùng | Thứ tự |
 |---|---|
-| ROS message, SciPy (mặc định), `coeffs()` của Eigen | x, y, z, w |
+| ROS (Robot Operating System) message, SciPy (Scientific Python) (mặc định), `coeffs()` của Eigen | x, y, z, w |
 | Hàm tạo `Eigen::Quaterniond(w, x, y, z)`, Ceres | w, x, y, z |
 
 ## 3. Nhóm Lie SO(3), SE(3)
 
 ![Không gian tiếp tuyến và ánh xạ mũ](images/ge-manifold.svg)
 
-| Khái niệm | SO(3) |
+| Khái niệm | SO(3) (Special Orthogonal group in 3D) |
 |---|---|
 | Exp | $\mathrm{Exp}(\phi) = I + \dfrac{\sin\theta}{\theta}[\phi]_\times + \dfrac{1-\cos\theta}{\theta^2}[\phi]_\times^2$, $\theta = \lVert\phi\rVert$ |
 | Góc nhỏ | $\mathrm{Exp}(\phi) \approx I + [\phi]_\times$ |
@@ -104,7 +104,7 @@ Frame quang học: z hướng nhìn, x sang phải, y xuống. Thân robot theo 
 | Homography $H$ (cảnh phẳng hoặc quay thuần) | $x' \sim Hx$ | 8 | 4 |
 | Fundamental $F$ | $x'^T F x = 0$, hạng 2 | 7 | 7 (tuyến tính: 8) |
 | Essential $E = [t]_\times R$ | $E = K'^T F K$ | 5 | 5 |
-| PnP | 3D–2D, biết $K$ | 6 | 3 (thêm 1 để chọn nghiệm) |
+| PnP (Perspective-n-Point) | 3D–2D, biết $K$ | 6 | 3 (thêm 1 để chọn nghiệm) |
 | Khớp hai đám mây điểm | 3D–3D | 6 | 3 không thẳng hàng |
 
 Ở đây $x_2 = Rx_1 + t$. Một camera đơn chỉ khôi phục $t$ tới một hệ số tỉ lệ.
@@ -113,21 +113,21 @@ Frame quang học: z hướng nhìn, x sang phải, y xuống. Thân robot theo 
 - **Homography của một mặt phẳng** $n^TX = d$ (trong frame camera 1): $H = K'\left(R - \dfrac{t\,n^T}{d}\right)K^{-1}$. Quay thuần ($t = 0$): $H = K'RK^{-1}$, không phụ thuộc cảnh.
 - **Chọn mô hình:** cảnh gần phẳng hoặc chuyển động gần như chỉ quay thì F và E suy biến; ORB-SLAM chấm cả H và F rồi chọn mô hình tốt hơn.
 
-**Khớp điểm 3D–3D (Kabsch/Umeyama).** Trừ trọng tâm, tính $M = \sum_i q_i p_i^T$ để tìm $q \approx Rp + t$, phân rã $M = U\Sigma V^T$, rồi $R = U \cdot \mathrm{diag}(1,1,\det(UV^T)) \cdot V^T$ và $t = \bar{q} - R\bar{p}$. ICP, NDT khi chưa biết cặp tương ứng: xem [16. Scan matching](16-ban-do-va-lap-ke-hoach-robot.md).
+**Khớp điểm 3D–3D (Kabsch/Umeyama).** Trừ trọng tâm, tính $M = \sum_i q_i p_i^T$ để tìm $q \approx Rp + t$, phân rã $M = U\Sigma V^T$, rồi $R = U \cdot \mathrm{diag}(1,1,\det(UV^T)) \cdot V^T$ và $t = \bar{q} - R\bar{p}$. ICP (Iterative Closest Point), NDT (Normal Distributions Transform) khi chưa biết cặp tương ứng: xem [16. Scan matching](16-ban-do-va-lap-ke-hoach-robot.md).
 
 ## 6. Độ sâu và tam giác hóa
 
-**Tam giác hóa tuyến tính (DLT).** Với ma trận chiếu $P = K[R \mid t]$ có các hàng $p_1^T, p_2^T, p_3^T$, mỗi quan sát $(u, v)$ cho hai phương trình tuyến tính theo $X$ (thuần nhất, 4 chiều):
+**Tam giác hóa tuyến tính DLT (Direct Linear Transform).** Với ma trận chiếu $P = K[R \mid t]$ có các hàng $p_1^T, p_2^T, p_3^T$, mỗi quan sát $(u, v)$ cho hai phương trình tuyến tính theo $X$ (thuần nhất, 4 chiều):
 
 $$
 \begin{bmatrix} u\,p_3^T - p_1^T \\ v\,p_3^T - p_2^T \\ u'\,p_3'^T - p_1'^T \\ v'\,p_3'^T - p_2'^T \end{bmatrix} X = 0
 $$
 
-Nghiệm là cột cuối của $V$ trong SVD (như homography ở [cheatsheet 01](01-dai-so-tuyen-tinh.md)). Chuẩn hóa tọa độ điểm trước khi giải; tinh chỉnh tiếp bằng cực tiểu sai số chiếu lại.
+Nghiệm là cột cuối của $V$ trong SVD (Singular Value Decomposition) (như homography ở [cheatsheet 01](01-dai-so-tuyen-tinh.md)). Chuẩn hóa tọa độ điểm trước khi giải; tinh chỉnh tiếp bằng cực tiểu sai số chiếu lại.
 
 ![Góc thị sai quyết định độ chính xác của tam giác hóa](images/ge-triangulation.svg)
 
-*Cùng sai số góc của hai tia: thị sai nhỏ cho vùng bất định dài theo chiều sâu. Nhiều hệ VO bỏ điểm có thị sai dưới khoảng 1–2°.*
+*Cùng sai số góc của hai tia: thị sai nhỏ cho vùng bất định dài theo chiều sâu. Nhiều hệ VO (Visual Odometry) bỏ điểm có thị sai dưới khoảng 1–2°.*
 
 **Stereo đã nắn** (hai ảnh đã được biến đổi để đường epipolar nằm ngang, cùng hàng):
 
@@ -150,10 +150,10 @@ $$
 | Cảm biến độ sâu | Nguyên lý | Điểm yếu |
 |---|---|---|
 | Stereo thụ động | Khớp vân giữa hai ảnh | Bề mặt trơn, thiếu sáng |
-| Stereo chủ động | Chiếu thêm mẫu chấm IR | Mẫu bị nắng mặt trời át |
+| Stereo chủ động | Chiếu thêm mẫu chấm IR (Infrared) | Mẫu bị nắng mặt trời át |
 | Ánh sáng cấu trúc | Một camera + mẫu chiếu đã biết | Tầm ngắn, nhiễu giữa nhiều thiết bị |
-| ToF | Đo pha hoặc thời gian bay của ánh sáng | Đa đường, "điểm bay" ở mép vật, nhập nhằng pha |
-| LiDAR | Thời gian bay của tia laser quét | Thưa theo chiều dọc; kính, bề mặt đen hấp thụ |
+| ToF (Time of Flight) | Đo pha hoặc thời gian bay của ánh sáng | Đa đường, "điểm bay" ở mép vật, nhập nhằng pha |
+| LiDAR (Light Detection and Ranging) | Thời gian bay của tia laser quét | Thưa theo chiều dọc; kính, bề mặt đen hấp thụ |
 
 ## 7. Hiệu chuẩn và bundle adjustment
 
@@ -163,7 +163,7 @@ $$
 e_{ij} = x_{ij} - \pi\left(K_i,\ T_{C_iW} X_j\right), \qquad \min_{\{T_i\}, \{X_j\}} \sum_{i,j} \rho\left(e_{ij}^T\Sigma_{ij}^{-1}e_{ij}\right)
 $$
 
-$\rho$ là hàm mất mát bền (Huber, Cauchy) để giảm ảnh hưởng của cặp khớp sai. Giải bằng Gauss–Newton hoặc LM ([cheatsheet 04](04-toi-uu-phuong-phap-so.md)).
+$\rho$ là hàm mất mát bền (Huber, Cauchy) để giảm ảnh hưởng của cặp khớp sai. Giải bằng Gauss–Newton hoặc LM (Levenberg–Marquardt) ([cheatsheet 04](04-toi-uu-phuong-phap-so.md)).
 
 ![Cấu trúc thưa của hệ phương trình chuẩn trong bundle adjustment](images/ge-ba-sparsity.svg)
 
@@ -173,18 +173,18 @@ $\rho$ là hàm mất mát bền (Huber, Cauchy) để giảm ảnh hưởng c�
 | Phần bù Schur | Khử khối điểm (chéo khối 3×3, nghịch đảo rẻ) → hệ thu gọn chỉ có biến camera |
 | Ví dụ quy mô | 100 camera, 10000 điểm: 30600 biến, nhưng hệ thu gọn chỉ 600 × 600 |
 | Gauge | Cố định 6 bậc tự do (thêm tỉ lệ = 7 với camera đơn) bằng prior hoặc giữ cố định pose đầu |
-| Khởi tạo | BA chỉ hội tụ cục bộ: cần pose và điểm ban đầu từ PnP, tam giác hóa |
+| Khởi tạo | BA (Bundle Adjustment) chỉ hội tụ cục bộ: cần pose và điểm ban đầu từ PnP, tam giác hóa |
 
-**Hiệu chuẩn nội tham số (Zhang).** Bàn cờ hoặc ChArUco phẳng, 15–30 ảnh, nghiêng nhiều góc và phủ cả các góc ảnh. Sai số chiếu lại RMS dưới khoảng 0,3–0,5 px là tốt, nhưng RMS thấp chưa đủ: nếu không có ảnh nào phủ mép, hệ số méo ở mép vẫn sai. Kiểm tra bằng cách nắn một ảnh mới có đường thẳng dài.
+**Hiệu chuẩn nội tham số (Zhang).** Bàn cờ hoặc ChArUco (Chessboard + ArUco markers) phẳng, 15–30 ảnh, nghiêng nhiều góc và phủ cả các góc ảnh. Sai số chiếu lại RMS (Root Mean Square) dưới khoảng 0,3–0,5 px là tốt, nhưng RMS thấp chưa đủ: nếu không có ảnh nào phủ mép, hệ số méo ở mép vẫn sai. Kiểm tra bằng cách nắn một ảnh mới có đường thẳng dài.
 
-**Hiệu chuẩn ngoại tham số** (camera–IMU, camera–LiDAR) cũng là một bài toán bình phương tối thiểu; cần chuyển động kích thích đủ mọi trục quay và ước lượng cả độ lệch thời gian giữa các cảm biến.
+**Hiệu chuẩn ngoại tham số** (camera–IMU (Inertial Measurement Unit), camera–LiDAR) cũng là một bài toán bình phương tối thiểu; cần chuyển động kích thích đủ mọi trục quay và ước lượng cả độ lệch thời gian giữa các cảm biến.
 
 ## 8. Lỗi hay gặp
 
 - **Không ghi rõ chiều của T.** Đặt tên `T_map_base`; hai chỉ số kề nhau phải khớp khi nhân.
 - **Trộn thứ tự quaternion.** Thử với yaw 90° trước khi tích hợp.
 - **Nội suy từng phần tử của R.** Dùng slerp, và đổi dấu một quaternion nếu tích vô hướng âm.
-- **Quên frame quang học** khi nối camera vào TF.
+- **Quên frame quang học** khi nối camera vào TF (Transform).
 - **Tính góc bằng `arccos` khi góc rất nhỏ.** Kẹp đối số vào [−1, 1] hoặc dùng `atan2`.
 - **Nhân nhiều lần làm $R$ mất trực giao.** Chuẩn hóa quaternion, hoặc chiếu lại bằng SVD.
 - **Tam giác hóa điểm có thị sai rất nhỏ.** Độ sâu gần như ngẫu nhiên; lọc theo góc thị sai, không theo số lần quan sát.

@@ -10,46 +10,46 @@
 
 | Phần | Byte | Ghi chú |
 |---|---|---|
-| Preamble + SFD, khoảng nghỉ (IFG) | 8 + 12 | Chiếm thời gian trên dây, không thấy trong Wireshark |
-| Ethernet header + FCS | 14 + 4 | Khung tối thiểu 64 byte, payload 46–1500 |
-| Thẻ 802.1Q | 4 | VID 12 bit (1–4094 dùng được), PCP 3 bit |
+| Preamble + SFD (Start Frame Delimiter), khoảng nghỉ IFG (Inter-Frame Gap) | 8 + 12 | Chiếm thời gian trên dây, không thấy trong Wireshark |
+| Ethernet header + FCS (Frame Check Sequence) | 14 + 4 | Khung tối thiểu 64 byte, payload 46–1500 |
+| Thẻ 802.1Q | 4 | VID (VLAN Identifier) 12 bit (1–4094 dùng được), PCP (Priority Code Point) 3 bit |
 | IPv4 / IPv6 | 20–60 / 40 | IPv6 không có checksum, router không phân mảnh |
-| TCP / UDP | 20–60 / 8 | MSS = MTU − 40 với IPv4 (1460), − 60 với IPv6 (1440) |
-| VXLAN / GRE / WireGuard (ngoài IPv4) | 50 / 24 / 60 | Hạ MTU bên trong đường hầm tương ứng |
+| TCP (Transmission Control Protocol) / UDP (User Datagram Protocol) | 20–60 / 8 | MSS (Maximum Segment Size) = MTU (Maximum Transmission Unit) − 40 với IPv4 (1460), − 60 với IPv6 (1440) |
+| VXLAN (Virtual eXtensible Local Area Network) / GRE (Generic Routing Encapsulation) / WireGuard (ngoài IPv4) | 50 / 24 / 60 | Hạ MTU bên trong đường hầm tương ứng |
 
-**MTU.** Gói lớn hơn MTU trên đường đi: IPv4 có DF = 1 và IPv6 đều bị loại, router gửi lại ICMP "packet too big". Chặn ICMP là gây hố đen PMTUD: kết nối mở được nhưng treo khi truyền dữ liệu lớn. Cách xử lý: cho phép ICMP cần thiết, hoặc kẹp MSS ở biên đường hầm.
+**MTU.** Gói lớn hơn MTU trên đường đi: IPv4 có DF (Don't Fragment) = 1 và IPv6 đều bị loại, router gửi lại ICMP (Internet Control Message Protocol) "packet too big". Chặn ICMP là gây hố đen PMTUD (Path MTU Discovery): kết nối mở được nhưng treo khi truyền dữ liệu lớn. Cách xử lý: cho phép ICMP cần thiết, hoặc kẹp MSS ở biên đường hầm.
 
 ## 2. Chuyển mạch tầng 2
 
 | Cơ chế | Ghi nhớ |
 |---|---|
-| Học MAC | Ghi MAC nguồn → cổng; MAC đích chưa biết thì flood; mục hết hạn sau 300 s mặc định |
-| ARP | Hỏi broadcast "ai có IP X", trả lời unicast; bảng ARP thường hết hạn sau vài phút |
-| Access / trunk | Access thuộc một VLAN, không gắn thẻ; trunk mang nhiều VLAN có thẻ, trừ native VLAN |
-| STP / RSTP | Root là bridge ID nhỏ nhất (ưu tiên mặc định 32768, bước 4096); STP hội tụ 30–50 s, RSTP thường dưới 1–2 s |
+| Học MAC (Media Access Control) | Ghi MAC nguồn → cổng; MAC đích chưa biết thì flood; mục hết hạn sau 300 s mặc định |
+| ARP (Address Resolution Protocol) | Hỏi broadcast "ai có IP (Internet Protocol) X", trả lời unicast; bảng ARP thường hết hạn sau vài phút |
+| Access / trunk | Access thuộc một VLAN (Virtual Local Area Network), không gắn thẻ; trunk mang nhiều VLAN có thẻ, trừ native VLAN |
+| STP (Spanning Tree Protocol) / RSTP (Rapid Spanning Tree Protocol) | Root là bridge ID (Identifier) nhỏ nhất (ưu tiên mặc định 32768, bước 4096); STP hội tụ 30–50 s, RSTP thường dưới 1–2 s |
 | Chi phí đường STP (802.1D-2004) | 100 Mbit/s: 200000; 1 Gbit/s: 20000; 10 Gbit/s: 2000 |
-| LACP (802.3ad) | Băm theo luồng: một luồng TCP không bao giờ nhanh hơn một liên kết thành viên |
+| LACP (Link Aggregation Control Protocol) (802.3ad) | Băm theo luồng: một luồng TCP không bao giờ nhanh hơn một liên kết thành viên |
 | Multicast IPv4 → MAC | 01:00:5e + 23 bit thấp của địa chỉ nhóm: 32 nhóm IP chung một MAC |
 
 ## 3. Định tuyến
 
-- **Khớp tiền tố dài nhất** quyết định trước; khoảng cách quản trị (AD) chỉ dùng để chọn giữa các nguồn cùng một tiền tố; metric so sánh trong cùng một giao thức.
+- **Khớp tiền tố dài nhất** quyết định trước; khoảng cách quản trị AD (Administrative Distance) chỉ dùng để chọn giữa các nguồn cùng một tiền tố; metric so sánh trong cùng một giao thức.
 
-| Nguồn tuyến (Cisco) | Connected | Static | eBGP | OSPF | IS-IS | RIP | iBGP |
+| Nguồn tuyến (Cisco) | Connected | Static | eBGP (external Border Gateway Protocol) | OSPF (Open Shortest Path First) | IS-IS (Intermediate System to Intermediate System) | RIP (Routing Information Protocol) | iBGP (internal Border Gateway Protocol) |
 |---|---|---|---|---|---|---|---|
 | AD | 0 | 1 | 20 | 110 | 115 | 120 | 200 |
 
 | Loại | Giao thức | Đặc điểm |
 |---|---|---|
 | Vector khoảng cách | RIP | Đếm hop, tối đa 15; hội tụ chậm, đếm tới vô cùng |
-| Trạng thái liên kết | OSPF, IS-IS | Mỗi router có bản đồ đầy đủ, chạy Dijkstra; chia vùng (area) để giới hạn LSA |
-| Vector đường đi | BGP | Chọn theo chính sách và AS path; TCP 179 |
+| Trạng thái liên kết | OSPF, IS-IS | Mỗi router có bản đồ đầy đủ, chạy Dijkstra; chia vùng (area) để giới hạn LSA (Link-State Advertisement) |
+| Vector đường đi | BGP (Border Gateway Protocol) | Chọn theo chính sách và AS (Autonomous System) path; TCP 179 |
 
-**OSPF.** Chi phí = băng thông tham chiếu / băng thông giao diện. Tham chiếu mặc định 100 Mbit/s nên mọi liên kết từ 100 Mbit/s trở lên đều có chi phí 1: nâng lên 100 Gbit/s thì 1G = 100, 10G = 10, 100G = 1, và phải đặt giống nhau trên mọi router. Hello/dead mặc định 10/40 s; hội tụ nhanh dùng BFD (ví dụ 50 ms × 3 = 150 ms).
+**OSPF.** Chi phí = băng thông tham chiếu / băng thông giao diện. Tham chiếu mặc định 100 Mbit/s nên mọi liên kết từ 100 Mbit/s trở lên đều có chi phí 1: nâng lên 100 Gbit/s thì 1G = 100, 10G = 10, 100G = 1, và phải đặt giống nhau trên mọi router. Hello/dead mặc định 10/40 s; hội tụ nhanh dùng BFD (Bidirectional Forwarding Detection) (ví dụ 50 ms × 3 = 150 ms).
 
-**Thứ tự chọn đường BGP (rút gọn):** weight cao (Cisco) → local preference cao → tự khởi tạo → AS path ngắn → origin IGP < EGP < incomplete → MED thấp → eBGP hơn iBGP → metric IGP tới next hop thấp → router ID thấp.
+**Thứ tự chọn đường BGP (rút gọn):** weight cao (Cisco) → local preference cao → tự khởi tạo → AS path ngắn → origin IGP (Interior Gateway Protocol) < EGP (Exterior Gateway Protocol) < incomplete → MED (Multi-Exit Discriminator) thấp → eBGP hơn iBGP → metric IGP tới next hop thấp → router ID thấp.
 
-**ECMP.** Chia tải theo hàm băm 5-tuple; các gói của một luồng đi cùng đường nên không bị đảo thứ tự. Một vài luồng lớn ("elephant") vẫn có thể làm lệch tải.
+**ECMP (Equal-Cost Multi-Path).** Chia tải theo hàm băm 5-tuple; các gói của một luồng đi cùng đường nên không bị đảo thứ tự. Một vài luồng lớn ("elephant") vẫn có thể làm lệch tải.
 
 ## 4. TCP, UDP và QUIC
 
@@ -57,12 +57,12 @@
 
 | Nội dung | Giá trị |
 |---|---|
-| Thiết lập | 1 RTT trước byte dữ liệu đầu tiên; TLS 1.3 thêm 1 RTT; QUIC gộp cả hai thành 1 RTT, 0-RTT khi nối lại |
-| Cửa sổ nhận | Trường 16 bit × window scale (tới $2^{14}$) → tối đa khoảng 1 GiB |
-| RTO (RFC 6298) | $\mathrm{SRTT} + 4\,\mathrm{RTTVAR}$, với $\alpha = 1/8$, $\beta = 1/4$; tối thiểu 1 s theo RFC, Linux dùng 200 ms |
-| Phát lại nhanh | Sau 3 ACK trùng, không chờ RTO |
+| Thiết lập | 1 RTT (Round-Trip Time) trước byte dữ liệu đầu tiên; TLS (Transport Layer Security) 1.3 thêm 1 RTT; QUIC gộp cả hai thành 1 RTT, 0-RTT khi nối lại |
+| Cửa sổ nhận | Trường 16 bit × window scale (tới $2^{14}$) → tối đa khoảng 1 GiB (gibibyte) |
+| RTO (Retransmission Timeout, RFC (Request for Comments) 6298) | $\mathrm{SRTT} + 4\,\mathrm{RTTVAR}$, với $\alpha = 1/8$, $\beta = 1/4$; tối thiểu 1 s theo RFC, Linux dùng 200 ms |
+| Phát lại nhanh | Sau 3 ACK (Acknowledge) trùng, không chờ RTO |
 | Cửa sổ tắc nghẽn ban đầu | 10 MSS (RFC 6928) |
-| TIME_WAIT | 2 MSL; Linux giữ 60 s ở phía đóng trước |
+| TIME_WAIT | 2 MSL (Maximum Segment Lifetime); Linux giữ 60 s ở phía đóng trước |
 | Thông lượng tối đa | $\min(\mathrm{cwnd}, \mathrm{rwnd}) / \mathrm{RTT}$ |
 
 ![Cửa sổ tắc nghẽn của TCP Reno theo thời gian](images/np-cwnd.svg)
@@ -71,46 +71,46 @@
 
 | Thuật toán | Phản ứng |
 |---|---|
-| Reno | Tăng cộng, giảm nhân (AIMD): +1 MSS/RTT, ×0,5 khi mất gói |
-| CUBIC (mặc định Linux) | $W(t) = C(t - K)^3 + W_{max}$, $C = 0{,}4$, giảm ×0,7: hồi phục nhanh trên đường BDP lớn |
-| BBR | Ước lượng băng thông nút cổ chai và RTT nhỏ nhất, không coi mất gói là tín hiệu chính |
+| Reno | Tăng cộng, giảm nhân AIMD (Additive Increase, Multiplicative Decrease): +1 MSS/RTT, ×0,5 khi mất gói |
+| CUBIC (mặc định Linux) | $W(t) = C(t - K)^3 + W_{max}$, $C = 0{,}4$, giảm ×0,7: hồi phục nhanh trên đường BDP (Bandwidth–Delay Product) lớn |
+| BBR (Bottleneck Bandwidth and Round-trip propagation time) | Ước lượng băng thông nút cổ chai và RTT nhỏ nhất, không coi mất gói là tín hiệu chính |
 
-**Ví dụ số.** Slow start cần $\log_2(\mathrm{BDP}/\mathrm{IW})$ RTT để lấp đường truyền. BDP 625 kB, IW = 10 × 1460 byte: khoảng 5,4 → 6 RTT, tức 300 ms ở RTT 50 ms. Tải một tệp 100 kB sẽ xong trước khi tới tốc độ đỉnh: với tệp nhỏ, RTT quan trọng hơn băng thông.
+**Ví dụ số.** Slow start cần $\log_2(\mathrm{BDP}/\mathrm{IW})$ RTT để lấp đường truyền. BDP 625 kB, IW (Initial Window) = 10 × 1460 byte: khoảng 5,4 → 6 RTT, tức 300 ms ở RTT 50 ms. Tải một tệp 100 kB sẽ xong trước khi tới tốc độ đỉnh: với tệp nhỏ, RTT quan trọng hơn băng thông.
 
-**UDP** không có điều khiển tắc nghẽn, không đảm bảo thứ tự: ứng dụng (RTP, DDS, QUIC) tự lo. **QUIC** chạy trên UDP, mã hóa sẵn, nhiều stream độc lập nên mất một gói không chặn các stream khác (khác TCP bị chặn đầu hàng).
+**UDP** không có điều khiển tắc nghẽn, không đảm bảo thứ tự: ứng dụng (RTP (Real-time Transport Protocol), DDS (Data Distribution Service), QUIC) tự lo. **QUIC** chạy trên UDP, mã hóa sẵn, nhiều stream độc lập nên mất một gói không chặn các stream khác (khác TCP bị chặn đầu hàng).
 
 ## 5. QoS
 
-| Lớp (RFC 4594) | DSCP | Giá trị | Dùng cho |
+| Lớp (RFC 4594) | DSCP (Differentiated Services Code Point) | Giá trị | Dùng cho |
 |---|---|---|---|
-| EF | 101110 | 46 | Thoại, điều khiển thời gian thực |
+| EF (Expedited Forwarding) | 101110 | 46 | Thoại, điều khiển thời gian thực |
 | AF41 | 100010 | 34 | Video tương tác |
 | CS6 | 110000 | 48 | Giao thức điều khiển mạng |
 | AF11–AF13 | | 10, 12, 14 | Dữ liệu ưu tiên thấp; AFxy = 8x + 2y |
-| CS0 (BE) | 000000 | 0 | Mặc định |
+| CS0 BE (Best Effort) | 000000 | 0 | Mặc định |
 
 | Nội dung | Công thức |
 |---|---|
 | Token bucket (rate $r$, burst $b$) | Byte cho qua trong khoảng $t$: $\le b + r t$ |
 | Policer / shaper | Policer loại hoặc đánh dấu lại gói vượt; shaper xếp hàng chờ (thêm trễ) |
 | Trễ nối tiếp hóa | 1500 byte trên 1 Mbit/s mất 12 ms: lý do cần phân mảnh và xen kẽ cho thoại trên đường chậm |
-| Ngân sách thoại (ITU-T G.114) | Trễ một chiều ≤ 150 ms, jitter < 30 ms, mất gói < 1% |
+| Ngân sách thoại (ITU-T (International Telecommunication Union – Telecommunication Standardization Sector) G.114) | Trễ một chiều ≤ 150 ms, jitter < 30 ms, mất gói < 1% |
 
-QoS chỉ có tác dụng khi có nghẽn và phải được cấu hình đồng nhất trên toàn đường đi; nó không tạo thêm băng thông.
+QoS (Quality of Service) chỉ có tác dụng khi có nghẽn và phải được cấu hình đồng nhất trên toàn đường đi; nó không tạo thêm băng thông.
 
 ## 6. Dịch vụ và cổng hay gặp
 
 | Dịch vụ | Cổng | Ghi nhớ |
 |---|---|---|
-| DHCP | UDP 67/68 | DORA: Discover, Offer, Request, Ack; khác subnet cần relay |
-| DNS | UDP/TCP 53 | TTL quyết định thời gian lan truyền thay đổi; TCP khi trả lời lớn, zone transfer |
-| NTP | UDP 123 | Sai số cỡ ms trong LAN, hàng chục ms qua WAN |
-| PTP (IEEE 1588) | UDP 319/320 | Dưới µs khi có đóng dấu thời gian phần cứng |
-| SSH, HTTPS | TCP 22, 443 | HTTP/3 dùng UDP 443 |
-| SNMP | UDP 161/162 | 162 cho trap |
+| DHCP (Dynamic Host Configuration Protocol) | UDP 67/68 | DORA (Discover, Offer, Request, Acknowledge): Discover, Offer, Request, Ack; khác subnet cần relay |
+| DNS (Domain Name System) | UDP/TCP 53 | TTL (Time To Live) quyết định thời gian lan truyền thay đổi; TCP khi trả lời lớn, zone transfer |
+| NTP (Network Time Protocol) | UDP 123 | Sai số cỡ ms trong LAN (Local Area Network), hàng chục ms qua WAN (Wide Area Network) |
+| PTP (Precision Time Protocol, IEEE (Institute of Electrical and Electronics Engineers) 1588) | UDP 319/320 | Dưới µs khi có đóng dấu thời gian phần cứng |
+| SSH (Secure Shell), HTTPS (Hypertext Transfer Protocol Secure) | TCP 22, 443 | HTTP/3 (Hypertext Transfer Protocol version 3) dùng UDP 443 |
+| SNMP (Simple Network Management Protocol) | UDP 161/162 | 162 cho trap |
 | BGP | TCP 179 | |
-| Modbus/TCP, MQTT, OPC UA | TCP 502, 1883 (8883 TLS), 4840 | Giao thức công nghiệp, IoT |
-| DDS (RTPS) | UDP 7400 + offset theo domain | ROS 2; dùng multicast để tìm nút |
+| Modbus/TCP, MQTT (Message Queuing Telemetry Transport), OPC UA (Open Platform Communications Unified Architecture) | TCP 502, 1883 (8883 TLS), 4840 | Giao thức công nghiệp, IoT (Internet of Things) |
+| DDS RTPS (Real-Time Publish-Subscribe) | UDP 7400 + offset theo domain | ROS (Robot Operating System) 2; dùng multicast để tìm nút |
 
 ## 7. Lỗi hay gặp
 

@@ -55,12 +55,12 @@ Nếu F, H, Q, R không đổi, hệ quan sát được và nhiễu Q tác độ
 
 | Bộ lọc | Cách xử lý phi tuyến | Chọn khi | Tránh khi |
 |---|---|---|---|
-| EKF | Tuyến tính hóa tại ước lượng: $F = \partial f/\partial x$, $H = \partial h/\partial x$ | Phi tuyến nhẹ, cần nhanh | Khởi tạo sai lớn |
-| ESKF | Lọc sai số nhỏ quanh trạng thái danh định | Có phép quay, IMU | |
-| IEKF | Lặp lại bước hiệu chỉnh | Phép đo phi tuyến mạnh (LiDAR) | |
-| UKF | Truyền $2n+1$ điểm sigma | Khó viết Jacobian | Trạng thái nhiều chiều |
+| EKF (Extended Kalman Filter) | Tuyến tính hóa tại ước lượng: $F = \partial f/\partial x$, $H = \partial h/\partial x$ | Phi tuyến nhẹ, cần nhanh | Khởi tạo sai lớn |
+| ESKF (Error-State Kalman Filter) | Lọc sai số nhỏ quanh trạng thái danh định | Có phép quay, IMU (Inertial Measurement Unit) | |
+| IEKF (Iterated Extended Kalman Filter) | Lặp lại bước hiệu chỉnh | Phép đo phi tuyến mạnh LiDAR (Light Detection and Ranging) | |
+| UKF (Unscented Kalman Filter) | Truyền $2n+1$ điểm sigma | Khó viết Jacobian | Trạng thái nhiều chiều |
 | Particle filter | Tập mẫu có trọng số | Đa đỉnh, định vị toàn cục | Nhiều hơn vài chiều |
-| Factor graph | Tối ưu cả quỹ đạo hoặc cửa sổ trượt | SLAM, có khép vòng | Vi điều khiển yếu |
+| Factor graph | Tối ưu cả quỹ đạo hoặc cửa sổ trượt | SLAM (Simultaneous Localization and Mapping), có khép vòng | Vi điều khiển yếu |
 
 **Particle filter.** Dự đoán từng mẫu, gán trọng số $w_i \propto p(z \mid x_i)$, chuẩn hóa, lấy mẫu lại khi số mẫu hiệu dụng $N_{eff} = 1/\sum w_i^2$ nhỏ hơn $N/2$.
 
@@ -124,8 +124,8 @@ $$
 
 | Tham số | Ký hiệu, đơn vị | Rời rạc hóa với bước $\Delta t$ |
 |---|---|---|
-| Mật độ nhiễu trắng gyro (ARW) | $\sigma_g$, rad/s/√Hz | $\sigma_{gd} = \sigma_g/\sqrt{\Delta t}$ |
-| Mật độ nhiễu trắng gia tốc (VRW) | $\sigma_a$, m/s²/√Hz | $\sigma_{ad} = \sigma_a/\sqrt{\Delta t}$ |
+| Mật độ nhiễu trắng gyro ARW (Angle Random Walk) | $\sigma_g$, rad/s/√Hz | $\sigma_{gd} = \sigma_g/\sqrt{\Delta t}$ |
+| Mật độ nhiễu trắng gia tốc VRW (Velocity Random Walk) | $\sigma_a$, m/s²/√Hz | $\sigma_{ad} = \sigma_a/\sqrt{\Delta t}$ |
 | Bước ngẫu nhiên của bias | $\sigma_{bg}$, $\sigma_{ba}$ | $\sigma_{bd} = \sigma_b\sqrt{\Delta t}$ |
 | Đổi ARW datasheet | °/√h → rad/s/√Hz | Nhân $\dfrac{\pi}{180} \cdot \dfrac{1}{60}$ |
 
@@ -152,7 +152,7 @@ $$
 | Vị trí | $p_j = p_i + v_i\Delta t_{ij} + \tfrac{1}{2}g\,\Delta t_{ij}^2 + R_i\,\Delta p_{ij}$ |
 | Bias thay đổi $\delta b$ | Hiệu chỉnh bậc nhất, ví dụ $\Delta R_{ij}(\bar b_g + \delta b_g) \approx \Delta R_{ij}(\bar b_g)\,\mathrm{Exp}\left(\frac{\partial \Delta R_{ij}}{\partial b_g}\delta b_g\right)$; không tích phân lại |
 
-**Tính quan sát được.** VIO có 4 bậc tự do không quan sát được: vị trí toàn cục (3) và yaw. Roll và pitch quan sát được nhờ trọng lực; tỉ lệ của camera đơn chỉ quan sát được khi có gia tốc. EKF tuyến tính hóa tại các điểm khác nhau có thể "giả vờ" quan sát được yaw, làm P quá lạc quan; cách sửa là First-Estimates Jacobian (FEJ) hoặc bộ lọc bất biến (invariant EKF).
+**Tính quan sát được.** VIO (Visual-Inertial Odometry) có 4 bậc tự do không quan sát được: vị trí toàn cục (3) và yaw. Roll và pitch quan sát được nhờ trọng lực; tỉ lệ của camera đơn chỉ quan sát được khi có gia tốc. EKF tuyến tính hóa tại các điểm khác nhau có thể "giả vờ" quan sát được yaw, làm P quá lạc quan; cách sửa là First-Estimates Jacobian (FEJ) hoặc bộ lọc bất biến (invariant EKF).
 
 | Gộp hai ước lượng | Khi nào |
 |---|---|
@@ -163,8 +163,8 @@ $$
 
 | Chỉ số | Công thức | Nhất quán khi |
 |---|---|---|
-| NIS (không cần giá trị thật) | $\nu^TS^{-1}\nu$ | Trung bình ≈ số chiều phép đo |
-| NEES (cần giá trị thật) | $e^TP^{-1}e$ | Trung bình ≈ số chiều trạng thái |
+| NIS (Normalized Innovation Squared) (không cần giá trị thật) | $\nu^TS^{-1}\nu$ | Trung bình ≈ số chiều phép đo |
+| NEES (Normalized Estimation Error Squared) (cần giá trị thật) | $e^TP^{-1}e$ | Trung bình ≈ số chiều trạng thái |
 | Innovation | $\nu$ | Trung bình 0, không tương quan thời gian |
 | Loại phép đo xấu | $\nu^TS^{-1}\nu > \chi^2_{k; 0{,}95}$ | Ngưỡng: 3,84 (k=1); 5,99 (k=2); 7,81 (k=3) |
 

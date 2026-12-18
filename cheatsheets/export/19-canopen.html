@@ -125,7 +125,7 @@ math[display="block"] { margin: .7em 0; }
 <p><strong>Quy ước:</strong> số có tiền tố <code>0x</code> là thập lục phân; byte viết theo thứ tự trên dây; index và kích thước 4 byte là little-endian. &quot;Nút&quot; là thiết bị CANopen (node), &quot;master&quot; là nút điều khiển mạng. Ví dụ dùng node-ID 5 nếu không ghi khác.</p>
 </blockquote>
 <h2 id="1-canopen-là-gì">1. CANopen là gì</h2>
-<p>CAN chỉ định nghĩa khung, phân xử và lỗi. <strong>CANopen</strong> (CiA 301) thêm phần còn thiếu: ý nghĩa của ID, từ điển đối tượng để cấu hình thiết bị, dữ liệu thời gian thực có cấu hình (PDO), trạng thái mạng (NMT, heartbeat), báo lỗi (EMCY), và file mô tả thiết bị (EDS).</p>
+<p>CAN (Controller Area Network) chỉ định nghĩa khung, phân xử và lỗi. <strong>CANopen</strong> (CiA (CAN in Automation) 301) thêm phần còn thiếu: ý nghĩa của ID (Identifier), từ điển đối tượng để cấu hình thiết bị, dữ liệu thời gian thực có cấu hình PDO (Process Data Object), trạng thái mạng (NMT (Network Management), heartbeat), báo lỗi EMCY (Emergency), và file mô tả thiết bị EDS (Electronic Data Sheet).</p>
 <table>
 <thead>
 <tr>
@@ -133,7 +133,7 @@ math[display="block"] { margin: .7em 0; }
 <th>CAN thô</th>
 <th>CANopen</th>
 <th>J1939</th>
-<th>UDS/ISO-TP</th>
+<th>UDS (Unified Diagnostic Services)/ISO-TP (ISO Transport Protocol)</th>
 </tr>
 </thead>
 <tbody>
@@ -141,15 +141,15 @@ math[display="block"] { margin: .7em 0; }
 <td>ID nghĩa là</td>
 <td>Tự quy ước</td>
 <td>Chức năng + node-ID (11 bit)</td>
-<td>PGN + địa chỉ (29 bit)</td>
+<td>PGN (Parameter Group Number) + địa chỉ (29 bit)</td>
 <td>Địa chỉ chẩn đoán</td>
 </tr>
 <tr>
 <td>Cấu hình thiết bị</td>
 <td>Tự làm</td>
-<td>OD + SDO</td>
+<td>OD (Object Dictionary) + SDO (Service Data Object)</td>
 <td>PGN cấu hình riêng</td>
-<td>DID, routine</td>
+<td>DID (Data Identifier), routine</td>
 </tr>
 <tr>
 <td>Dữ liệu chu kỳ</td>
@@ -167,16 +167,16 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Hợp với</td>
-<td>2 MCU trên một bo</td>
+<td>2 MCU (Microcontroller Unit) trên một bo</td>
 <td>Máy công nghiệp, robot, servo</td>
 <td>Xe tải, nông nghiệp</td>
 <td>Chẩn đoán xe</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Nên dùng</strong> khi có nhiều nút của nhiều hãng, cần công cụ cấu hình sẵn, cần thời gian xác định trên bus dài. <strong>Không nên</strong> khi chỉ có vài tín hiệu cố định giữa hai MCU: chi phí là OD, stack, RAM và cấu hình.</p>
+<p><strong>Nên dùng</strong> khi có nhiều nút của nhiều hãng, cần công cụ cấu hình sẵn, cần thời gian xác định trên bus dài. <strong>Không nên</strong> khi chỉ có vài tín hiệu cố định giữa hai MCU: chi phí là OD, stack, RAM (Random-Access Memory) và cấu hình.</p>
 <h2 id="2-cob-id-định-sẵn">2. COB-ID định sẵn</h2>
-<p>COB-ID 11 bit = mã chức năng (4 bit cao) + node-ID (7 bit, 1–127). ID nhỏ thì ưu tiên cao.</p>
+<p>COB-ID (Communication Object Identifier) 11 bit = mã chức năng (4 bit cao) + node-ID (7 bit, 1–127). ID nhỏ thì ưu tiên cao.</p>
 <table>
 <thead>
 <tr>
@@ -190,11 +190,11 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>NMT</td>
 <td><code>0x000</code></td>
-<td>RPDO1 / TPDO1</td>
+<td>RPDO1 (Receive Process Data Object 1) / TPDO1 (Transmit Process Data Object 1)</td>
 <td><code>0x200</code> / <code>0x180</code> + ID</td>
 </tr>
 <tr>
-<td>SYNC</td>
+<td>SYNC (Synchronization object)</td>
 <td><code>0x080</code></td>
 <td>RPDO2 / TPDO2</td>
 <td><code>0x300</code> / <code>0x280</code> + ID</td>
@@ -220,7 +220,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>SDO client → server</td>
 <td><code>0x600</code> + ID</td>
-<td>LSS master → slave / slave → master</td>
+<td>LSS (Layer Setting Services) master → slave / slave → master</td>
 <td><code>0x7E5</code> / <code>0x7E4</code></td>
 </tr>
 </tbody>
@@ -228,7 +228,7 @@ math[display="block"] { margin: .7em 0; }
 <ul>
 <li><strong>Tên PDO theo góc nhìn của thiết bị:</strong> TPDO là nút <em>phát</em>, RPDO là nút <em>nhận</em>.</li>
 <li>SDO và heartbeat có ID lớn nên ưu tiên <strong>thấp hơn</strong> PDO: truyền dữ liệu lớn bằng SDO làm chậm chính nó chứ không chặn điều khiển.</li>
-<li>Mỗi nút một node-ID. Hai nút cùng ID phát cùng COB-ID, gây lỗi bit/CRC hàng loạt thay vì thua phân xử bình thường.</li>
+<li>Mỗi nút một node-ID. Hai nút cùng ID phát cùng COB-ID, gây lỗi bit/CRC (Cyclic Redundancy Check) hàng loạt thay vì thua phân xử bình thường.</li>
 </ul>
 <p><strong>Ví dụ.</strong> TPDO2 của node <code>0x25</code>: <code>0x280 + 0x25 = 0x2A5</code>. Heartbeat node 5: <code>0x705</code>.</p>
 <h2 id="3-từ-điển-đối-tượng-od">3. Từ điển đối tượng (OD)</h2>
@@ -336,14 +336,14 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>EDS</strong> mô tả OD của một <em>loại</em> thiết bị (tệp INI); <strong>DCF</strong> là EDS đã điền giá trị cho một nút cụ thể. Sinh code OD từ EDS (hoặc cả hai từ một nguồn) để firmware và tài liệu không lệch nhau.</p>
+<p><strong>EDS</strong> mô tả OD của một <em>loại</em> thiết bị (tệp INI); <strong>DCF</strong> (Device Configuration File) là EDS đã điền giá trị cho một nút cụ thể. Sinh code OD từ EDS (hoặc cả hai từ một nguồn) để firmware và tài liệu không lệch nhau.</p>
 <h2 id="4-nmt-boot-up-và-heartbeat">4. NMT, boot-up và heartbeat</h2>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzMwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjMzMCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5OTVQ6IHRy4bqhbmcgdGjDoWkgY+G7p2EgbeG7mXQgbsO6dCBDQU5vcGVuPC90aXRsZT4KPHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSIzMzAiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iMjQ1LjAiIHk9IjMwLjAiIHdpZHRoPSIyMzAuMCIgaGVpZ2h0PSI1MC4wIiByeD0iNiIgZmlsbD0iI2YyZjNmNSIgc3Ryb2tlPSIjNjY2NjY2IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSIzNjAuMCIgeT0iNTEuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuPkluaXRpYWxpc2F0aW9uPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjM2MC4wIiB5PSI2OC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+Z+G7rWkgYm9vdC11cCAweDcwMCtJRCBbMDBdPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjUwLjAiIHk9IjEzOS4wIiB3aWR0aD0iMjAwLjAiIGhlaWdodD0iNjIuMCIgcng9IjYiIGZpbGw9IiNmMmE2MDA0MCIgc3Ryb2tlPSIjZjJhNjAwIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSIxNTAuMCIgeT0iMTY2LjEiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5QcmUtb3BlcmF0aW9uYWw8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTUwLjAiIHk9IjE4My4xIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dHNwYW4+U0RPLCBOTVQsIGhlYXJ0YmVhdDwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSI0NzAuMCIgeT0iMTM5LjAiIHdpZHRoPSIyMDAuMCIgaGVpZ2h0PSI2Mi4wIiByeD0iNiIgZmlsbD0iI2NjZjFlYSIgc3Ryb2tlPSIjMDBiODk0IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSI1NzAuMCIgeT0iMTY2LjEiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5PcGVyYXRpb25hbDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1NzAuMCIgeT0iMTgzLjEiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5TRE8sIFBETywgU1lOQywgRU1DWTwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSIyNjAuMCIgeT0iMjM4LjAiIHdpZHRoPSIyMDAuMCIgaGVpZ2h0PSI0NC4wIiByeD0iNiIgZmlsbD0iI2ZkZTBkMSIgc3Ryb2tlPSIjZWM0NjQ3IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSIzNjAuMCIgeT0iMjU2LjIiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0c3Bhbj5TdG9wcGVkPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjM2MC4wIiB5PSIyNzIuMiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRzcGFuPmNo4buJIE5NVCwgaGVhcnRiZWF0PC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0zMDAuMCA4MC4wIEwxOTcuMSAxMzQuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOTAuMCAxMzguMCBMMTk1LjQgMTMxLjEgTDE5OC44IDEzNy41IFoiIGZpbGw9IiMxOTE5MTkiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIxOTAuMCIgeT0iMTAwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj504buxIMSR4buZbmc8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTI1MC4wIDE1OC4wIEw0NjIuMCAxNTguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00NzAuMCAxNTguMCBMNDYyLjAgMTYxLjYgTDQ2Mi4wIDE1NC40IFoiIGZpbGw9IiMxOTE5MTkiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjAuMCIgeT0iMTUwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MHgwMSBTdGFydDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNDcwLjAgMTg0LjAgTDI1OC4wIDE4NC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1MC4wIDE4NC4wIEwyNTguMCAxODAuNCBMMjU4LjAgMTg3LjYgWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2MC4wIiB5PSIyMDAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4weDgwIFByZS1vcGVyYXRpb25hbDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMTMwLjAgMjAzLjAgTDI4Mi40IDI0OS43IiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI5MC4wIDI1Mi4wIEwyODEuMyAyNTMuMSBMMjgzLjQgMjQ2LjIgWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01OTAuMCAyMDMuMCBMNDM3LjYgMjQ5LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDMwLjAgMjUyLjAgTDQzNi42IDI0Ni4yIEw0MzguNyAyNTMuMSBaIiBmaWxsPSIjMTkxOTE5IiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTkwLjAiIHk9IjI0NS4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MHgwMiBTdG9wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUyMC4wIiB5PSIyNDUuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjB4MDIgU3RvcDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyMC4wIiB5PSIzMjAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjB4ODEgUmVzZXQgbm9kZSB2w6AgMHg4MiBSZXNldCBjb21tdW5pY2F0aW9uIMSRxrBhIG7DunQgduG7gSBJbml0aWFsaXNhdGlvbiB04burIG3hu41pIHRy4bqhbmcgdGjDoWkuPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Trạng thái NMT" /></p>
 <ul>
 <li>Khung NMT: <code>000# &lt;lệnh&gt; &lt;node-ID&gt;</code>; node-ID <code>0</code> là quảng bá. Lệnh: <code>01</code> Start, <code>02</code> Stop, <code>80</code> Pre-operational, <code>81</code> Reset node, <code>82</code> Reset communication.</li>
 <li><strong>PDO chỉ chạy ở Operational</strong>; SDO chạy ở Pre-operational và Operational; Stopped chỉ còn NMT và heartbeat.</li>
 <li><strong>Heartbeat</strong> <code>0x700 + ID</code>, 1 byte: <code>0x04</code> Stopped, <code>0x05</code> Operational, <code>0x7F</code> Pre-operational. Byte <code>0x00</code> chỉ là khung <strong>boot-up</strong> một lần khi khởi động.</li>
-<li><strong>Consumer</strong> đặt timeout ở <code>0x1016</code>; quá hạn thì báo lỗi (EMCY <code>0x8130</code>) và chuyển sang xử lý an toàn. Không dùng node guarding (RTR) cho thiết kế mới.</li>
+<li><strong>Consumer</strong> đặt timeout ở <code>0x1016</code>; quá hạn thì báo lỗi (EMCY <code>0x8130</code>) và chuyển sang xử lý an toàn. Không dùng node guarding RTR (Remote Transmission Request) cho thiết kế mới.</li>
 <li><strong>Trình tự khởi động thường gặp:</strong> boot-up → master đọc <code>0x1000</code>/<code>0x1018</code> → cấu hình bằng SDO → NMT Start → PDO chạy.</li>
 </ul>
 <h2 id="5-sdo-đọc-ghi-od">5. SDO: đọc ghi OD</h2>
@@ -400,7 +400,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Block</td>
 <td>Khối lớn, firmware</td>
-<td>Một ACK cho cả block</td>
+<td>Một ACK (Acknowledge) cho cả block</td>
 <td>≈ 31,3 kB/s</td>
 </tr>
 </tbody>
@@ -409,7 +409,7 @@ math[display="block"] { margin: .7em 0; }
 <ul>
 <li><strong>Block:</strong> khởi đầu <code>C6</code> (có CRC, có kích thước); server đáp <code>A4</code> kèm <code>blksize</code> (1–127). Đoạn: byte 0 = <code>seqno</code> (bit 7 = đoạn cuối) + 7 byte dữ liệu. ACK <code>A2 ackseq blksize</code>. Kết thúc <code>C1 | n&lt;&lt;2</code> (n = số byte đệm của đoạn cuối) + CRC-16; đáp <code>A1</code>.</li>
 <li><strong>CRC-16 của block:</strong> poly <code>0x1021</code>, giá trị đầu 0, không đảo bit (XMODEM); <code>crc(&quot;123456789&quot;) = 0x31C3</code>.</li>
-<li><strong>Chọn <code>blksize</code>:</strong> RAM bằng <code>blksize × 7</code> byte. Khi bus sạch càng lớn càng nhanh; khi mất đoạn, mất cả phần còn lại của block. Mô phỏng 64 KiB ở 500 kbit/s, rơi 5% đoạn: <code>blksize</code> 127 mất 14,0 s, 32 mất 4,6 s, 16 mất 3,3 s (sạch: 2,1 s).</li>
+<li><strong>Chọn <code>blksize</code>:</strong> RAM bằng <code>blksize × 7</code> byte. Khi bus sạch càng lớn càng nhanh; khi mất đoạn, mất cả phần còn lại của block. Mô phỏng 64 KiB (kibibyte) ở 500 kbit/s, rơi 5% đoạn: <code>blksize</code> 127 mất 14,0 s, 32 mất 4,6 s, 16 mất 3,3 s (sạch: 2,1 s).</li>
 <li>Server phải <strong>luôn trả abort đúng mã</strong>, không im lặng, và không để một lệnh sai làm hỏng trạng thái SDO.</li>
 </ul>
 <table>
@@ -454,7 +454,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td><code>0x06010001</code> / <code>02</code></td>
-<td>Đọc WO / ghi RO</td>
+<td>Đọc WO (Write-Only) / ghi RO (Read-Only)</td>
 <td><code>0x08000022</code></td>
 <td>Sai trạng thái thiết bị</td>
 </tr>
@@ -518,7 +518,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p>Heartbeat 100 ms của 8 nút chỉ <code>8 × 55 bit / 0,1 s = 4,4 kbit/s</code> (0,44% ở 1 Mbit/s). Chữa khi quá tải, theo thứ tự: giảm payload, chia bus, tăng chu kỳ, gửi theo sự kiện, CAN FD. Mục tiêu thiết kế &lt; 50% (tính cả bit-stuffing xấu nhất khi kiểm hạn chót).</p>
+<p>Heartbeat 100 ms của 8 nút chỉ <code>8 × 55 bit / 0,1 s = 4,4 kbit/s</code> (0,44% ở 1 Mbit/s). Chữa khi quá tải, theo thứ tự: giảm payload, chia bus, tăng chu kỳ, gửi theo sự kiện, CAN FD (CAN with Flexible Data-rate). Mục tiêu thiết kế &lt; 50% (tính cả bit-stuffing xấu nhất khi kiểm hạn chót).</p>
 <h2 id="7-sync-emcy-time">7. SYNC, EMCY, TIME</h2>
 <ul>
 <li><strong>SYNC</strong> <code>0x080</code>, thường không dữ liệu; chu kỳ ở <code>0x1006</code> của nút phát.</li>
@@ -567,9 +567,9 @@ math[display="block"] { margin: .7em 0; }
 </tbody>
 </table>
 <h2 id="8-node-id-và-lss">8. Node-ID và LSS</h2>
-<p>Node-ID đặt bằng DIP switch, chân cấu hình, flash, hoặc <strong>LSS</strong> (CiA 305): nút chưa cấu hình có node-ID <code>255</code> chờ master gán qua <code>0x7E5</code> (đáp <code>0x7E4</code>); chọn nút bằng bộ bốn <code>0x1018</code> hoặc <strong>Fast Scan</strong> khi chưa biết nút nào có mặt. Lắp thêm nút cùng loại không cần DIP switch.</p>
+<p>Node-ID đặt bằng DIP (Dual In-line Package) switch, chân cấu hình, flash, hoặc <strong>LSS</strong> (CiA 305): nút chưa cấu hình có node-ID <code>255</code> chờ master gán qua <code>0x7E5</code> (đáp <code>0x7E4</code>); chọn nút bằng bộ bốn <code>0x1018</code> hoặc <strong>Fast Scan</strong> khi chưa biết nút nào có mặt. Lắp thêm nút cùng loại không cần DIP switch.</p>
 <h2 id="9-device-profile-cia-402-tối-thiểu">9. Device profile: CiA 402 tối thiểu</h2>
-<p>Driver, servo, biến tần. Đối tượng chính: controlword <code>0x6040</code>, statusword <code>0x6041</code>, chế độ <code>0x6060</code>, vận tốc đặt <code>0x60FF</code>, vị trí thực <code>0x6064</code>. Chế độ: 1 profile position, 3 profile velocity, 6 homing, 8 CSP, 9 CSV, 10 CST.</p>
+<p>Driver, servo, biến tần. Đối tượng chính: controlword <code>0x6040</code>, statusword <code>0x6041</code>, chế độ <code>0x6060</code>, vận tốc đặt <code>0x60FF</code>, vị trí thực <code>0x6064</code>. Chế độ: 1 profile position, 3 profile velocity, 6 homing, 8 CSP (Cyclic Synchronous Position), 9 CSV (Cyclic Synchronous Velocity), 10 CST (Cyclic Synchronous Torque).</p>
 <table>
 <thead>
 <tr>
@@ -654,7 +654,7 @@ math[display="block"] { margin: .7em 0; }
 <td>CANopenNode (C, có cổng STM32) hoặc thương mại</td>
 </tr>
 <tr>
-<td>Master trên PC</td>
+<td>Master trên PC (Personal Computer)</td>
 <td><code>python-canopen</code>: <code>canopen.Network()</code>, <code>network.add_node(id, eds)</code>, <code>node.sdo[...]</code>, <code>node.sdo.open(index, sub, &quot;wb&quot;, size=n, block_transfer=True)</code></td>
 </tr>
 <tr>
@@ -682,7 +682,7 @@ math[display="block"] { margin: .7em 0; }
 <li><strong>Cấu hình PDO khi PDO còn hợp lệ.</strong> Khung gửi ra với mapping nửa cũ nửa mới; tắt PDO (bit 31) trước khi đổi.</li>
 <li><strong>Không tính tải bus.</strong> 8 trục 1 kHz với PDO 8 byte hai chiều không vừa 1 Mbit/s (182%).</li>
 <li><strong>Timeout SDO ngắn cho lệnh xóa flash.</strong> Lệnh <code>0x1F51:1 = 3</code> mất vài giây; timeout theo từng loại lệnh.</li>
-<li><strong>Xử lý SDO trong ISR, hoặc giữ khóa OD khi ghi flash.</strong> ISR chỉ nhận khung; không khóa OD trong lúc chặn CPU.</li>
+<li><strong>Xử lý SDO trong ISR (Interrupt Service Routine), hoặc giữ khóa OD khi ghi flash.</strong> ISR chỉ nhận khung; không khóa OD trong lúc chặn CPU (Central Processing Unit).</li>
 <li><strong>Quên NMT Start.</strong> Nút ở Pre-operational im lặng về PDO dù cấu hình đúng.</li>
 <li><strong>Không có hành động khi mất heartbeat.</strong> Đầu ra giữ giá trị cuối; xác định trước và thử bằng cách rút cáp.</li>
 <li><strong>Ghi <code>0x1F50</code> khi ứng dụng đang chạy.</strong> Chỉ chấp nhận ở bootloader; trả <code>0x08000022</code> ở chế độ khác.</li>

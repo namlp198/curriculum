@@ -1,0 +1,2916 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thuật ngữ viết tắt trong các cheatsheet</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */
+img { display: block; margin: .6em auto; }
+td math, th math { font-size: 1.02em; }
+math[display="block"] { margin: .7em 0; }
+@media print {
+  body { font-size: 9.5pt; line-height: 1.42; }
+  h1 { font-size: 18pt; margin: 0 0 .4em; }
+  h2 { font-size: 13pt; margin: 1em 0 .4em; }
+  table { font-size: 9pt; margin: .6em 0; }
+  th, td { padding: 3px 7px; }
+  p, ul, ol { margin: .45em 0; }
+  img { max-height: 68mm; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<h1 id="thuật-ngữ-viết-tắt-trong-các-cheatsheet">Thuật ngữ viết tắt trong các cheatsheet</h1>
+<p>Tra nhanh các từ viết tắt dùng trong <a href="README.html">19 cheatsheet</a>, nhóm theo lĩnh vực. Cột cuối cho biết cheatsheet nào có dùng. Trong từng cheatsheet, mỗi từ viết tắt được viết đầy đủ một lần ở lần dùng đầu tiên theo dạng <em>ABC (Full English Name)</em>.</p>
+<p>Một số từ viết tắt có nhiều nghĩa tùy lĩnh vực (ví dụ MAC, ID, DC): các nghĩa nằm ở các hàng riêng và cột cheatsheet cho biết nghĩa nào đang dùng. Tên riêng của sản phẩm hoặc thư viện (STM32, FreeRTOS, PyTorch, ...) không phải viết tắt nên không có trong bảng.</p>
+<p>Bảng này và phần chèn tên đầy đủ được sinh từ <code>tools/glossary_data.py</code> bằng <code>tools/expand_abbreviations.py</code>; thêm cheatsheet hoặc từ viết tắt mới thì sửa tệp dữ liệu rồi chạy lại.</p>
+<h2 id="lĩnh-vực">Lĩnh vực</h2>
+<ol>
+<li><a href="#1-to%C3%A1n-%C4%91%E1%BA%A1i-s%E1%BB%91-tuy%E1%BA%BFn-t%C3%ADnh-gi%E1%BA%A3i-t%C3%ADch">Toán, đại số tuyến tính, giải tích</a> (9)</li>
+<li><a href="#2-x%C3%A1c-su%E1%BA%A5t-v%C3%A0-th%E1%BB%91ng-k%C3%AA">Xác suất và thống kê</a> (10)</li>
+<li><a href="#3-t%E1%BB%91i-%C6%B0u-ph%C6%B0%C6%A1ng-ph%C3%A1p-s%E1%BB%91-s%E1%BB%91-h%E1%BB%8Dc-m%C3%A1y-t%C3%ADnh">Tối ưu, phương pháp số, số học máy tính</a> (17)</li>
+<li><a href="#4-m%E1%BA%A1ch-%C4%91i%E1%BB%87n-v%C3%A0-t%C3%ADn-hi%E1%BB%87u-t%C6%B0%C6%A1ng-t%E1%BB%B1">Mạch điện và tín hiệu tương tự</a> (11)</li>
+<li><a href="#5-x%E1%BB%AD-l%C3%BD-t%C3%ADn-hi%E1%BB%87u-s%E1%BB%91">Xử lý tín hiệu số</a> (9)</li>
+<li><a href="#6-%C4%91i%E1%BB%81u-khi%E1%BB%83n-t%E1%BB%B1-%C4%91%E1%BB%99ng">Điều khiển tự động</a> (8)</li>
+<li><a href="#7-h%C3%ACnh-h%E1%BB%8Dc-3d-c%E1%BA%A3m-bi%E1%BA%BFn-v%C3%A0-th%E1%BB%8B-gi%C3%A1c">Hình học 3D, cảm biến và thị giác</a> (13)</li>
+<li><a href="#8-%C6%B0%E1%BB%9Bc-l%C6%B0%E1%BB%A3ng-tr%E1%BA%A1ng-th%C3%A1i">Ước lượng trạng thái</a> (11)</li>
+<li><a href="#9-h%E1%BB%8Dc-m%C3%A1y-th%E1%BB%8B-gi%C3%A1c-m%C3%A1y-t%C3%ADnh-llm-v%C3%A0-rag">Học máy, thị giác máy tính, LLM và RAG</a> (66)</li>
+<li><a href="#10-to%C3%A1n-r%E1%BB%9Di-r%E1%BA%A1c-thu%E1%BA%ADt-to%C3%A1n-m%E1%BA%ADt-m%C3%A3">Toán rời rạc, thuật toán, mật mã</a> (12)</li>
+<li><a href="#11-th%C3%B4ng-tin-truy%E1%BB%81n-th%C3%B4ng-v%C3%A0-m%E1%BA%A1ng">Thông tin, truyền thông và mạng</a> (16)</li>
+<li><a href="#12-giao-th%E1%BB%A9c-m%E1%BA%A1ng">Giao thức mạng</a> (57)</li>
+<li><a href="#13-vi-%C4%91i%E1%BB%81u-khi%E1%BB%83n-ngo%E1%BA%A1i-vi-v%C3%A0-rtos">Vi điều khiển, ngoại vi và RTOS</a> (47)</li>
+<li><a href="#14-robot-b%E1%BA%A3n-%C4%91%E1%BB%93-%C4%91%E1%BB%8Bnh-v%E1%BB%8B-l%E1%BA%ADp-k%E1%BA%BF-ho%E1%BA%A1ch">Robot: bản đồ, định vị, lập kế hoạch</a> (15)</li>
+<li><a href="#15-x%E1%BB%AD-l%C3%BD-%E1%BA%A3nh">Xử lý ảnh</a> (18)</li>
+<li><a href="#16-can-bus">CAN bus</a> (60)</li>
+<li><a href="#17-canopen">CANopen</a> (27)</li>
+<li><a href="#18-%C4%91%C6%A1n-v%E1%BB%8B-v%C3%A0-k%C3%BD-hi%E1%BB%87u-chung">Đơn vị và ký hiệu chung</a> (8)</li>
+</ol>
+<h2 id="1-toán-đại-số-tuyến-tính-giải-tích">1. Toán, đại số tuyến tính, giải tích</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AMD</strong></td>
+<td>Approximate Minimum Degree</td>
+<td>thuật toán sắp lại thứ tự biến cho ma trận thưa</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>COLAMD</strong></td>
+<td>Column Approximate Minimum Degree</td>
+<td>biến thể AMD theo cột</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>CSR/CSC</strong></td>
+<td>Compressed Sparse Row / Compressed Sparse Column</td>
+<td>định dạng lưu ma trận thưa theo hàng / cột</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>KKT</strong></td>
+<td>Karush–Kuhn–Tucker conditions</td>
+<td>điều kiện tối ưu có ràng buộc</td>
+<td><a href="02-giai-tich.html">02</a>, <a href="04-toi-uu-phuong-phap-so.html">04</a></td>
+</tr>
+<tr>
+<td><strong>LU</strong></td>
+<td>Lower–Upper decomposition</td>
+<td>phân rã thành ma trận tam giác dưới và trên</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>PCA</strong></td>
+<td>Principal Component Analysis</td>
+<td>phân tích thành phần chính</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>QR</strong></td>
+<td>QR decomposition</td>
+<td>phân rã thành Q trực giao và R tam giác trên</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a>, <a href="04-toi-uu-phuong-phap-so.html">04</a></td>
+</tr>
+<tr>
+<td><strong>SPD</strong></td>
+<td>Symmetric Positive Definite</td>
+<td>đối xứng xác định dương</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a></td>
+</tr>
+<tr>
+<td><strong>SVD</strong></td>
+<td>Singular Value Decomposition</td>
+<td>phân rã giá trị suy biến</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a>, <a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-xác-suất-và-thống-kê">2. Xác suất và thống kê</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ANOVA</strong></td>
+<td>Analysis of Variance</td>
+<td>phân tích phương sai</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>AR(1)</strong></td>
+<td>first-order Autoregressive model</td>
+<td>mô hình tự hồi quy bậc 1</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>CDF</strong></td>
+<td>Cumulative Distribution Function</td>
+<td>hàm phân phối tích lũy</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>MAP</strong></td>
+<td>Maximum A Posteriori</td>
+<td>cực đại hậu nghiệm</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>MCMC</strong></td>
+<td>Markov Chain Monte Carlo</td>
+<td>Monte Carlo chuỗi Markov</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>MLE</strong></td>
+<td>Maximum Likelihood Estimation</td>
+<td>ước lượng hợp lý cực đại</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>PDF</strong></td>
+<td>Probability Density Function</td>
+<td>hàm mật độ xác suất</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a></td>
+</tr>
+<tr>
+<td><strong>RMS</strong></td>
+<td>Root Mean Square</td>
+<td>giá trị căn quân phương</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>RMSE</strong></td>
+<td>Root Mean Square Error</td>
+<td>sai số căn quân phương</td>
+<td><a href="10-hoc-may.html">10</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>SNR</strong></td>
+<td>Signal-to-Noise Ratio</td>
+<td>tỉ số tín hiệu trên nhiễu</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a>, <a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-tối-ưu-phương-pháp-số-số-học-máy-tính">3. Tối ưu, phương pháp số, số học máy tính</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BDF</strong></td>
+<td>Backward Differentiation Formula</td>
+<td>công thức vi phân lùi</td>
+<td><a href="02-giai-tich.html">02</a></td>
+</tr>
+<tr>
+<td><strong>BFGS</strong></td>
+<td>Broyden–Fletcher–Goldfarb–Shanno</td>
+<td>thuật toán tựa Newton</td>
+<td><a href="04-toi-uu-phuong-phap-so.html">04</a></td>
+</tr>
+<tr>
+<td><strong>FP16/BF16</strong></td>
+<td>16-bit Floating Point / Brain Floating Point</td>
+<td>số thực 16 bit / bfloat16</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>GD</strong></td>
+<td>Gradient Descent</td>
+<td>hạ gradient</td>
+<td><a href="04-toi-uu-phuong-phap-so.html">04</a></td>
+</tr>
+<tr>
+<td><strong>IEEE</strong></td>
+<td>Institute of Electrical and Electronics Engineers</td>
+<td>tổ chức kỹ sư điện và điện tử</td>
+<td><a href="04-toi-uu-phuong-phap-so.html">04</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>LM</strong></td>
+<td>Levenberg–Marquardt</td>
+<td>thuật toán bình phương tối thiểu phi tuyến</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>LSB</strong></td>
+<td>Least Significant Bit</td>
+<td>bit có trọng số thấp nhất</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>MSB</strong></td>
+<td>Most Significant Bit</td>
+<td>bit có trọng số cao nhất</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>NaN</strong></td>
+<td>Not a Number</td>
+<td>không phải số</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>NumPy</strong></td>
+<td>Numerical Python</td>
+<td>thư viện số cho Python</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>Q15</strong></td>
+<td>Q-format fixed-point with 15 fractional bits</td>
+<td>số cố định 15 bit phần thập phân</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>Q30</strong></td>
+<td>Q-format fixed-point with 30 fractional bits</td>
+<td>số cố định 30 bit phần thập phân</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>Q31</strong></td>
+<td>Q-format fixed-point with 31 fractional bits</td>
+<td>số cố định 31 bit phần thập phân</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>RANSAC</strong></td>
+<td>RANdom SAmple Consensus</td>
+<td>ước lượng bền vững bằng lấy mẫu ngẫu nhiên</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a>, <a href="04-toi-uu-phuong-phap-so.html">04</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>RK2</strong></td>
+<td>2nd-order Runge–Kutta</td>
+<td>Runge–Kutta bậc 2</td>
+<td><a href="02-giai-tich.html">02</a></td>
+</tr>
+<tr>
+<td><strong>RK4</strong></td>
+<td>4th-order Runge–Kutta</td>
+<td>Runge–Kutta bậc 4</td>
+<td><a href="02-giai-tich.html">02</a></td>
+</tr>
+<tr>
+<td><strong>SciPy</strong></td>
+<td>Scientific Python</td>
+<td>thư viện khoa học cho Python</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a>, <a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-mạch-điện-và-tín-hiệu-tương-tự">4. Mạch điện và tín hiệu tương tự</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADC</strong></td>
+<td>Analog-to-Digital Converter</td>
+<td>bộ chuyển đổi tương tự–số</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a>, <a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>CMOS</strong></td>
+<td>Complementary Metal–Oxide–Semiconductor</td>
+<td>công nghệ bán dẫn bù</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>DC</strong></td>
+<td>Direct Current</td>
+<td>dòng một chiều (hoặc thành phần một chiều)</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>GBW</strong></td>
+<td>Gain–Bandwidth product</td>
+<td>tích độ lợi–băng thông</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a></td>
+</tr>
+<tr>
+<td><strong>GND</strong></td>
+<td>Ground</td>
+<td>đất, điểm nối đất tham chiếu</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>KCL</strong></td>
+<td>Kirchhoff's Current Law</td>
+<td>định luật dòng Kirchhoff</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a></td>
+</tr>
+<tr>
+<td><strong>KVL</strong></td>
+<td>Kirchhoff's Voltage Law</td>
+<td>định luật áp Kirchhoff</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a></td>
+</tr>
+<tr>
+<td><strong>MOSFET</strong></td>
+<td>Metal–Oxide–Semiconductor Field-Effect Transistor</td>
+<td>transistor hiệu ứng trường</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a></td>
+</tr>
+<tr>
+<td><strong>RC</strong></td>
+<td>Resistor–Capacitor</td>
+<td>mạch điện trở–tụ điện</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SR</strong></td>
+<td>Slew Rate</td>
+<td>tốc độ thay đổi điện áp đầu ra tối đa</td>
+<td><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a></td>
+</tr>
+<tr>
+<td><strong>VCC</strong></td>
+<td>Voltage at the Common Collector</td>
+<td>điện áp nguồn cấp dương</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-xử-lý-tín-hiệu-số">5. Xử lý tín hiệu số</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BIBO</strong></td>
+<td>Bounded-Input Bounded-Output</td>
+<td>đầu vào bị chặn cho đầu ra bị chặn</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>CMSIS-DSP</strong></td>
+<td>Cortex Microcontroller Software Interface Standard – Digital Signal Processing</td>
+<td>thư viện DSP của Arm cho Cortex-M</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>DFT</strong></td>
+<td>Discrete Fourier Transform</td>
+<td>biến đổi Fourier rời rạc</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>DTFT</strong></td>
+<td>Discrete-Time Fourier Transform</td>
+<td>biến đổi Fourier thời gian rời rạc</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>EMA</strong></td>
+<td>Exponential Moving Average</td>
+<td>trung bình trượt mũ</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>FFT</strong></td>
+<td>Fast Fourier Transform</td>
+<td>biến đổi Fourier nhanh</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a>, <a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>FIR</strong></td>
+<td>Finite Impulse Response</td>
+<td>đáp ứng xung hữu hạn</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>IIR</strong></td>
+<td>Infinite Impulse Response</td>
+<td>đáp ứng xung vô hạn</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+<tr>
+<td><strong>LTI</strong></td>
+<td>Linear Time-Invariant</td>
+<td>tuyến tính bất biến theo thời gian</td>
+<td><a href="06-xu-ly-tin-hieu-so.html">06</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-điều-khiển-tự-động">6. Điều khiển tự động</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GM</strong></td>
+<td>Gain Margin</td>
+<td>biên độ dự trữ</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>LQR</strong></td>
+<td>Linear–Quadratic Regulator</td>
+<td>bộ điều chỉnh tuyến tính–toàn phương</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>MPC</strong></td>
+<td>Model Predictive Control</td>
+<td>điều khiển dự báo theo mô hình</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>PI</strong></td>
+<td>Proportional–Integral</td>
+<td>bộ điều khiển tỉ lệ–tích phân</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>PID</strong></td>
+<td>Proportional–Integral–Derivative</td>
+<td>bộ điều khiển tỉ lệ–tích phân–vi phân</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>PM</strong></td>
+<td>Phase Margin</td>
+<td>pha dự trữ</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>SIMC</strong></td>
+<td>Simple Internal Model Control</td>
+<td>quy tắc chỉnh PID theo mô hình nội</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+<tr>
+<td><strong>ZOH</strong></td>
+<td>Zero-Order Hold</td>
+<td>giữ bậc không</td>
+<td><a href="07-dieu-khien-tu-dong.html">07</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-hình-học-3d-cảm-biến-và-thị-giác">7. Hình học 3D, cảm biến và thị giác</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BA</strong></td>
+<td>Bundle Adjustment</td>
+<td>hiệu chỉnh khối</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>ChArUco</strong></td>
+<td>Chessboard + ArUco markers</td>
+<td>bảng cờ vua kết hợp mã ArUco</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>DLT</strong></td>
+<td>Direct Linear Transform</td>
+<td>biến đổi tuyến tính trực tiếp</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>IMU</strong></td>
+<td>Inertial Measurement Unit</td>
+<td>cảm biến quán tính</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a>, <a href="08-hinh-hoc-3d.html">08</a>, <a href="09-uoc-luong-trang-thai.html">09</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>IR</strong></td>
+<td>Infrared</td>
+<td>hồng ngoại</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>LiDAR</strong></td>
+<td>Light Detection and Ranging</td>
+<td>đo khoảng cách bằng laser</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="09-uoc-luong-trang-thai.html">09</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>PnP</strong></td>
+<td>Perspective-n-Point</td>
+<td>bài toán tìm tư thế camera từ n điểm</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>RPY</strong></td>
+<td>Roll–Pitch–Yaw</td>
+<td>góc lăn–chúc–hướng</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>SE(2)</strong></td>
+<td>Special Euclidean group in 2D</td>
+<td>nhóm các phép biến đổi cứng trong mặt phẳng</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>SE(3)</strong></td>
+<td>Special Euclidean group in 3D</td>
+<td>nhóm các phép biến đổi cứng trong không gian</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>SO(3)</strong></td>
+<td>Special Orthogonal group in 3D</td>
+<td>nhóm các phép quay trong không gian</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>ToF</strong></td>
+<td>Time of Flight</td>
+<td>thời gian bay</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+<tr>
+<td><strong>VO</strong></td>
+<td>Visual Odometry</td>
+<td>đo quãng đường bằng ảnh</td>
+<td><a href="08-hinh-hoc-3d.html">08</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-ước-lượng-trạng-thái">8. Ước lượng trạng thái</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARW</strong></td>
+<td>Angle Random Walk</td>
+<td>bước ngẫu nhiên góc (nhiễu con quay)</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>EKF</strong></td>
+<td>Extended Kalman Filter</td>
+<td>bộ lọc Kalman mở rộng</td>
+<td><a href="02-giai-tich.html">02</a>, <a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>ESKF</strong></td>
+<td>Error-State Kalman Filter</td>
+<td>bộ lọc Kalman trạng thái sai số</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>FEJ</strong></td>
+<td>First-Estimates Jacobian</td>
+<td>Jacobian tại ước lượng đầu tiên</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>IEKF</strong></td>
+<td>Iterated Extended Kalman Filter</td>
+<td>EKF lặp bước hiệu chỉnh</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>NEES</strong></td>
+<td>Normalized Estimation Error Squared</td>
+<td>bình phương sai số ước lượng chuẩn hóa</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>NIS</strong></td>
+<td>Normalized Innovation Squared</td>
+<td>bình phương đổi mới chuẩn hóa</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>SLAM</strong></td>
+<td>Simultaneous Localization and Mapping</td>
+<td>định vị và dựng bản đồ đồng thời</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a>, <a href="04-toi-uu-phuong-phap-so.html">04</a>, <a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>UKF</strong></td>
+<td>Unscented Kalman Filter</td>
+<td>bộ lọc Kalman không mùi</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+<tr>
+<td><strong>VIO</strong></td>
+<td>Visual-Inertial Odometry</td>
+<td>đo quãng đường bằng ảnh và quán tính</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>VRW</strong></td>
+<td>Velocity Random Walk</td>
+<td>bước ngẫu nhiên vận tốc (nhiễu gia tốc kế)</td>
+<td><a href="09-uoc-luong-trang-thai.html">09</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-học-máy-thị-giác-máy-tính-llm-và-rag">9. Học máy, thị giác máy tính, LLM và RAG</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AdamW</strong></td>
+<td>Adam with decoupled Weight decay</td>
+<td>bộ tối ưu Adam tách phân rã trọng số</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>AP</strong></td>
+<td>Average Precision</td>
+<td>độ chính xác trung bình</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Application Programming Interface</td>
+<td>giao diện lập trình ứng dụng</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>AUC</strong></td>
+<td>Area Under the Curve</td>
+<td>diện tích dưới đường cong</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>BatchNorm</strong></td>
+<td>Batch Normalization</td>
+<td>chuẩn hóa theo lô</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>BM25</strong></td>
+<td>Best Matching 25</td>
+<td>hàm xếp hạng văn bản BM25</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>BPE</strong></td>
+<td>Byte-Pair Encoding</td>
+<td>mã hóa cặp byte</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>CIoU</strong></td>
+<td>Complete Intersection over Union</td>
+<td>IoU đầy đủ</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>CNN</strong></td>
+<td>Convolutional Neural Network</td>
+<td>mạng nơ-ron tích chập</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>COCO</strong></td>
+<td>Common Objects in Context</td>
+<td>bộ dữ liệu đối tượng thông dụng COCO</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>DETR</strong></td>
+<td>DEtection TRansformer</td>
+<td>mô hình phát hiện đối tượng dùng transformer</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>DIoU</strong></td>
+<td>Distance Intersection over Union</td>
+<td>IoU có khoảng cách tâm</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>ECE</strong></td>
+<td>Expected Calibration Error</td>
+<td>sai số hiệu chuẩn kỳ vọng</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>FFN</strong></td>
+<td>Feed-Forward Network</td>
+<td>mạng truyền thẳng</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>FLOP</strong></td>
+<td>Floating-Point Operation</td>
+<td>phép tính dấu phẩy động</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>FPN</strong></td>
+<td>Feature Pyramid Network</td>
+<td>mạng kim tự tháp đặc trưng</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>FPR</strong></td>
+<td>False Positive Rate</td>
+<td>tỉ lệ dương giả</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>GELU</strong></td>
+<td>Gaussian Error Linear Unit</td>
+<td>hàm kích hoạt GELU</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>GIoU</strong></td>
+<td>Generalized Intersection over Union</td>
+<td>IoU tổng quát</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Graphics Processing Unit</td>
+<td>bộ xử lý đồ họa</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>GroupNorm</strong></td>
+<td>Group Normalization</td>
+<td>chuẩn hóa theo nhóm</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>HNSW</strong></td>
+<td>Hierarchical Navigable Small World</td>
+<td>đồ thị tìm kiếm láng giềng gần đúng</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>HOTA</strong></td>
+<td>Higher Order Tracking Accuracy</td>
+<td>độ chính xác bám bậc cao</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>IDF1</strong></td>
+<td>Identification F1 score</td>
+<td>điểm F1 định danh</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>InfoNCE</strong></td>
+<td>Information Noise-Contrastive Estimation</td>
+<td>hàm mất mát tương phản</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>IoU</strong></td>
+<td>Intersection over Union</td>
+<td>tỉ lệ giao trên hợp</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>IVF</strong></td>
+<td>Inverted File index</td>
+<td>chỉ mục tệp đảo</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>KL</strong></td>
+<td>Kullback–Leibler divergence</td>
+<td>phân kỳ Kullback–Leibler</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a></td>
+</tr>
+<tr>
+<td><strong>KV</strong></td>
+<td>Key–Value</td>
+<td>khóa–giá trị (bộ nhớ đệm attention)</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>LayerNorm</strong></td>
+<td>Layer Normalization</td>
+<td>chuẩn hóa theo lớp</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large Language Model</td>
+<td>mô hình ngôn ngữ lớn</td>
+<td><a href="10-hoc-may.html">10</a>, <a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>LoRA</strong></td>
+<td>Low-Rank Adaptation</td>
+<td>tinh chỉnh bằng ma trận hạng thấp</td>
+<td><a href="01-dai-so-tuyen-tinh.html">01</a>, <a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>LR</strong></td>
+<td>Learning Rate</td>
+<td>tốc độ học</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MAC</strong></td>
+<td>Multiply–Accumulate</td>
+<td>phép nhân–cộng</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MAE</strong></td>
+<td>Masked Autoencoder / Mean Absolute Error</td>
+<td>tự mã hóa có che / sai số tuyệt đối trung bình</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>mAP</strong></td>
+<td>mean Average Precision</td>
+<td>độ chính xác trung bình qua các lớp</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MCC</strong></td>
+<td>Matthews Correlation Coefficient</td>
+<td>hệ số tương quan Matthews</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>mIoU</strong></td>
+<td>mean Intersection over Union</td>
+<td>IoU trung bình theo lớp</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MLP</strong></td>
+<td>Multi-Layer Perceptron</td>
+<td>perceptron nhiều lớp</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MOTA</strong></td>
+<td>Multiple Object Tracking Accuracy</td>
+<td>độ chính xác bám nhiều đối tượng</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>MRR</strong></td>
+<td>Mean Reciprocal Rank</td>
+<td>hạng nghịch đảo trung bình</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>NLL</strong></td>
+<td>Negative Log-Likelihood</td>
+<td>âm log hợp lý</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>NMS</strong></td>
+<td>Non-Maximum Suppression</td>
+<td>loại bỏ hộp chồng lấn không cực đại</td>
+<td><a href="10-hoc-may.html">10</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>ONNX</strong></td>
+<td>Open Neural Network Exchange</td>
+<td>định dạng trao đổi mô hình mạng nơ-ron</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>PPL</strong></td>
+<td>Perplexity</td>
+<td>độ rối</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>PQ</strong></td>
+<td>Product Quantization</td>
+<td>lượng tử hóa tích</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>PR</strong></td>
+<td>Precision–Recall</td>
+<td>độ chính xác–độ phủ</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>PTQ</strong></td>
+<td>Post-Training Quantization</td>
+<td>lượng tử hóa sau huấn luyện</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>QAT</strong></td>
+<td>Quantization-Aware Training</td>
+<td>huấn luyện có nhận biết lượng tử hóa</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-Augmented Generation</td>
+<td>sinh văn bản có truy xuất bổ trợ</td>
+<td><a href="10-hoc-may.html">10</a>, <a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>ReLU</strong></td>
+<td>Rectified Linear Unit</td>
+<td>hàm kích hoạt tuyến tính có chỉnh lưu</td>
+<td><a href="02-giai-tich.html">02</a>, <a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>ResNet</strong></td>
+<td>Residual Network</td>
+<td>mạng phần dư</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>RNN</strong></td>
+<td>Recurrent Neural Network</td>
+<td>mạng nơ-ron hồi quy</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>ROC</strong></td>
+<td>Receiver Operating Characteristic</td>
+<td>đường đặc trưng hoạt động của bộ thu</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>RoPE</strong></td>
+<td>Rotary Position Embedding</td>
+<td>mã hóa vị trí xoay</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>RRF</strong></td>
+<td>Reciprocal Rank Fusion</td>
+<td>hợp nhất theo hạng nghịch đảo</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>RT-DETR</strong></td>
+<td>Real-Time DEtection TRansformer</td>
+<td>DETR thời gian thực</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>SGD</strong></td>
+<td>Stochastic Gradient Descent</td>
+<td>hạ gradient ngẫu nhiên</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>SiLU</strong></td>
+<td>Sigmoid Linear Unit</td>
+<td>hàm kích hoạt SiLU (swish)</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>SORT</strong></td>
+<td>Simple Online and Realtime Tracking</td>
+<td>bám đối tượng đơn giản trực tuyến</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>TPOT</strong></td>
+<td>Time Per Output Token</td>
+<td>thời gian cho mỗi token đầu ra</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>TPR</strong></td>
+<td>True Positive Rate</td>
+<td>tỉ lệ dương thật</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>TTFT</strong></td>
+<td>Time To First Token</td>
+<td>thời gian tới token đầu tiên</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>ViT</strong></td>
+<td>Vision Transformer</td>
+<td>transformer cho ảnh</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>VOC</strong></td>
+<td>Visual Object Classes</td>
+<td>bộ dữ liệu nhận dạng đối tượng PASCAL VOC</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>YOLO</strong></td>
+<td>You Only Look Once</td>
+<td>họ mô hình phát hiện đối tượng một giai đoạn</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-toán-rời-rạc-thuật-toán-mật-mã">10. Toán rời rạc, thuật toán, mật mã</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BFS</strong></td>
+<td>Breadth-First Search</td>
+<td>tìm kiếm theo chiều rộng</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>CRC</strong></td>
+<td>Cyclic Redundancy Check</td>
+<td>kiểm tra dư thừa vòng</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a>, <a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CRC-15</strong></td>
+<td>15-bit Cyclic Redundancy Check</td>
+<td>CRC 15 bit (CAN)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>CRC-16</strong></td>
+<td>16-bit Cyclic Redundancy Check</td>
+<td>CRC 16 bit</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CRC-8</strong></td>
+<td>8-bit Cyclic Redundancy Check</td>
+<td>CRC 8 bit</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>CRC32</strong></td>
+<td>32-bit Cyclic Redundancy Check</td>
+<td>CRC 32 bit</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>DFS</strong></td>
+<td>Depth-First Search</td>
+<td>tìm kiếm theo chiều sâu</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>HMAC</strong></td>
+<td>Hash-based Message Authentication Code</td>
+<td>mã xác thực thông điệp dựa trên băm</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>MAC</strong></td>
+<td>Message Authentication Code</td>
+<td>mã xác thực thông điệp</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>OAEP</strong></td>
+<td>Optimal Asymmetric Encryption Padding</td>
+<td>đệm mã hóa bất đối xứng tối ưu</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>RSA</strong></td>
+<td>Rivest–Shamir–Adleman</td>
+<td>thuật toán mật mã khóa công khai</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+<tr>
+<td><strong>XOR</strong></td>
+<td>eXclusive OR</td>
+<td>phép hoặc loại trừ</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-thông-tin-truyền-thông-và-mạng">11. Thông tin, truyền thông và mạng</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BDP</strong></td>
+<td>Bandwidth–Delay Product</td>
+<td>tích băng thông–độ trễ</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>BER</strong></td>
+<td>Bit Error Rate</td>
+<td>tỉ lệ lỗi bit</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a></td>
+</tr>
+<tr>
+<td><strong>IoT</strong></td>
+<td>Internet of Things</td>
+<td>Internet vạn vật</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>IP</strong></td>
+<td>Internet Protocol</td>
+<td>giao thức liên mạng</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ITU-T</strong></td>
+<td>International Telecommunication Union – Telecommunication Standardization Sector</td>
+<td>Liên minh Viễn thông Quốc tế, khối tiêu chuẩn hóa</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>LAN</strong></td>
+<td>Local Area Network</td>
+<td>mạng cục bộ</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MSS</strong></td>
+<td>Maximum Segment Size</td>
+<td>kích thước đoạn TCP tối đa</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MTU</strong></td>
+<td>Maximum Transmission Unit</td>
+<td>kích thước gói tối đa trên một liên kết</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>NF</strong></td>
+<td>Noise Figure</td>
+<td>hệ số nhiễu</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a></td>
+</tr>
+<tr>
+<td><strong>QoS</strong></td>
+<td>Quality of Service</td>
+<td>chất lượng dịch vụ</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RFC</strong></td>
+<td>Request for Comments</td>
+<td>tài liệu chuẩn của IETF</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RTT</strong></td>
+<td>Round-Trip Time</td>
+<td>thời gian khứ hồi</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>TTL</strong></td>
+<td>Time To Live</td>
+<td>thời gian sống của gói</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ULA</strong></td>
+<td>Unique Local Address</td>
+<td>địa chỉ cục bộ duy nhất (IPv6)</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a></td>
+</tr>
+<tr>
+<td><strong>VLSM</strong></td>
+<td>Variable-Length Subnet Mask</td>
+<td>mặt nạ mạng con độ dài thay đổi</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a></td>
+</tr>
+<tr>
+<td><strong>WAN</strong></td>
+<td>Wide Area Network</td>
+<td>mạng diện rộng</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-giao-thức-mạng">12. Giao thức mạng</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD</strong></td>
+<td>Administrative Distance</td>
+<td>khoảng cách quản trị</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>AIMD</strong></td>
+<td>Additive Increase, Multiplicative Decrease</td>
+<td>tăng cộng, giảm nhân</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ARP</strong></td>
+<td>Address Resolution Protocol</td>
+<td>giao thức phân giải địa chỉ</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>AS</strong></td>
+<td>Autonomous System</td>
+<td>hệ tự trị</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>BBR</strong></td>
+<td>Bottleneck Bandwidth and Round-trip propagation time</td>
+<td>thuật toán điều khiển nghẽn BBR</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>BE</strong></td>
+<td>Best Effort</td>
+<td>cố gắng tối đa</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>BFD</strong></td>
+<td>Bidirectional Forwarding Detection</td>
+<td>phát hiện đứt liên kết hai chiều</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td>Border Gateway Protocol</td>
+<td>giao thức cổng biên</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>CSMA/CD</strong></td>
+<td>Carrier Sense Multiple Access / Collision Detection</td>
+<td>đa truy cập cảm nhận sóng mang, phát hiện xung đột</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DDS</strong></td>
+<td>Data Distribution Service</td>
+<td>dịch vụ phân phối dữ liệu</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>DF</strong></td>
+<td>Don't Fragment</td>
+<td>cờ cấm phân mảnh IPv4</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td>Dynamic Host Configuration Protocol</td>
+<td>giao thức cấu hình máy chủ động</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Domain Name System</td>
+<td>hệ thống tên miền</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>DORA</strong></td>
+<td>Discover, Offer, Request, Acknowledge</td>
+<td>bốn bước cấp phát DHCP</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>DSCP</strong></td>
+<td>Differentiated Services Code Point</td>
+<td>điểm mã dịch vụ phân biệt</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>eBGP</strong></td>
+<td>external Border Gateway Protocol</td>
+<td>BGP giữa các hệ tự trị</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ECMP</strong></td>
+<td>Equal-Cost Multi-Path</td>
+<td>đa đường chi phí bằng nhau</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>EF</strong></td>
+<td>Expedited Forwarding</td>
+<td>chuyển tiếp ưu tiên</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>EGP</strong></td>
+<td>Exterior Gateway Protocol</td>
+<td>giao thức cổng ngoài</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>FCS</strong></td>
+<td>Frame Check Sequence</td>
+<td>chuỗi kiểm tra khung</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>GRE</strong></td>
+<td>Generic Routing Encapsulation</td>
+<td>đóng gói định tuyến chung</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>HTTP/3</strong></td>
+<td>Hypertext Transfer Protocol version 3</td>
+<td>HTTP phiên bản 3</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>HTTPS</strong></td>
+<td>Hypertext Transfer Protocol Secure</td>
+<td>HTTP bảo mật</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>iBGP</strong></td>
+<td>internal Border Gateway Protocol</td>
+<td>BGP trong một hệ tự trị</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ICMP</strong></td>
+<td>Internet Control Message Protocol</td>
+<td>giao thức thông điệp điều khiển Internet</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>IFG</strong></td>
+<td>Inter-Frame Gap</td>
+<td>khoảng nghỉ giữa hai khung</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>IGP</strong></td>
+<td>Interior Gateway Protocol</td>
+<td>giao thức cổng nội bộ</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>IS-IS</strong></td>
+<td>Intermediate System to Intermediate System</td>
+<td>giao thức định tuyến trạng thái liên kết</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>IW</strong></td>
+<td>Initial Window</td>
+<td>cửa sổ nghẽn ban đầu</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>LACP</strong></td>
+<td>Link Aggregation Control Protocol</td>
+<td>giao thức gộp liên kết</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>LSA</strong></td>
+<td>Link-State Advertisement</td>
+<td>thông báo trạng thái liên kết</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MAC</strong></td>
+<td>Media Access Control</td>
+<td>điều khiển truy cập môi trường (địa chỉ MAC)</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MED</strong></td>
+<td>Multi-Exit Discriminator</td>
+<td>bộ phân biệt đa lối ra (BGP)</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td>Message Queuing Telemetry Transport</td>
+<td>giao thức nhắn tin đo xa cho IoT</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>MSL</strong></td>
+<td>Maximum Segment Lifetime</td>
+<td>thời gian sống tối đa của đoạn</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>NTP</strong></td>
+<td>Network Time Protocol</td>
+<td>giao thức thời gian mạng</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>OPC UA</strong></td>
+<td>Open Platform Communications Unified Architecture</td>
+<td>kiến trúc thống nhất truyền thông mở</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>OSPF</strong></td>
+<td>Open Shortest Path First</td>
+<td>giao thức đường ngắn nhất trước</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>PCP</strong></td>
+<td>Priority Code Point</td>
+<td>điểm mã ưu tiên (802.1p)</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>PMTUD</strong></td>
+<td>Path MTU Discovery</td>
+<td>dò MTU trên đường đi</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>PTP</strong></td>
+<td>Precision Time Protocol</td>
+<td>giao thức thời gian chính xác</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>QUIC</strong></td>
+<td>QUIC (name, originally Quick UDP Internet Connections)</td>
+<td>giao thức truyền tải trên UDP</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RIP</strong></td>
+<td>Routing Information Protocol</td>
+<td>giao thức thông tin định tuyến</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RSTP</strong></td>
+<td>Rapid Spanning Tree Protocol</td>
+<td>giao thức cây bao trùm nhanh</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RTO</strong></td>
+<td>Retransmission Timeout</td>
+<td>thời gian chờ truyền lại</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RTP</strong></td>
+<td>Real-time Transport Protocol</td>
+<td>giao thức truyền tải thời gian thực</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RTPS</strong></td>
+<td>Real-Time Publish-Subscribe</td>
+<td>giao thức xuất bản–đăng ký thời gian thực</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>SFD</strong></td>
+<td>Start Frame Delimiter</td>
+<td>byte đánh dấu bắt đầu khung Ethernet</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>SNMP</strong></td>
+<td>Simple Network Management Protocol</td>
+<td>giao thức quản lý mạng đơn giản</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Secure Shell</td>
+<td>vỏ bảo mật</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>STP</strong></td>
+<td>Spanning Tree Protocol</td>
+<td>giao thức cây bao trùm</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>TCP</strong></td>
+<td>Transmission Control Protocol</td>
+<td>giao thức điều khiển truyền</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>TLS</strong></td>
+<td>Transport Layer Security</td>
+<td>bảo mật tầng giao vận</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>UDP</strong></td>
+<td>User Datagram Protocol</td>
+<td>giao thức gói dữ liệu người dùng</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>VID</strong></td>
+<td>VLAN Identifier</td>
+<td>mã định danh VLAN</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>VLAN</strong></td>
+<td>Virtual Local Area Network</td>
+<td>mạng LAN ảo</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>VXLAN</strong></td>
+<td>Virtual eXtensible Local Area Network</td>
+<td>mạng LAN ảo mở rộng</td>
+<td><a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-vi-điều-khiển-ngoại-vi-và-rtos">13. Vi điều khiển, ngoại vi và RTOS</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACK</strong></td>
+<td>Acknowledge</td>
+<td>xác nhận</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="15-giao-thuc-mang.html">15</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>ACK/NACK</strong></td>
+<td>Acknowledge / Negative Acknowledge</td>
+<td>xác nhận / từ chối xác nhận</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>APB1</strong></td>
+<td>Advanced Peripheral Bus 1</td>
+<td>bus ngoại vi 1 của STM32</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ARPE</strong></td>
+<td>Auto-Reload Preload Enable</td>
+<td>bit cho phép đệm ARR</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>ARR</strong></td>
+<td>Auto-Reload Register</td>
+<td>thanh ghi nạp lại tự động</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>BASEPRI</strong></td>
+<td>Base Priority register</td>
+<td>thanh ghi ngưỡng ưu tiên ngắt</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>BLDC</strong></td>
+<td>Brushless DC</td>
+<td>động cơ DC không chổi than</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>CCR</strong></td>
+<td>Capture/Compare Register</td>
+<td>thanh ghi bắt/so sánh của timer</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>CNT</strong></td>
+<td>Counter register</td>
+<td>thanh ghi đếm của timer</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>CPHA</strong></td>
+<td>Clock Phase</td>
+<td>pha xung nhịp SPI</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>CPOL</strong></td>
+<td>Clock Polarity</td>
+<td>cực tính xung nhịp SPI</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Central Processing Unit</td>
+<td>bộ xử lý trung tâm</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a>, <a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CS</strong></td>
+<td>Chip Select</td>
+<td>chọn chip</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>DMA</strong></td>
+<td>Direct Memory Access</td>
+<td>truy cập bộ nhớ trực tiếp</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>EDF</strong></td>
+<td>Earliest Deadline First</td>
+<td>lập lịch hạn chót sớm nhất trước</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a>, <a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>FIFO</strong></td>
+<td>First In, First Out</td>
+<td>vào trước ra trước</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>FPU</strong></td>
+<td>Floating-Point Unit</td>
+<td>đơn vị số thực dấu phẩy động</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>HSI</strong></td>
+<td>High-Speed Internal oscillator</td>
+<td>dao động nội tốc độ cao</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ISR</strong></td>
+<td>Interrupt Service Routine</td>
+<td>chương trình phục vụ ngắt</td>
+<td><a href="11-toan-roi-rac-thuat-toan.html">11</a>, <a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>IWDG</strong></td>
+<td>Independent Watchdog</td>
+<td>watchdog độc lập</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>I²C</strong></td>
+<td>Inter-Integrated Circuit</td>
+<td>bus hai dây giữa các IC</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>LDREX/STREX</strong></td>
+<td>Load-Exclusive / Store-Exclusive</td>
+<td>cặp lệnh truy cập độc quyền</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>LSI</strong></td>
+<td>Low-Speed Internal oscillator</td>
+<td>dao động nội tốc độ thấp</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>MCU</strong></td>
+<td>Microcontroller Unit</td>
+<td>vi điều khiển</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>MISO</strong></td>
+<td>Master In, Slave Out</td>
+<td>dữ liệu từ slave sang master (SPI)</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>MOSI</strong></td>
+<td>Master Out, Slave In</td>
+<td>dữ liệu từ master sang slave (SPI)</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>MSP</strong></td>
+<td>Main Stack Pointer</td>
+<td>con trỏ ngăn xếp chính</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>NVIC</strong></td>
+<td>Nested Vectored Interrupt Controller</td>
+<td>bộ điều khiển ngắt lồng nhau</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>PPR</strong></td>
+<td>Pulses Per Revolution</td>
+<td>số xung mỗi vòng quay</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>PRIMASK</strong></td>
+<td>Priority Mask register</td>
+<td>thanh ghi che ngắt</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>PSC</strong></td>
+<td>Prescaler register</td>
+<td>thanh ghi chia trước</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>PSP</strong></td>
+<td>Process Stack Pointer</td>
+<td>con trỏ ngăn xếp tiến trình</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>PWM</strong></td>
+<td>Pulse-Width Modulation</td>
+<td>điều chế độ rộng xung</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>Random-Access Memory</td>
+<td>bộ nhớ truy cập ngẫu nhiên</td>
+<td><a href="13-llm-va-rag.html">13</a>, <a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RM</strong></td>
+<td>Rate Monotonic</td>
+<td>lập lịch tần suất đơn điệu</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>RS-485</strong></td>
+<td>Recommended Standard 485</td>
+<td>chuẩn truyền vi sai đa điểm</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>RTOS</strong></td>
+<td>Real-Time Operating System</td>
+<td>hệ điều hành thời gian thực</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>RX</strong></td>
+<td>Receive</td>
+<td>nhận</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SCK</strong></td>
+<td>Serial Clock</td>
+<td>xung nhịp SPI</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>SCL</strong></td>
+<td>Serial Clock Line</td>
+<td>đường xung nhịp I²C</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>SDA</strong></td>
+<td>Serial Data</td>
+<td>đường dữ liệu I²C</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>SPI</strong></td>
+<td>Serial Peripheral Interface</td>
+<td>giao tiếp ngoại vi nối tiếp</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ST</strong></td>
+<td>STMicroelectronics</td>
+<td>hãng sản xuất dòng STM32</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a></td>
+</tr>
+<tr>
+<td><strong>TI</strong></td>
+<td>Texas Instruments</td>
+<td>hãng sản xuất linh kiện</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TX</strong></td>
+<td>Transmit</td>
+<td>phát</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TX/RX</strong></td>
+<td>Transmit / Receive</td>
+<td>phát / nhận</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>UART</strong></td>
+<td>Universal Asynchronous Receiver-Transmitter</td>
+<td>truyền nhận nối tiếp không đồng bộ</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-robot-bản-đồ-định-vị-lập-kế-hoạch">14. Robot: bản đồ, định vị, lập kế hoạch</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ATE</strong></td>
+<td>Absolute Trajectory Error</td>
+<td>sai số quỹ đạo tuyệt đối</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>CSM</strong></td>
+<td>Correlative Scan Matching</td>
+<td>so khớp quét tương quan</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>DWA</strong></td>
+<td>Dynamic Window Approach</td>
+<td>phương pháp cửa sổ động</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>GICP</strong></td>
+<td>Generalized Iterative Closest Point</td>
+<td>ICP tổng quát hóa</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>ICP</strong></td>
+<td>Iterative Closest Point</td>
+<td>điểm gần nhất lặp</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>LIO</strong></td>
+<td>LiDAR-Inertial Odometry</td>
+<td>đo quãng đường bằng LiDAR và quán tính</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>MPPI</strong></td>
+<td>Model Predictive Path Integral</td>
+<td>tích phân đường dự báo theo mô hình</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>NDT</strong></td>
+<td>Normal Distributions Transform</td>
+<td>biến đổi phân phối chuẩn</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>PRM</strong></td>
+<td>Probabilistic Roadmap</td>
+<td>lộ trình xác suất</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>REP-103</strong></td>
+<td>ROS Enhancement Proposal 103</td>
+<td>quy ước đơn vị và hệ tọa độ của ROS</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>ROS</strong></td>
+<td>Robot Operating System</td>
+<td>hệ điều hành robot</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>RPE</strong></td>
+<td>Relative Pose Error</td>
+<td>sai số tư thế tương đối</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>RRT</strong></td>
+<td>Rapidly-exploring Random Tree</td>
+<td>cây ngẫu nhiên khám phá nhanh</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>TF</strong></td>
+<td>Transform</td>
+<td>thư viện quản lý hệ tọa độ của ROS</td>
+<td><a href="08-hinh-hoc-3d.html">08</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+<tr>
+<td><strong>TSDF/ESDF</strong></td>
+<td>Truncated / Euclidean Signed Distance Field</td>
+<td>trường khoảng cách có dấu cắt cụt / Euclid</td>
+<td><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="15-xử-lý-ảnh">15. Xử lý ảnh</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AKAZE</strong></td>
+<td>Accelerated-KAZE</td>
+<td>đặc trưng KAZE tăng tốc</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>BGR</strong></td>
+<td>Blue-Green-Red</td>
+<td>lam–lục–đỏ (thứ tự của OpenCV)</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>BGR/RGB</strong></td>
+<td>Blue-Green-Red / Red-Green-Blue</td>
+<td>thứ tự kênh màu</td>
+<td><a href="10-hoc-may.html">10</a></td>
+</tr>
+<tr>
+<td><strong>BRIEF</strong></td>
+<td>Binary Robust Independent Elementary Features</td>
+<td>bộ mô tả nhị phân</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>CLAHE</strong></td>
+<td>Contrast Limited Adaptive Histogram Equalization</td>
+<td>cân bằng histogram thích nghi giới hạn tương phản</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>DoG</strong></td>
+<td>Difference of Gaussians</td>
+<td>hiệu hai Gauss</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>FAST</strong></td>
+<td>Features from Accelerated Segment Test</td>
+<td>bộ phát hiện góc nhanh</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>HDTV</strong></td>
+<td>High-Definition Television</td>
+<td>truyền hình độ nét cao</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>HSV</strong></td>
+<td>Hue–Saturation–Value</td>
+<td>sắc độ–độ bão hòa–giá trị</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>JPEG</strong></td>
+<td>Joint Photographic Experts Group</td>
+<td>định dạng ảnh nén JPEG</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>LoG</strong></td>
+<td>Laplacian of Gaussian</td>
+<td>Laplace của Gauss</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>OpenCV</strong></td>
+<td>Open Source Computer Vision Library</td>
+<td>thư viện thị giác máy tính mã nguồn mở</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>ORB</strong></td>
+<td>Oriented FAST and Rotated BRIEF</td>
+<td>đặc trưng nhị phân có hướng</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>PIL</strong></td>
+<td>Python Imaging Library</td>
+<td>thư viện ảnh của Python</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>PSNR</strong></td>
+<td>Peak Signal-to-Noise Ratio</td>
+<td>tỉ số tín hiệu cực đại trên nhiễu</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>RGB</strong></td>
+<td>Red-Green-Blue</td>
+<td>đỏ–lục–lam</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>SIFT</strong></td>
+<td>Scale-Invariant Feature Transform</td>
+<td>đặc trưng bất biến tỉ lệ</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>SSIM</strong></td>
+<td>Structural Similarity Index Measure</td>
+<td>chỉ số tương đồng cấu trúc</td>
+<td><a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-can-bus">16. CAN bus</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABOM</strong></td>
+<td>Automatic Bus-Off Management</td>
+<td>tự quản lý phục hồi bus-off</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>AUTOSAR</strong></td>
+<td>AUTomotive Open System ARchitecture</td>
+<td>kiến trúc phần mềm mở cho ô tô</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BAM/CMDT</strong></td>
+<td>Broadcast Announce Message / Connection Mode Data Transfer</td>
+<td>hai giao thức truyền tải của J1939</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BRP</strong></td>
+<td>Baud Rate Prescaler</td>
+<td>bộ chia tốc độ baud</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BRS</strong></td>
+<td>Bit Rate Switch</td>
+<td>bit chuyển tốc độ bit</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BS</strong></td>
+<td>Block Size</td>
+<td>số khung kế tiếp mỗi khối (ISO-TP)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BS1</strong></td>
+<td>Bit Segment 1</td>
+<td>đoạn bit 1 (trước điểm lấy mẫu)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>BS2</strong></td>
+<td>Bit Segment 2</td>
+<td>đoạn bit 2 (sau điểm lấy mẫu)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>bxCAN</strong></td>
+<td>basic extended CAN</td>
+<td>ngoại vi CAN cổ điển của STM32</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>CAN</strong></td>
+<td>Controller Area Network</td>
+<td>mạng vùng điều khiển</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CAN FD</strong></td>
+<td>CAN with Flexible Data-rate</td>
+<td>CAN có tốc độ dữ liệu linh hoạt</td>
+<td><a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CAN XL</strong></td>
+<td>CAN XL (name of the standard, extended payload)</td>
+<td>CAN tải lớn (tới 2048 byte)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>CCCR</strong></td>
+<td>CC Control Register</td>
+<td>thanh ghi điều khiển lõi FDCAN</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>CF</strong></td>
+<td>Consecutive Frame</td>
+<td>khung kế tiếp (ISO-TP)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DAR</strong></td>
+<td>Disable Automatic Retransmission</td>
+<td>tắt tự phát lại</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DBC</strong></td>
+<td>CAN Database</td>
+<td>tệp cơ sở dữ liệu CAN</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DCU</strong></td>
+<td>Distributed Control Unit</td>
+<td>bộ điều khiển phân tán</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DID</strong></td>
+<td>Data Identifier</td>
+<td>mã dữ liệu chẩn đoán</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>DLC</strong></td>
+<td>Data Length Code</td>
+<td>mã độ dài dữ liệu</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>DP</strong></td>
+<td>Data Page</td>
+<td>trang dữ liệu (J1939)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>E2E</strong></td>
+<td>End-to-End</td>
+<td>bảo vệ đầu cuối của AUTOSAR</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ECU</strong></td>
+<td>Electronic Control Unit</td>
+<td>bộ điều khiển điện tử</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>EDL</strong></td>
+<td>Extended Data Length</td>
+<td>bit độ dài dữ liệu mở rộng</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>EDP</strong></td>
+<td>Extended Data Page</td>
+<td>trang dữ liệu mở rộng (J1939)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>EEC1</strong></td>
+<td>Electronic Engine Controller 1</td>
+<td>thông điệp điều khiển động cơ 1 (J1939)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>EOF</strong></td>
+<td>End of Frame</td>
+<td>kết thúc khung</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ESI</strong></td>
+<td>Error State Indicator</td>
+<td>bit báo trạng thái lỗi</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>FDCAN</strong></td>
+<td>Flexible Data-rate CAN</td>
+<td>ngoại vi CAN FD của STM32</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>FDF</strong></td>
+<td>FD Format</td>
+<td>bit báo khung FD</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>FF</strong></td>
+<td>First Frame</td>
+<td>khung đầu (ISO-TP)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>IDE</strong></td>
+<td>Identifier Extension</td>
+<td>bit mở rộng ID</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>IFS</strong></td>
+<td>Inter-Frame Space</td>
+<td>khoảng cách giữa các khung</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>ISO-TP</strong></td>
+<td>ISO Transport Protocol</td>
+<td>giao thức vận chuyển trên CAN</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>NBT</strong></td>
+<td>Nominal Bit Time</td>
+<td>thời gian bit danh định</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>NRC</strong></td>
+<td>Negative Response Code</td>
+<td>mã phản hồi âm</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>OBD-II</strong></td>
+<td>On-Board Diagnostics, 2nd generation</td>
+<td>chẩn đoán trên xe thế hệ 2</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>PCI</strong></td>
+<td>Protocol Control Information</td>
+<td>thông tin điều khiển giao thức (ISO-TP)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>PF</strong></td>
+<td>PDU Format</td>
+<td>định dạng PDU (J1939)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>PGN</strong></td>
+<td>Parameter Group Number</td>
+<td>số nhóm tham số (J1939)</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>PS</strong></td>
+<td>PDU Specific</td>
+<td>trường riêng của PDU (J1939)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>PS1</strong></td>
+<td>Phase Segment 1</td>
+<td>đoạn pha 1</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>PS2</strong></td>
+<td>Phase Segment 2</td>
+<td>đoạn pha 2</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>REC</strong></td>
+<td>Receive Error Counter</td>
+<td>bộ đếm lỗi nhận</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>RRS</strong></td>
+<td>Remote Request Substitution</td>
+<td>bit thay thế RTR trong khung FD</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>RTR</strong></td>
+<td>Remote Transmission Request</td>
+<td>bit yêu cầu truyền từ xa</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>SAE</strong></td>
+<td>Society of Automotive Engineers</td>
+<td>hiệp hội kỹ sư ô tô</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SecOC</strong></td>
+<td>Secure Onboard Communication</td>
+<td>truyền thông an toàn trên xe</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SIC</strong></td>
+<td>Signal Improvement Capability</td>
+<td>khả năng cải thiện tín hiệu (transceiver)</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SID</strong></td>
+<td>Service Identifier</td>
+<td>mã dịch vụ UDS</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SJW</strong></td>
+<td>Synchronization Jump Width</td>
+<td>độ rộng bước nhảy đồng bộ</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SOF</strong></td>
+<td>Start of Frame</td>
+<td>bit bắt đầu khung</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>SRR</strong></td>
+<td>Substitute Remote Request</td>
+<td>bit thay thế yêu cầu từ xa</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>STmin</strong></td>
+<td>Separation Time minimum</td>
+<td>khoảng cách thời gian tối thiểu giữa các CF</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TDC</strong></td>
+<td>Transmitter Delay Compensation</td>
+<td>bù trễ bộ phát</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TDCO</strong></td>
+<td>Transmitter Delay Compensation Offset</td>
+<td>độ lệch bù trễ bộ phát</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TEC</strong></td>
+<td>Transmit Error Counter</td>
+<td>bộ đếm lỗi phát</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TEC/REC</strong></td>
+<td>Transmit / Receive Error Counter</td>
+<td>bộ đếm lỗi phát / nhận</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>TXFP</strong></td>
+<td>Transmit FIFO Priority</td>
+<td>chọn thứ tự phát theo thứ tự yêu cầu của bxCAN</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>UDS</strong></td>
+<td>Unified Diagnostic Services</td>
+<td>dịch vụ chẩn đoán thống nhất</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>VIO</strong></td>
+<td>I/O supply voltage pin</td>
+<td>chân điện áp mức logic của transceiver</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-canopen">17. CANopen</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CiA</strong></td>
+<td>CAN in Automation</td>
+<td>hiệp hội CAN trong tự động hóa</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>COB-ID</strong></td>
+<td>Communication Object Identifier</td>
+<td>mã định danh đối tượng truyền thông</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CSP</strong></td>
+<td>Cyclic Synchronous Position</td>
+<td>chế độ vị trí đồng bộ chu kỳ (CiA 402)</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CST</strong></td>
+<td>Cyclic Synchronous Torque</td>
+<td>chế độ mô-men đồng bộ chu kỳ (CiA 402)</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Cyclic Synchronous Velocity</td>
+<td>chế độ vận tốc đồng bộ chu kỳ (CiA 402)</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>DCF</strong></td>
+<td>Device Configuration File</td>
+<td>tệp cấu hình thiết bị</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>DIP</strong></td>
+<td>Dual In-line Package</td>
+<td>công tắc gạt DIP</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>EDS</strong></td>
+<td>Electronic Data Sheet</td>
+<td>bảng dữ liệu điện tử mô tả thiết bị</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>EMCY</strong></td>
+<td>Emergency</td>
+<td>bản tin khẩn cấp (báo lỗi)</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>LSS</strong></td>
+<td>Layer Setting Services</td>
+<td>dịch vụ cài đặt lớp (gán node-ID, bit rate)</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>NMT</strong></td>
+<td>Network Management</td>
+<td>quản lý mạng</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>OD</strong></td>
+<td>Object Dictionary</td>
+<td>từ điển đối tượng</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>PDO</strong></td>
+<td>Process Data Object</td>
+<td>đối tượng dữ liệu tiến trình</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RO</strong></td>
+<td>Read-Only</td>
+<td>chỉ đọc</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RPDO</strong></td>
+<td>Receive Process Data Object</td>
+<td>PDO nhận</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RPDO1</strong></td>
+<td>Receive Process Data Object 1</td>
+<td>PDO nhận số 1</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RPDO2</strong></td>
+<td>Receive Process Data Object 2</td>
+<td>PDO nhận số 2</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RPDO3</strong></td>
+<td>Receive Process Data Object 3</td>
+<td>PDO nhận số 3</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>RPDO4</strong></td>
+<td>Receive Process Data Object 4</td>
+<td>PDO nhận số 4</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>SDO</strong></td>
+<td>Service Data Object</td>
+<td>đối tượng dữ liệu dịch vụ</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>SYNC</strong></td>
+<td>Synchronization object</td>
+<td>đối tượng đồng bộ</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TPDO</strong></td>
+<td>Transmit Process Data Object</td>
+<td>PDO phát</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TPDO1</strong></td>
+<td>Transmit Process Data Object 1</td>
+<td>PDO phát số 1</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TPDO2</strong></td>
+<td>Transmit Process Data Object 2</td>
+<td>PDO phát số 2</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TPDO3</strong></td>
+<td>Transmit Process Data Object 3</td>
+<td>PDO phát số 3</td>
+<td><a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TPDO4</strong></td>
+<td>Transmit Process Data Object 4</td>
+<td>PDO phát số 4</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>WO</strong></td>
+<td>Write-Only</td>
+<td>chỉ ghi</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="18-đơn-vị-và-ký-hiệu-chung">18. Đơn vị và ký hiệu chung</h2>
+<table>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Tên tiếng Anh</th>
+<th>Nghĩa</th>
+<th>Cheatsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GB</strong></td>
+<td>gigabyte</td>
+<td>giga byte</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+<tr>
+<td><strong>GiB</strong></td>
+<td>gibibyte</td>
+<td>gibi byte</td>
+<td><a href="13-llm-va-rag.html">13</a>, <a href="15-giao-thuc-mang.html">15</a></td>
+</tr>
+<tr>
+<td><strong>ID</strong></td>
+<td>Identifier</td>
+<td>mã định danh</td>
+<td><a href="03-xac-suat-thong-ke.html">03</a>, <a href="14-vi-dieu-khien-rtos.html">14</a>, <a href="15-giao-thuc-mang.html">15</a>, <a href="18-can-bus.html">18</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>ISO</strong></td>
+<td>International Organization for Standardization</td>
+<td>Tổ chức Tiêu chuẩn hóa Quốc tế</td>
+<td><a href="18-can-bus.html">18</a></td>
+</tr>
+<tr>
+<td><strong>KiB</strong></td>
+<td>kibibyte</td>
+<td>kibi byte (1024 byte)</td>
+<td><a href="13-llm-va-rag.html">13</a>, <a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>MB</strong></td>
+<td>megabyte</td>
+<td>mêga byte</td>
+<td><a href="12-thong-tin-truyen-thong-mang.html">12</a>, <a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a>, <a href="17-xu-ly-anh.html">17</a></td>
+</tr>
+<tr>
+<td><strong>PC</strong></td>
+<td>Personal Computer</td>
+<td>máy tính cá nhân</td>
+<td><a href="19-canopen.html">19</a></td>
+</tr>
+<tr>
+<td><strong>TB</strong></td>
+<td>terabyte</td>
+<td>tera byte</td>
+<td><a href="13-llm-va-rag.html">13</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tra-theo-bảng-chữ-cái">Tra theo bảng chữ cái</h2>
+<p>Mỗi mục ghi số lĩnh vực ở trên.</p>
+<p><strong>A:</strong> ABOM (16) · ACK (13) · ACK/NACK (13) · AD (12) · AdamW (9) · ADC (4) · AIMD (12) · AKAZE (15) · AMD (1) · ANOVA (2) · AP (9) · APB1 (13) · API (9) · AR(1) (2) · ARP (12) · ARPE (13) · ARR (13) · ARW (8) · AS (12) · ATE (14) · AUC (9) · AUTOSAR (16)<br />
+<strong>B:</strong> BA (7) · BAM/CMDT (16) · BASEPRI (13) · BatchNorm (9) · BBR (12) · BDF (3) · BDP (11) · BE (12) · BER (11) · BFD (12) · BFGS (3) · BFS (10) · BGP (12) · BGR (15) · BGR/RGB (15) · BIBO (5) · BLDC (13) · BM25 (9) · BPE (9) · BRIEF (15) · BRP (16) · BRS (16) · BS (16) · BS1 (16) · BS2 (16) · bxCAN (16)<br />
+<strong>C:</strong> CAN (16) · CAN FD (16) · CAN XL (16) · CCCR (16) · CCR (13) · CDF (2) · CF (16) · ChArUco (7) · CiA (17) · CIoU (9) · CLAHE (15) · CMOS (4) · CMSIS-DSP (5) · CNN (9) · CNT (13) · COB-ID (17) · COCO (9) · COLAMD (1) · CPHA (13) · CPOL (13) · CPU (13) · CRC (10) · CRC-15 (10) · CRC-16 (10) · CRC-8 (10) · CRC32 (10) · CS (13) · CSM (14) · CSMA/CD (12) · CSP (17) · CSR/CSC (1) · CST (17) · CSV (17)<br />
+<strong>D:</strong> DAR (16) · DBC (16) · DC (4) · DCF (17) · DCU (16) · DDS (12) · DETR (9) · DF (12) · DFS (10) · DFT (5) · DHCP (12) · DID (16) · DIoU (9) · DIP (17) · DLC (16) · DLT (7) · DMA (13) · DNS (12) · DoG (15) · DORA (12) · DP (16) · DSCP (12) · DTFT (5) · DWA (14)<br />
+<strong>E:</strong> E2E (16) · eBGP (12) · ECE (9) · ECMP (12) · ECU (16) · EDF (13) · EDL (16) · EDP (16) · EDS (17) · EEC1 (16) · EF (12) · EGP (12) · EKF (8) · EMA (5) · EMCY (17) · EOF (16) · ESI (16) · ESKF (8)<br />
+<strong>F:</strong> FAST (15) · FCS (12) · FDCAN (16) · FDF (16) · FEJ (8) · FF (16) · FFN (9) · FFT (5) · FIFO (13) · FIR (5) · FLOP (9) · FP16/BF16 (3) · FPN (9) · FPR (9) · FPU (13)<br />
+<strong>G:</strong> GB (18) · GBW (4) · GD (3) · GELU (9) · GiB (18) · GICP (14) · GIoU (9) · GM (6) · GND (4) · GPU (9) · GRE (12) · GroupNorm (9)<br />
+<strong>H:</strong> HDTV (15) · HMAC (10) · HNSW (9) · HOTA (9) · HSI (13) · HSV (15) · HTTP/3 (12) · HTTPS (12)<br />
+<strong>I:</strong> iBGP (12) · ICMP (12) · ICP (14) · ID (18) · IDE (16) · IDF1 (9) · IEEE (3) · IEKF (8) · IFG (12) · IFS (16) · IGP (12) · IIR (5) · IMU (7) · InfoNCE (9) · IoT (11) · IoU (9) · IP (11) · IR (7) · IS-IS (12) · ISO (18) · ISO-TP (16) · ISR (13) · ITU-T (11) · IVF (9) · IW (12) · IWDG (13) · I²C (13)<br />
+<strong>J:</strong> JPEG (15)<br />
+<strong>K:</strong> KCL (4) · KiB (18) · KKT (1) · KL (9) · KV (9) · KVL (4)<br />
+<strong>L:</strong> LACP (12) · LAN (11) · LayerNorm (9) · LDREX/STREX (13) · LiDAR (7) · LIO (14) · LLM (9) · LM (3) · LoG (15) · LoRA (9) · LQR (6) · LR (9) · LSA (12) · LSB (3) · LSI (13) · LSS (17) · LTI (5) · LU (1)<br />
+<strong>M:</strong> MAC (9) · MAC (10) · MAC (12) · MAE (9) · MAP (2) · mAP (9) · MB (18) · MCC (9) · MCMC (2) · MCU (13) · MED (12) · mIoU (9) · MISO (13) · MLE (2) · MLP (9) · MOSFET (4) · MOSI (13) · MOTA (9) · MPC (6) · MPPI (14) · MQTT (12) · MRR (9) · MSB (3) · MSL (12) · MSP (13) · MSS (11) · MTU (11)<br />
+<strong>N:</strong> NaN (3) · NBT (16) · NDT (14) · NEES (8) · NF (11) · NIS (8) · NLL (9) · NMS (9) · NMT (17) · NRC (16) · NTP (12) · NumPy (3) · NVIC (13)<br />
+<strong>O:</strong> OAEP (10) · OBD-II (16) · OD (17) · ONNX (9) · OPC UA (12) · OpenCV (15) · ORB (15) · OSPF (12)<br />
+<strong>P:</strong> PC (18) · PCA (1) · PCI (16) · PCP (12) · PDF (2) · PDO (17) · PF (16) · PGN (16) · PI (6) · PID (6) · PIL (15) · PM (6) · PMTUD (12) · PnP (7) · PPL (9) · PPR (13) · PQ (9) · PR (9) · PRIMASK (13) · PRM (14) · PS (16) · PS1 (16) · PS2 (16) · PSC (13) · PSNR (15) · PSP (13) · PTP (12) · PTQ (9) · PWM (13)<br />
+<strong>Q:</strong> Q15 (3) · Q30 (3) · Q31 (3) · QAT (9) · QoS (11) · QR (1) · QUIC (12)<br />
+<strong>R:</strong> RAG (9) · RAM (13) · RANSAC (3) · RC (4) · REC (16) · ReLU (9) · REP-103 (14) · ResNet (9) · RFC (11) · RGB (15) · RIP (12) · RK2 (3) · RK4 (3) · RM (13) · RMS (2) · RMSE (2) · RNN (9) · RO (17) · ROC (9) · RoPE (9) · ROS (14) · RPDO (17) · RPDO1 (17) · RPDO2 (17) · RPDO3 (17) · RPDO4 (17) · RPE (14) · RPY (7) · RRF (9) · RRS (16) · RRT (14) · RS-485 (13) · RSA (10) · RSTP (12) · RT-DETR (9) · RTO (12) · RTOS (13) · RTP (12) · RTPS (12) · RTR (16) · RTT (11) · RX (13)<br />
+<strong>S:</strong> SAE (16) · SciPy (3) · SCK (13) · SCL (13) · SDA (13) · SDO (17) · SE(2) (7) · SE(3) (7) · SecOC (16) · SFD (12) · SGD (9) · SIC (16) · SID (16) · SIFT (15) · SiLU (9) · SIMC (6) · SJW (16) · SLAM (8) · SNMP (12) · SNR (2) · SO(3) (7) · SOF (16) · SORT (9) · SPD (1) · SPI (13) · SR (4) · SRR (16) · SSH (12) · SSIM (15) · ST (13) · STmin (16) · STP (12) · SVD (1) · SYNC (17)<br />
+<strong>T:</strong> TB (18) · TCP (12) · TDC (16) · TDCO (16) · TEC (16) · TEC/REC (16) · TF (14) · TI (13) · TLS (12) · ToF (7) · TPDO (17) · TPDO1 (17) · TPDO2 (17) · TPDO3 (17) · TPDO4 (17) · TPOT (9) · TPR (9) · TSDF/ESDF (14) · TTFT (9) · TTL (11) · TX (13) · TX/RX (13) · TXFP (16)<br />
+<strong>U:</strong> UART (13) · UDP (12) · UDS (16) · UKF (8) · ULA (11)<br />
+<strong>V:</strong> VCC (4) · VID (12) · VIO (8) · VIO (16) · ViT (9) · VLAN (12) · VLSM (11) · VO (7) · VOC (9) · VRW (8) · VXLAN (12)<br />
+<strong>W:</strong> WAN (11) · WO (17)<br />
+<strong>X:</strong> XOR (10)<br />
+<strong>Y:</strong> YOLO (9)<br />
+<strong>Z:</strong> ZOH (6)</p>
+<h2 id="cheatsheet">Cheatsheet</h2>
+<ul>
+<li><a href="01-dai-so-tuyen-tinh.html">01</a>: Đại số tuyến tính</li>
+<li><a href="02-giai-tich.html">02</a>: Giải tích</li>
+<li><a href="03-xac-suat-thong-ke.html">03</a>: Xác suất thống kê</li>
+<li><a href="04-toi-uu-phuong-phap-so.html">04</a>: Tối ưu và phương pháp số</li>
+<li><a href="05-mach-dien-tin-hieu-tuong-tu.html">05</a>: Mạch điện và xử lý tín hiệu tương tự</li>
+<li><a href="06-xu-ly-tin-hieu-so.html">06</a>: Xử lý tín hiệu số</li>
+<li><a href="07-dieu-khien-tu-dong.html">07</a>: Điều khiển tự động</li>
+<li><a href="08-hinh-hoc-3d.html">08</a>: Hình học 3D, phép quay và camera</li>
+<li><a href="09-uoc-luong-trang-thai.html">09</a>: Ước lượng trạng thái</li>
+<li><a href="10-hoc-may.html">10</a>: Học máy và mạng nơ-ron</li>
+<li><a href="11-toan-roi-rac-thuat-toan.html">11</a>: Toán rời rạc và thuật toán</li>
+<li><a href="12-thong-tin-truyen-thong-mang.html">12</a>: Lý thuyết thông tin, truyền thông và tính toán mạng</li>
+<li><a href="13-llm-va-rag.html">13</a>: Mô hình ngôn ngữ lớn và RAG</li>
+<li><a href="14-vi-dieu-khien-rtos.html">14</a>: Vi điều khiển, ngoại vi và RTOS</li>
+<li><a href="15-giao-thuc-mang.html">15</a>: Giao thức mạng: chuyển mạch, định tuyến, truyền tải</li>
+<li><a href="16-ban-do-va-lap-ke-hoach-robot.html">16</a>: Bản đồ, scan matching và lập kế hoạch chuyển động</li>
+<li><a href="17-xu-ly-anh.html">17</a>: Xử lý ảnh cổ điển</li>
+<li><a href="18-can-bus.html">18</a>: CAN bus chuyên sâu: Classical CAN, CAN FD và các giao thức tầng trên</li>
+<li><a href="19-canopen.html">19</a>: CANopen: lớp ứng dụng trên CAN cho hệ thống nhúng</li>
+</ul>
+
+</body>
+</html>

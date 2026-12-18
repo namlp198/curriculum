@@ -8,8 +8,8 @@
 |---|---|---|
 | Hoán vị $n$ phần tử | $n!$ | Thứ tự 5 gói tin: 120 |
 | Chọn $k$ từ $n$, có thứ tự | $n!/(n-k)!$ | |
-| Chọn $k$ từ $n$, không thứ tự | $\binom{n}{k} = \dfrac{n!}{k!(n-k)!}$ | 4 điểm từ 10 cho RANSAC: 210 |
-| Có hoàn lại, có thứ tự | $n^k$ | ID 11 bit: $2^{11}$ = 2048 |
+| Chọn $k$ từ $n$, không thứ tự | $\binom{n}{k} = \dfrac{n!}{k!(n-k)!}$ | 4 điểm từ 10 cho RANSAC (RANdom SAmple Consensus): 210 |
+| Có hoàn lại, có thứ tự | $n^k$ | ID (Identifier) 11 bit: $2^{11}$ = 2048 |
 
 | Quy tắc | Công thức |
 |---|---|
@@ -43,8 +43,8 @@ Trong ví dụ, mỗi báo động nhân odds với 0,95/0,05 = 19: 1/99 → 19/
 
 | Khái niệm | Công thức |
 |---|---|
-| Hàm phân phối (CDF) | $F(x) = P(X \le x)$, $P(a < X \le b) = F(b) - F(a)$ |
-| Mật độ (PDF) | $p(x) = F'(x)$; có thể lớn hơn 1, chỉ tích phân bằng 1 |
+| Hàm phân phối CDF (Cumulative Distribution Function) | $F(x) = P(X \le x)$, $P(a < X \le b) = F(b) - F(a)$ |
+| Mật độ PDF (Probability Density Function) | $p(x) = F'(x)$; có thể lớn hơn 1, chỉ tích phân bằng 1 |
 | Phân vị mức $q$ | $x_q = F^{-1}(q)$; p95 là $q = 0{,}95$ |
 | Biên | $p(x) = \int p(x, y) dy$ |
 | Có điều kiện | $p(x \mid y) = p(x, y)/p(y)$ |
@@ -147,8 +147,8 @@ $$
 
 | Phương pháp | Định nghĩa | Ghi chú |
 |---|---|---|
-| MLE | $\mathrm{argmax}_\theta \sum_i \ln p(z_i \mid \theta)$ | Nhiễu chuẩn → bình phương tối thiểu |
-| MAP | $\mathrm{argmax}_\theta [\ln p(z \mid \theta) + \ln p(\theta)]$ | Tiên nghiệm chuẩn → hiệu chỉnh L2 |
+| MLE (Maximum Likelihood Estimation) | $\mathrm{argmax}_\theta \sum_i \ln p(z_i \mid \theta)$ | Nhiễu chuẩn → bình phương tối thiểu |
+| MAP (Maximum A Posteriori) | $\mathrm{argmax}_\theta [\ln p(z \mid \theta) + \ln p(\theta)]$ | Tiên nghiệm chuẩn → hiệu chỉnh L2 |
 | Trung bình mẫu | $\bar{x} = \frac{1}{n}\sum x_i$ | Sai số chuẩn $s/\sqrt{n}$ |
 | Phương sai mẫu | $s^2 = \frac{1}{n-1}\sum (x_i - \bar{x})^2$ | Chia $n-1$ để không chệch |
 | Bền với outlier | Trung vị; $\hat{\sigma} = 1{,}4826 \cdot \mathrm{MAD}$ | Hệ số đúng cho phân phối chuẩn |
@@ -167,7 +167,7 @@ $$
 
 *Phân phối gốc lệch mạnh, nhưng trung bình của 30 mẫu đã gần chuẩn. Đuôi càng dày thì càng cần nhiều mẫu.*
 
-**Mẫu có tương quan.** Nếu các mẫu liên tiếp có tự tương quan $\rho$ (mô hình AR(1)), số mẫu hiệu dụng là $n_{eff} \approx n\dfrac{1-\rho}{1+\rho}$. Với n = 1000 và ρ = 0,9 chỉ còn khoảng 53 mẫu.
+**Mẫu có tương quan.** Nếu các mẫu liên tiếp có tự tương quan $\rho$ (mô hình AR(1) (first-order Autoregressive model)), số mẫu hiệu dụng là $n_{eff} \approx n\dfrac{1-\rho}{1+\rho}$. Với n = 1000 và ρ = 0,9 chỉ còn khoảng 53 mẫu.
 
 ## 6. Mô phỏng Monte Carlo và bootstrap
 
@@ -182,7 +182,7 @@ $$
 | Chuẩn nhiều chiều | $x = \mu + Lz$ với $\Sigma = LL^T$ |
 | Chấp nhận–loại bỏ | Lấy mẫu từ $q$, giữ với xác suất $p(x)/(Mq(x))$ |
 | Lấy mẫu quan trọng | Trọng số $w_i = p(x_i)/q(x_i)$; nền của particle filter |
-| MCMC | Xích Markov có phân phối dừng là $p$; mẫu có tương quan |
+| MCMC (Markov Chain Monte Carlo) | Xích Markov có phân phối dừng là $p$; mẫu có tương quan |
 
 **Ví dụ số.** Ước lượng π bằng cách ném 10 000 điểm vào hình vuông: sai số chuẩn khoảng 0,016. Muốn thêm một chữ số đúng cần gấp 100 lần số điểm.
 
@@ -216,7 +216,7 @@ $$
 |---|---|---|
 | Hai nhóm độc lập, trung bình | Welch t | Mann–Whitney |
 | Cùng mẫu, trước và sau | t ghép cặp | Wilcoxon dấu–hạng |
-| Từ ba nhóm trở lên | ANOVA | Kruskal–Wallis |
+| Từ ba nhóm trở lên | ANOVA (Analysis of Variance) | Kruskal–Wallis |
 | Hai biến phân loại có liên quan không | $\chi^2$, $\sum (O-E)^2/E$ | Fisher chính xác |
 | Hai bộ phân loại trên cùng tập thử | McNemar | McNemar chính xác |
 | Dữ liệu có theo phân phối cho trước | Kolmogorov–Smirnov | Xem thêm đồ thị Q–Q |
@@ -268,7 +268,7 @@ $$
 
 **Ví dụ xích Markov.** Kênh Tốt → Xấu với xác suất 0,1, Xấu → Tốt 0,4. Phân phối dừng: $0{,}1\pi_T = 0{,}4\pi_X$ nên $\pi$ = (0,8; 0,2): kênh xấu 20% thời gian, mỗi đợt kéo dài trung bình 1/0,4 = 2,5 bước. Mất gói theo cụm như vậy gây hại hơn mất gói độc lập cùng tỉ lệ.
 
-Bias của IMU thường mô hình bằng bước ngẫu nhiên hoặc Gauss–Markov (bản 09). **Dừng** nghĩa là kỳ vọng và tự tương quan không đổi theo thời gian; nhiều công thức ở trên chỉ đúng khi dừng.
+Bias của IMU (Inertial Measurement Unit) thường mô hình bằng bước ngẫu nhiên hoặc Gauss–Markov (bản 09). **Dừng** nghĩa là kỳ vọng và tự tương quan không đổi theo thời gian; nhiều công thức ở trên chỉ đúng khi dừng.
 
 ## 10. Bảng tra nhanh
 

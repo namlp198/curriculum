@@ -11,7 +11,7 @@
 | $\lim_{n\to\infty} (1 + \frac{a}{n})^n$ | $e^a$ |
 | $\lim_{x\to\infty} \dfrac{x^k}{e^x}$, $\lim_{x\to\infty}\dfrac{\ln x}{x^\epsilon}$ với $\epsilon > 0$ | 0: mũ thắng đa thức, đa thức thắng log |
 
-**L'Hôpital:** dạng 0/0 hoặc ∞/∞ thì $\lim f/g = \lim f'/g'$ nếu giới hạn vế phải tồn tại. Trong code, dạng 0/0 ở gần 0 (như $\sin\theta/\theta$ trong công thức Rodrigues) phải thay bằng khai triển Taylor. **Khả vi thì liên tục**, chiều ngược lại sai: $\lvert x\rvert$ và ReLU liên tục nhưng không khả vi tại 0.
+**L'Hôpital:** dạng 0/0 hoặc ∞/∞ thì $\lim f/g = \lim f'/g'$ nếu giới hạn vế phải tồn tại. Trong code, dạng 0/0 ở gần 0 (như $\sin\theta/\theta$ trong công thức Rodrigues) phải thay bằng khai triển Taylor. **Khả vi thì liên tục**, chiều ngược lại sai: $\lvert x\rvert$ và ReLU (Rectified Linear Unit) liên tục nhưng không khả vi tại 0.
 
 $$
 f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}, \qquad \int_a^b f'(x) dx = f(b) - f(a)
@@ -118,7 +118,7 @@ $$
 
 *Gradient vuông góc với đường mức và dài hơn ở nơi hàm dốc hơn.*
 
-**Quy tắc chuỗi nhiều biến.** Với $y = f(g(x))$: $J_{y}(x) = J_f(g(x)) J_g(x)$. Đây là nền của lan truyền ngược và của Jacobian trong EKF. Nếu một biến ảnh hưởng qua nhiều đường, **cộng** đạo hàm của từng đường.
+**Quy tắc chuỗi nhiều biến.** Với $y = f(g(x))$: $J_{y}(x) = J_f(g(x)) J_g(x)$. Đây là nền của lan truyền ngược và của Jacobian trong EKF (Extended Kalman Filter). Nếu một biến ảnh hưởng qua nhiều đường, **cộng** đạo hàm của từng đường.
 
 **Ví dụ Jacobian (robot hai bánh).** Trạng thái $(x, y, \theta)$, đi quãng $d$ rồi quay $\Delta\theta$: $f = (x + d\cos\theta; y + d\sin\theta; \theta + \Delta\theta)$. Khi đó
 
@@ -153,7 +153,7 @@ $$
 
 ![Nhân tử Lagrange: đường mức tiếp xúc với ràng buộc](images/ca-lagrange.svg)
 
-**Ví dụ số (ứng với hình).** Cực tiểu $x^2 + y^2$ với $x + 2y = 5$: $2x + \lambda = 0$, $2y + 2\lambda = 0$ nên $y = 2x$, suy ra (1; 2) và giá trị 5. Với ràng buộc $g \le 0$, dùng điều kiện KKT: thêm $\lambda \ge 0$ và $\lambda g = 0$ (bản 04). Cực đại $x^TAx$ với $\lVert x\rVert = 1$ dẫn thẳng tới $Ax = \lambda x$, tức bài toán trị riêng.
+**Ví dụ số (ứng với hình).** Cực tiểu $x^2 + y^2$ với $x + 2y = 5$: $2x + \lambda = 0$, $2y + 2\lambda = 0$ nên $y = 2x$, suy ra (1; 2) và giá trị 5. Với ràng buộc $g \le 0$, dùng điều kiện KKT (Karush–Kuhn–Tucker conditions): thêm $\lambda \ge 0$ và $\lambda g = 0$ (bản 04). Cực đại $x^TAx$ với $\lVert x\rVert = 1$ dẫn thẳng tới $Ax = \lambda x$, tức bài toán trị riêng.
 
 ## 4. Đạo hàm ma trận hay dùng
 
@@ -228,7 +228,7 @@ Nghịch đảo phụ thuộc tham số $t$: $\dfrac{dX^{-1}}{dt} = -X^{-1}\dfra
 | Phương pháp số | Công thức một bước | Sai số toàn cục |
 |---|---|---|
 | Euler tiến | $x_{k+1} = x_k + h f(t_k, x_k)$ | $O(h)$ |
-| Điểm giữa (RK2) | $x_{k+1} = x_k + h f(t_k + \frac{h}{2}, x_k + \frac{h}{2}k_1)$ | $O(h^2)$ |
+| Điểm giữa RK2 (2nd-order Runge–Kutta) | $x_{k+1} = x_k + h f(t_k + \frac{h}{2}, x_k + \frac{h}{2}k_1)$ | $O(h^2)$ |
 | RK4 | $x_{k+1} = x_k + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ | $O(h^4)$ |
 
 Trong RK4: $k_1 = f(t_k, x_k)$; $k_2 = f(t_k + \frac{h}{2}, x_k + \frac{h}{2}k_1)$; $k_3 = f(t_k + \frac{h}{2}, x_k + \frac{h}{2}k_2)$; $k_4 = f(t_k + h, x_k + h k_3)$.
@@ -237,7 +237,7 @@ Trong RK4: $k_1 = f(t_k, x_k)$; $k_2 = f(t_k + \frac{h}{2}, x_k + \frac{h}{2}k_1
 
 ![Euler tiến, Euler lùi và RK4](images/ca-ode.svg)
 
-**Ổn định và hệ cứng.** Với $\dot{x} = -\lambda x$, Euler tiến nhân mỗi bước với $1 - h\lambda$, nên cần $h < 2/\lambda$. Ví dụ λ = 50, h = 0,05: hệ số −1,5 và nghiệm nổ dần 1; −1,5; 2,25; −3,375. Euler lùi $x_{k+1} = x_k/(1 + h\lambda)$ ổn định với mọi $h > 0$. Hệ có cả thành phần rất nhanh và rất chậm gọi là hệ cứng (stiff): dùng bộ giải ẩn (BDF, Radau) thay vì RK4. Với chuyển động cơ học dài hạn, Euler nửa ẩn (cập nhật vận tốc trước, rồi dùng vận tốc mới để cập nhật vị trí) giữ năng lượng tốt hơn Euler tiến.
+**Ổn định và hệ cứng.** Với $\dot{x} = -\lambda x$, Euler tiến nhân mỗi bước với $1 - h\lambda$, nên cần $h < 2/\lambda$. Ví dụ λ = 50, h = 0,05: hệ số −1,5 và nghiệm nổ dần 1; −1,5; 2,25; −3,375. Euler lùi $x_{k+1} = x_k/(1 + h\lambda)$ ổn định với mọi $h > 0$. Hệ có cả thành phần rất nhanh và rất chậm gọi là hệ cứng (stiff): dùng bộ giải ẩn (BDF (Backward Differentiation Formula), Radau) thay vì RK4. Với chuyển động cơ học dài hạn, Euler nửa ẩn (cập nhật vận tốc trước, rồi dùng vận tốc mới để cập nhật vị trí) giữ năng lượng tốt hơn Euler tiến.
 
 ## 7. Đạo hàm số và tích phân số
 

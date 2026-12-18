@@ -135,19 +135,19 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Preamble + SFD, khoảng nghỉ (IFG)</td>
+<td>Preamble + SFD (Start Frame Delimiter), khoảng nghỉ IFG (Inter-Frame Gap)</td>
 <td>8 + 12</td>
 <td>Chiếm thời gian trên dây, không thấy trong Wireshark</td>
 </tr>
 <tr>
-<td>Ethernet header + FCS</td>
+<td>Ethernet header + FCS (Frame Check Sequence)</td>
 <td>14 + 4</td>
 <td>Khung tối thiểu 64 byte, payload 46–1500</td>
 </tr>
 <tr>
 <td>Thẻ 802.1Q</td>
 <td>4</td>
-<td>VID 12 bit (1–4094 dùng được), PCP 3 bit</td>
+<td>VID (VLAN Identifier) 12 bit (1–4094 dùng được), PCP (Priority Code Point) 3 bit</td>
 </tr>
 <tr>
 <td>IPv4 / IPv6</td>
@@ -155,18 +155,18 @@ math[display="block"] { margin: .7em 0; }
 <td>IPv6 không có checksum, router không phân mảnh</td>
 </tr>
 <tr>
-<td>TCP / UDP</td>
+<td>TCP (Transmission Control Protocol) / UDP (User Datagram Protocol)</td>
 <td>20–60 / 8</td>
-<td>MSS = MTU − 40 với IPv4 (1460), − 60 với IPv6 (1440)</td>
+<td>MSS (Maximum Segment Size) = MTU (Maximum Transmission Unit) − 40 với IPv4 (1460), − 60 với IPv6 (1440)</td>
 </tr>
 <tr>
-<td>VXLAN / GRE / WireGuard (ngoài IPv4)</td>
+<td>VXLAN (Virtual eXtensible Local Area Network) / GRE (Generic Routing Encapsulation) / WireGuard (ngoài IPv4)</td>
 <td>50 / 24 / 60</td>
 <td>Hạ MTU bên trong đường hầm tương ứng</td>
 </tr>
 </tbody>
 </table>
-<p><strong>MTU.</strong> Gói lớn hơn MTU trên đường đi: IPv4 có DF = 1 và IPv6 đều bị loại, router gửi lại ICMP &quot;packet too big&quot;. Chặn ICMP là gây hố đen PMTUD: kết nối mở được nhưng treo khi truyền dữ liệu lớn. Cách xử lý: cho phép ICMP cần thiết, hoặc kẹp MSS ở biên đường hầm.</p>
+<p><strong>MTU.</strong> Gói lớn hơn MTU trên đường đi: IPv4 có DF (Don't Fragment) = 1 và IPv6 đều bị loại, router gửi lại ICMP (Internet Control Message Protocol) &quot;packet too big&quot;. Chặn ICMP là gây hố đen PMTUD (Path MTU Discovery): kết nối mở được nhưng treo khi truyền dữ liệu lớn. Cách xử lý: cho phép ICMP cần thiết, hoặc kẹp MSS ở biên đường hầm.</p>
 <h2 id="2-chuyển-mạch-tầng-2">2. Chuyển mạch tầng 2</h2>
 <table>
 <thead>
@@ -177,27 +177,27 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Học MAC</td>
+<td>Học MAC (Media Access Control)</td>
 <td>Ghi MAC nguồn → cổng; MAC đích chưa biết thì flood; mục hết hạn sau 300 s mặc định</td>
 </tr>
 <tr>
-<td>ARP</td>
-<td>Hỏi broadcast &quot;ai có IP X&quot;, trả lời unicast; bảng ARP thường hết hạn sau vài phút</td>
+<td>ARP (Address Resolution Protocol)</td>
+<td>Hỏi broadcast &quot;ai có IP (Internet Protocol) X&quot;, trả lời unicast; bảng ARP thường hết hạn sau vài phút</td>
 </tr>
 <tr>
 <td>Access / trunk</td>
-<td>Access thuộc một VLAN, không gắn thẻ; trunk mang nhiều VLAN có thẻ, trừ native VLAN</td>
+<td>Access thuộc một VLAN (Virtual Local Area Network), không gắn thẻ; trunk mang nhiều VLAN có thẻ, trừ native VLAN</td>
 </tr>
 <tr>
-<td>STP / RSTP</td>
-<td>Root là bridge ID nhỏ nhất (ưu tiên mặc định 32768, bước 4096); STP hội tụ 30–50 s, RSTP thường dưới 1–2 s</td>
+<td>STP (Spanning Tree Protocol) / RSTP (Rapid Spanning Tree Protocol)</td>
+<td>Root là bridge ID (Identifier) nhỏ nhất (ưu tiên mặc định 32768, bước 4096); STP hội tụ 30–50 s, RSTP thường dưới 1–2 s</td>
 </tr>
 <tr>
 <td>Chi phí đường STP (802.1D-2004)</td>
 <td>100 Mbit/s: 200000; 1 Gbit/s: 20000; 10 Gbit/s: 2000</td>
 </tr>
 <tr>
-<td>LACP (802.3ad)</td>
+<td>LACP (Link Aggregation Control Protocol) (802.3ad)</td>
 <td>Băm theo luồng: một luồng TCP không bao giờ nhanh hơn một liên kết thành viên</td>
 </tr>
 <tr>
@@ -208,7 +208,7 @@ math[display="block"] { margin: .7em 0; }
 </table>
 <h2 id="3-định-tuyến">3. Định tuyến</h2>
 <ul>
-<li><strong>Khớp tiền tố dài nhất</strong> quyết định trước; khoảng cách quản trị (AD) chỉ dùng để chọn giữa các nguồn cùng một tiền tố; metric so sánh trong cùng một giao thức.</li>
+<li><strong>Khớp tiền tố dài nhất</strong> quyết định trước; khoảng cách quản trị AD (Administrative Distance) chỉ dùng để chọn giữa các nguồn cùng một tiền tố; metric so sánh trong cùng một giao thức.</li>
 </ul>
 <table>
 <thead>
@@ -216,11 +216,11 @@ math[display="block"] { margin: .7em 0; }
 <th>Nguồn tuyến (Cisco)</th>
 <th>Connected</th>
 <th>Static</th>
-<th>eBGP</th>
-<th>OSPF</th>
-<th>IS-IS</th>
-<th>RIP</th>
-<th>iBGP</th>
+<th>eBGP (external Border Gateway Protocol)</th>
+<th>OSPF (Open Shortest Path First)</th>
+<th>IS-IS (Intermediate System to Intermediate System)</th>
+<th>RIP (Routing Information Protocol)</th>
+<th>iBGP (internal Border Gateway Protocol)</th>
 </tr>
 </thead>
 <tbody>
@@ -253,18 +253,18 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Trạng thái liên kết</td>
 <td>OSPF, IS-IS</td>
-<td>Mỗi router có bản đồ đầy đủ, chạy Dijkstra; chia vùng (area) để giới hạn LSA</td>
+<td>Mỗi router có bản đồ đầy đủ, chạy Dijkstra; chia vùng (area) để giới hạn LSA (Link-State Advertisement)</td>
 </tr>
 <tr>
 <td>Vector đường đi</td>
-<td>BGP</td>
-<td>Chọn theo chính sách và AS path; TCP 179</td>
+<td>BGP (Border Gateway Protocol)</td>
+<td>Chọn theo chính sách và AS (Autonomous System) path; TCP 179</td>
 </tr>
 </tbody>
 </table>
-<p><strong>OSPF.</strong> Chi phí = băng thông tham chiếu / băng thông giao diện. Tham chiếu mặc định 100 Mbit/s nên mọi liên kết từ 100 Mbit/s trở lên đều có chi phí 1: nâng lên 100 Gbit/s thì 1G = 100, 10G = 10, 100G = 1, và phải đặt giống nhau trên mọi router. Hello/dead mặc định 10/40 s; hội tụ nhanh dùng BFD (ví dụ 50 ms × 3 = 150 ms).</p>
-<p><strong>Thứ tự chọn đường BGP (rút gọn):</strong> weight cao (Cisco) → local preference cao → tự khởi tạo → AS path ngắn → origin IGP &lt; EGP &lt; incomplete → MED thấp → eBGP hơn iBGP → metric IGP tới next hop thấp → router ID thấp.</p>
-<p><strong>ECMP.</strong> Chia tải theo hàm băm 5-tuple; các gói của một luồng đi cùng đường nên không bị đảo thứ tự. Một vài luồng lớn (&quot;elephant&quot;) vẫn có thể làm lệch tải.</p>
+<p><strong>OSPF.</strong> Chi phí = băng thông tham chiếu / băng thông giao diện. Tham chiếu mặc định 100 Mbit/s nên mọi liên kết từ 100 Mbit/s trở lên đều có chi phí 1: nâng lên 100 Gbit/s thì 1G = 100, 10G = 10, 100G = 1, và phải đặt giống nhau trên mọi router. Hello/dead mặc định 10/40 s; hội tụ nhanh dùng BFD (Bidirectional Forwarding Detection) (ví dụ 50 ms × 3 = 150 ms).</p>
+<p><strong>Thứ tự chọn đường BGP (rút gọn):</strong> weight cao (Cisco) → local preference cao → tự khởi tạo → AS path ngắn → origin IGP (Interior Gateway Protocol) &lt; EGP (Exterior Gateway Protocol) &lt; incomplete → MED (Multi-Exit Discriminator) thấp → eBGP hơn iBGP → metric IGP tới next hop thấp → router ID thấp.</p>
+<p><strong>ECMP (Equal-Cost Multi-Path).</strong> Chia tải theo hàm băm 5-tuple; các gói của một luồng đi cùng đường nên không bị đảo thứ tự. Một vài luồng lớn (&quot;elephant&quot;) vẫn có thể làm lệch tải.</p>
 <h2 id="4-tcp-udp-và-quic">4. TCP, UDP và QUIC</h2>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2ODAgMzYwIiB3aWR0aD0iNjgwIiBoZWlnaHQ9IjM2MCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5Ww7JuZyDEkeG7nWkgbeG7mXQga+G6v3QgbuG7kWkgVENQPC90aXRsZT4KPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIzNjAiIGZpbGw9IiNmZmYiLz4KPHRleHQgeD0iMjEwLjAiIHk9IjI0LjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+Q2xpZW50PC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUyMC4wIiB5PSIyNC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNlcnZlcjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjEwLjAgMzQuMCBMMjEwLjAgMzQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1YjViNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMzQuMCBMNTIwLjAgMzQwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I1YjViNSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjEwLjAgNDUuMCBMNTEyLjAgNjYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01MjAuMCA2Ny4wIEw1MTEuOCA3MC4wIEw1MTIuMyA2Mi44IFoiIGZpbGw9IiMyNTdkZTAiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iNTMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzI1N2RlMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5TWU48L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTUyMC4wIDc1LjAgTDIxOC4wIDk2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjEwLjAgOTcuMCBMMjE3LjcgOTIuOCBMMjE4LjIgMTAwLjAgWiIgZmlsbD0iIzI1N2RlMCIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSI4My4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMjU3ZGUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNZTi1BQ0s8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTIxMC4wIDEwNS4wIEw1MTIuMCAxMjYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik01MjAuMCAxMjcuMCBMNTExLjggMTMwLjAgTDUxMi4zIDEyMi44IFoiIGZpbGw9IiMyNTdkZTAiIHN0cm9rZT0iIzI1N2RlMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iMTEzLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMyNTdkZTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+QUNLICgrIGThu68gbGnhu4d1KTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjEwLjAgMTQ1LjAgTDUxMi4wIDE2Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTUyMC4wIDE2Ny4wIEw1MTEuOCAxNzAuMCBMNTEyLjMgMTYyLjggWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIxNTMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5k4buvIGxp4buHdTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNTIwLjAgMTc1LjAgTDIxOC4wIDE5Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxMC4wIDE5Ny4wIEwyMTcuNyAxOTIuOCBMMjE4LjIgMjAwLjAgWiIgZmlsbD0iIzE5MTkxOSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIxODMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5BQ0ssIGThu68gbGnhu4d1PC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yMTAuMCAyMjAuMCBMNTEyLjAgMjQxLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMjQyLjAgTDUxMS44IDI0NS4wIEw1MTIuMyAyMzcuOCBaIiBmaWxsPSIjZjQ3MjMwIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMzY1LjAiIHk9IjIyOC4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjZjQ3MjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkZJTjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNTIwLjAgMjUwLjAgTDIxOC4wIDI3MS40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIxMC4wIDI3Mi4wIEwyMTcuNyAyNjcuOCBMMjE4LjIgMjc1LjAgWiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjAuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM2NS4wIiB5PSIyNTguMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2Y0NzIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5BQ0s8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTUyMC4wIDI3NS4wIEwyMTguMCAyOTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMTAuMCAyOTcuMCBMMjE3LjcgMjkyLjggTDIxOC4yIDMwMC4wIFoiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNjUuMCIgeT0iMjgzLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNmNDcyMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RklOPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yMTAuMCAzMDUuMCBMNTEyLjAgMzI2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIwLjAgMzI3LjAgTDUxMS44IDMzMC4wIEw1MTIuMyAzMjIuOCBaIiBmaWxsPSIjZjQ3MjMwIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMzY1LjAiIHk9IjMxMy4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjZjQ3MjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkFDSzwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMzAuMCA0NS4wIEwzNi4wIDQ1LjAgTDM2LjAgOTcuMCBMMzAuMCA5Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjY2NjYiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNDIuMCIgeT0iNzUuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjEgUlRUPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjIwMi4wIiB5PSI1Ni4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+U1lOX1NFTlQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjEyMi4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RVNUQUJMSVNIRUQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjIzNy4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+RklOX1dBSVQ8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjAyLjAiIHk9IjMzNy4wIiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+VElNRV9XQUlUICgyIE1TTCk8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTI4LjAiIHk9IjkyLjAiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPlNZTl9SQ1ZEPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUyOC4wIiB5PSIyNjcuMCIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+Q0xPU0VfV0FJVDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1MjguMCIgeT0iMzA3LjAiIGZvbnQtc2l6ZT0iMTAuNSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkxBU1RfQUNLPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Bắt tay ba bước, truyền dữ liệu và đóng kết nối TCP" /></p>
 <table>
@@ -277,19 +277,19 @@ math[display="block"] { margin: .7em 0; }
 <tbody>
 <tr>
 <td>Thiết lập</td>
-<td>1 RTT trước byte dữ liệu đầu tiên; TLS 1.3 thêm 1 RTT; QUIC gộp cả hai thành 1 RTT, 0-RTT khi nối lại</td>
+<td>1 RTT (Round-Trip Time) trước byte dữ liệu đầu tiên; TLS (Transport Layer Security) 1.3 thêm 1 RTT; QUIC gộp cả hai thành 1 RTT, 0-RTT khi nối lại</td>
 </tr>
 <tr>
 <td>Cửa sổ nhận</td>
-<td>Trường 16 bit × window scale (tới <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></math></span>) → tối đa khoảng 1 GiB</td>
+<td>Trường 16 bit × window scale (tới <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>14</mn></mrow></msup></mrow></math></span>) → tối đa khoảng 1 GiB (gibibyte)</td>
 </tr>
 <tr>
-<td>RTO (RFC 6298)</td>
+<td>RTO (Retransmission Timeout, RFC (Request for Comments) 6298)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x0002B;</mo><mn>4</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi></mrow></mrow></math></span>, với <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>8</mn></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn></mrow></math></span>; tối thiểu 1 s theo RFC, Linux dùng 200 ms</td>
 </tr>
 <tr>
 <td>Phát lại nhanh</td>
-<td>Sau 3 ACK trùng, không chờ RTO</td>
+<td>Sau 3 ACK (Acknowledge) trùng, không chờ RTO</td>
 </tr>
 <tr>
 <td>Cửa sổ tắc nghẽn ban đầu</td>
@@ -297,7 +297,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>TIME_WAIT</td>
-<td>2 MSL; Linux giữ 60 s ở phía đóng trước</td>
+<td>2 MSL (Maximum Segment Lifetime); Linux giữ 60 s ở phía đóng trước</td>
 </tr>
 <tr>
 <td>Thông lượng tối đa</td>
@@ -317,33 +317,33 @@ math[display="block"] { margin: .7em 0; }
 <tbody>
 <tr>
 <td>Reno</td>
-<td>Tăng cộng, giảm nhân (AIMD): +1 MSS/RTT, ×0,5 khi mất gói</td>
+<td>Tăng cộng, giảm nhân AIMD (Additive Increase, Multiplicative Decrease): +1 MSS/RTT, ×0,5 khi mất gói</td>
 </tr>
 <tr>
 <td>CUBIC (mặc định Linux)</td>
-<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>K</mi><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0002B;</mo><msub><mi>W</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>0,4</mn></mrow></math></span>, giảm ×0,7: hồi phục nhanh trên đường BDP lớn</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>C</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x02212;</mo><mi>K</mi><msup><mo stretchy="false">&#x00029;</mo><mn>3</mn></msup><mo>&#x0002B;</mo><msub><mi>W</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>0,4</mn></mrow></math></span>, giảm ×0,7: hồi phục nhanh trên đường BDP (Bandwidth–Delay Product) lớn</td>
 </tr>
 <tr>
-<td>BBR</td>
+<td>BBR (Bottleneck Bandwidth and Round-trip propagation time)</td>
 <td>Ước lượng băng thông nút cổ chai và RTT nhỏ nhất, không coi mất gói là tín hiệu chính</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Ví dụ số.</strong> Slow start cần <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">W</mi></mrow><mo stretchy="false">&#x00029;</mo></mrow></math></span> RTT để lấp đường truyền. BDP 625 kB, IW = 10 × 1460 byte: khoảng 5,4 → 6 RTT, tức 300 ms ở RTT 50 ms. Tải một tệp 100 kB sẽ xong trước khi tới tốc độ đỉnh: với tệp nhỏ, RTT quan trọng hơn băng thông.</p>
-<p><strong>UDP</strong> không có điều khiển tắc nghẽn, không đảm bảo thứ tự: ứng dụng (RTP, DDS, QUIC) tự lo. <strong>QUIC</strong> chạy trên UDP, mã hóa sẵn, nhiều stream độc lập nên mất một gói không chặn các stream khác (khác TCP bị chặn đầu hàng).</p>
+<p><strong>Ví dụ số.</strong> Slow start cần <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0002F;</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">W</mi></mrow><mo stretchy="false">&#x00029;</mo></mrow></math></span> RTT để lấp đường truyền. BDP 625 kB, IW (Initial Window) = 10 × 1460 byte: khoảng 5,4 → 6 RTT, tức 300 ms ở RTT 50 ms. Tải một tệp 100 kB sẽ xong trước khi tới tốc độ đỉnh: với tệp nhỏ, RTT quan trọng hơn băng thông.</p>
+<p><strong>UDP</strong> không có điều khiển tắc nghẽn, không đảm bảo thứ tự: ứng dụng (RTP (Real-time Transport Protocol), DDS (Data Distribution Service), QUIC) tự lo. <strong>QUIC</strong> chạy trên UDP, mã hóa sẵn, nhiều stream độc lập nên mất một gói không chặn các stream khác (khác TCP bị chặn đầu hàng).</p>
 <h2 id="5-qos">5. QoS</h2>
 <table>
 <thead>
 <tr>
 <th>Lớp (RFC 4594)</th>
-<th>DSCP</th>
+<th>DSCP (Differentiated Services Code Point)</th>
 <th>Giá trị</th>
 <th>Dùng cho</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>EF</td>
+<td>EF (Expedited Forwarding)</td>
 <td>101110</td>
 <td>46</td>
 <td>Thoại, điều khiển thời gian thực</td>
@@ -367,7 +367,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Dữ liệu ưu tiên thấp; AFxy = 8x + 2y</td>
 </tr>
 <tr>
-<td>CS0 (BE)</td>
+<td>CS0 BE (Best Effort)</td>
 <td>000000</td>
 <td>0</td>
 <td>Mặc định</td>
@@ -395,12 +395,12 @@ math[display="block"] { margin: .7em 0; }
 <td>1500 byte trên 1 Mbit/s mất 12 ms: lý do cần phân mảnh và xen kẽ cho thoại trên đường chậm</td>
 </tr>
 <tr>
-<td>Ngân sách thoại (ITU-T G.114)</td>
+<td>Ngân sách thoại (ITU-T (International Telecommunication Union – Telecommunication Standardization Sector) G.114)</td>
 <td>Trễ một chiều ≤ 150 ms, jitter &lt; 30 ms, mất gói &lt; 1%</td>
 </tr>
 </tbody>
 </table>
-<p>QoS chỉ có tác dụng khi có nghẽn và phải được cấu hình đồng nhất trên toàn đường đi; nó không tạo thêm băng thông.</p>
+<p>QoS (Quality of Service) chỉ có tác dụng khi có nghẽn và phải được cấu hình đồng nhất trên toàn đường đi; nó không tạo thêm băng thông.</p>
 <h2 id="6-dịch-vụ-và-cổng-hay-gặp">6. Dịch vụ và cổng hay gặp</h2>
 <table>
 <thead>
@@ -412,32 +412,32 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>DHCP</td>
+<td>DHCP (Dynamic Host Configuration Protocol)</td>
 <td>UDP 67/68</td>
-<td>DORA: Discover, Offer, Request, Ack; khác subnet cần relay</td>
+<td>DORA (Discover, Offer, Request, Acknowledge): Discover, Offer, Request, Ack; khác subnet cần relay</td>
 </tr>
 <tr>
-<td>DNS</td>
+<td>DNS (Domain Name System)</td>
 <td>UDP/TCP 53</td>
-<td>TTL quyết định thời gian lan truyền thay đổi; TCP khi trả lời lớn, zone transfer</td>
+<td>TTL (Time To Live) quyết định thời gian lan truyền thay đổi; TCP khi trả lời lớn, zone transfer</td>
 </tr>
 <tr>
-<td>NTP</td>
+<td>NTP (Network Time Protocol)</td>
 <td>UDP 123</td>
-<td>Sai số cỡ ms trong LAN, hàng chục ms qua WAN</td>
+<td>Sai số cỡ ms trong LAN (Local Area Network), hàng chục ms qua WAN (Wide Area Network)</td>
 </tr>
 <tr>
-<td>PTP (IEEE 1588)</td>
+<td>PTP (Precision Time Protocol, IEEE (Institute of Electrical and Electronics Engineers) 1588)</td>
 <td>UDP 319/320</td>
 <td>Dưới µs khi có đóng dấu thời gian phần cứng</td>
 </tr>
 <tr>
-<td>SSH, HTTPS</td>
+<td>SSH (Secure Shell), HTTPS (Hypertext Transfer Protocol Secure)</td>
 <td>TCP 22, 443</td>
-<td>HTTP/3 dùng UDP 443</td>
+<td>HTTP/3 (Hypertext Transfer Protocol version 3) dùng UDP 443</td>
 </tr>
 <tr>
-<td>SNMP</td>
+<td>SNMP (Simple Network Management Protocol)</td>
 <td>UDP 161/162</td>
 <td>162 cho trap</td>
 </tr>
@@ -447,14 +447,14 @@ math[display="block"] { margin: .7em 0; }
 <td></td>
 </tr>
 <tr>
-<td>Modbus/TCP, MQTT, OPC UA</td>
+<td>Modbus/TCP, MQTT (Message Queuing Telemetry Transport), OPC UA (Open Platform Communications Unified Architecture)</td>
 <td>TCP 502, 1883 (8883 TLS), 4840</td>
-<td>Giao thức công nghiệp, IoT</td>
+<td>Giao thức công nghiệp, IoT (Internet of Things)</td>
 </tr>
 <tr>
-<td>DDS (RTPS)</td>
+<td>DDS RTPS (Real-Time Publish-Subscribe)</td>
 <td>UDP 7400 + offset theo domain</td>
-<td>ROS 2; dùng multicast để tìm nút</td>
+<td>ROS (Robot Operating System) 2; dùng multicast để tìm nút</td>
 </tr>
 </tbody>
 </table>

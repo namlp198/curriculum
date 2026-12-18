@@ -122,14 +122,14 @@ math[display="block"] { margin: .7em 0; }
 <blockquote>
 <p><strong>Dùng nhiều ở:</strong> Embedded Systems (<a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/03-STM32-Low-Level/10-Interrupt-and-Exception.md">Module 10</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/03-STM32-Low-Level/11-Timer-PWM-and-Encoder.md">11</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/03-STM32-Low-Level/11A-DMA-Fundamentals.md">11A</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/03-STM32-Low-Level/13-Serial-and-Fieldbus.md">13</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/04-Firmware-Engineering/17-FreeRTOS.md">17</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/05-Advanced-Embedded/18-High-Performance-and-Low-Power.md">18</a>), SLAM &amp; Nav2 (<a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/06-system-integration/lessons/6.1-may-tinh-nhung-va-trien-khai.md">6.1</a>), Computer Vision (<a href="https://github.com/namlp198/computer-vision-master-curriculum/blob/main/03-camera-imaging/lessons/3.3-camera-interfaces.md">3.3</a>).</p>
 <p><strong>Đọc trước:</strong> <a href="11-toan-roi-rac-thuat-toan.html">11. Bù hai và lập lịch thời gian thực</a>, <a href="05-mach-dien-tin-hieu-tuong-tu.html">05. Mạch điện</a>.</p>
-<p><strong>Ví dụ số</strong> dùng STM32F4 (Cortex-M4F) như giáo trình Embedded; tên thanh ghi theo ST.</p>
+<p><strong>Ví dụ số</strong> dùng STM32F4 (Cortex-M4F) như giáo trình Embedded; tên thanh ghi theo ST (STMicroelectronics).</p>
 </blockquote>
 <h2 id="1-timer-pwm-và-encoder">1. Timer, PWM và encoder</h2>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>f</mi><mrow><mi>u</mi><mi>p</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>f</mi><mrow><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow><mrow><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mtext>duty</mtext><mo>&#x0003D;</mo><mfrac><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo><mn>1</mn></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mtext>độ&#x000A0;phân&#x000A0;giải</mtext><mo>&#x0003D;</mo><msub><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mtext>bit</mtext></mrow></math>
 </div>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MDAgMjcwIiB3aWR0aD0iNzAwIiBoZWlnaHQ9IjI3MCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5QV00gY8SDbiBj4bqhbmg6IGLhu5kgxJHhur9tIHbDoCBuZ8aw4buhbmcgQ0NSPC90aXRsZT4KPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSIyNzAiIGZpbGw9IiNmZmYiLz4KPGNsaXBQYXRoIGlkPSJjMSI+PHJlY3QgeD0iNzAiIHk9IjI1IiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjEzMCIvPjwvY2xpcFBhdGg+CjxwYXRoIGQ9Ik03MC4wIDE1NS4wIEw2MzAuMCAxNTUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI2NC4wIiB5PSIxNTkuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik03MC4wIDExNS40IEw2MzAuMCAxMTUuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI2NC4wIiB5PSIxMTkuNCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9ImVuZCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5DQ1I8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTcwLjAgNDIuMCBMNjMwLjAgNDIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI2NC4wIiB5PSI0Ni4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0iZW5kIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkFSUjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNzAuMCAyNS4wIEw3MC4wIDE1NS4wIEw2MzAuMCAxNTUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjViNWI1IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzMi4wIiB5PSI5MC4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgMzIuMCA5MC4wKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5DTlQ8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTcwLjAgMTU1LjAgTDI1Ni43IDQyLjAgTDI1Ni43IDE1NS4wIEwyNTYuNyAxNTUuMCBMNDQzLjMgNDIuMCBMNDQzLjMgMTU1LjAgTDQ0My4zIDE1NS4wIEw2MzAuMCA0Mi4wIEw2MzAuMCAxNTUuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU3ZGUwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgY2xpcC1wYXRoPSJ1cmwoI2MxKSIvPgo8cGF0aCBkPSJNNzAuMCAxMTUuNCBMNjMwLjAgMTE1LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0NzIzMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNiA0Ii8+CjxjbGlwUGF0aCBpZD0iYzIiPjxyZWN0IHg9IjcwIiB5PSIxODAiIHdpZHRoPSI1NjAiIGhlaWdodD0iNTAiLz48L2NsaXBQYXRoPgo8cGF0aCBkPSJNNzAuMCAxODAuMCBMNzAuMCAyMzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI3MC4wIiB5PSIyNDYuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yNTYuNyAxODAuMCBMMjU2LjcgMjMwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMjU2LjciIHk9IjI0Ni4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTQ0My4zIDE4MC4wIEw0NDMuMyAyMzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI0NDMuMyIgeT0iMjQ2LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNjMwLjAgMTgwLjAgTDYzMC4wIDIzMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjYzMC4wIiB5PSIyNDYuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4zPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik03MC4wIDE4MC4wIEw3MC4wIDIzMC4wIEw2MzAuMCAyMzAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjViNWI1IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzNTAuMCIgeT0iMjY0LjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+dGjhu51pIGdpYW4gKGNodSBr4buzIFBXTSk8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNjAuMCIgeT0iMjA1LjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRyYW5zZm9ybT0icm90YXRlKC05MCA2MC4wIDIwNS4wKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5yYTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNzAuMCAyMjMuMyBMNzAuMCAxOTAuMCBMMTM1LjMgMTkwLjAgTDEzNS4zIDIyMy4zIEwyNTYuNyAyMjMuMyBMMjU2LjcgMTkwLjAgTDMyMi4wIDE5MC4wIEwzMjIuMCAyMjMuMyBMNDQzLjMgMjIzLjMgTDQ0My4zIDE5MC4wIEw1MDguNyAxOTAuMCBMNTA4LjcgMjIzLjMgTDYzMC4wIDIyMy4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTE5MTkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBjbGlwLXBhdGg9InVybCgjYzIpIi8+Cjx0ZXh0IHg9IjEwMi43IiB5PSIxODQuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPmR1dHkgPSBDQ1IvKEFSUisxKTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI2NDAuMCIgeT0iNzAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPnVwZGF0ZTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI2NDAuMCIgeT0iODQuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPmV2ZW50PC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Bộ đếm, ngưỡng CCR và xung PWM" /></p>
-<p><em>Đếm lên (căn cạnh): đầu ra ở mức cao khi CNT &lt; CCR. Đếm lên–xuống (căn giữa) cho cùng ARR thì tần số giảm một nửa, xung đối xứng quanh giữa chu kỳ.</em></p>
+<p><em>Đếm lên (căn cạnh): đầu ra ở mức cao khi CNT (Counter register) &lt; CCR (Capture/Compare Register). Đếm lên–xuống (căn giữa) cho cùng ARR (Auto-Reload Register) thì tần số giảm một nửa, xung đối xứng quanh giữa chu kỳ.</em></p>
 <table>
 <thead>
 <tr>
@@ -139,15 +139,15 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Chọn PSC</td>
+<td>Chọn PSC (Prescaler register)</td>
 <td>PSC nhỏ nhất sao cho ARR ≤ 65535 (timer 16 bit): nhiều mức duty nhất</td>
 </tr>
 <tr>
-<td>Preload (ARPE, OCxPE)</td>
+<td>Preload (ARPE (Auto-Reload Preload Enable), OCxPE)</td>
 <td>CCR, ARR mới chỉ có hiệu lực ở update event kế tiếp: không có chu kỳ lỗi</td>
 </tr>
 <tr>
-<td>Dead-time (cầu H, BLDC)</td>
+<td>Dead-time (cầu H, BLDC (Brushless DC))</td>
 <td>Chèn khoảng cả hai khóa cùng tắt để tránh ngắn mạch qua nửa cầu</td>
 </tr>
 <tr>
@@ -160,7 +160,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Ví dụ số.</strong> Timer 90 MHz, cần PWM 20 kHz: (PSC + 1)(ARR + 1) = 4500, chọn PSC = 0, ARR = 4499, độ phân giải ≈ 12,1 bit. Encoder 1000 PPR, đọc mỗi 1 ms được ΔCNT = 200: 200 / 4000 × 60 / 0,001 = 3000 vòng/phút; độ phân giải tốc độ chỉ 15 vòng/phút mỗi xung.</p>
+<p><strong>Ví dụ số.</strong> Timer 90 MHz, cần PWM (Pulse-Width Modulation) 20 kHz: (PSC + 1)(ARR + 1) = 4500, chọn PSC = 0, ARR = 4499, độ phân giải ≈ 12,1 bit. Encoder 1000 PPR (Pulses Per Revolution), đọc mỗi 1 ms được ΔCNT = 200: 200 / 4000 × 60 / 0,001 = 3000 vòng/phút; độ phân giải tốc độ chỉ 15 vòng/phút mỗi xung.</p>
 <h2 id="2-ngắt-và-dma">2. Ngắt và DMA</h2>
 <table>
 <thead>
@@ -176,11 +176,11 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Tail-chaining</td>
-<td>6 chu kỳ giữa hai ISR liên tiếp</td>
+<td>6 chu kỳ giữa hai ISR (Interrupt Service Routine) liên tiếp</td>
 </tr>
 <tr>
 <td>Khung ngăn xếp tự động</td>
-<td>8 word (32 byte); 26 word nếu có ngữ cảnh FPU</td>
+<td>8 word (32 byte); 26 word nếu có ngữ cảnh FPU (Floating-Point Unit)</td>
 </tr>
 <tr>
 <td>Ưu tiên</td>
@@ -188,15 +188,15 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Che ngắt</td>
-<td>PRIMASK che tất cả; BASEPRI che từ một mức trở xuống (RTOS dùng cách này)</td>
+<td>PRIMASK (Priority Mask register) che tất cả; BASEPRI (Base Priority register) che từ một mức trở xuống (RTOS (Real-Time Operating System) dùng cách này)</td>
 </tr>
 <tr>
 <td>Ba tầng cờ</td>
-<td>Cờ của ngoại vi, bit enable của ngoại vi, enable và mức ưu tiên ở NVIC</td>
+<td>Cờ của ngoại vi, bit enable của ngoại vi, enable và mức ưu tiên ở NVIC (Nested Vectored Interrupt Controller)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Tải CPU do ngắt:</strong> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>U</mi><mrow><mi>I</mi><mi>S</mi><mi>R</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mi>n</mi><mi>g</mi><mi>ắ</mi><mi>t</mi></mrow></msub><mo>&#x000D7;</mo><msub><mi>t</mi><mrow><mi>I</mi><mi>S</mi><mi>R</mi></mrow></msub></mrow></math></span>. UART 115200 baud, ngắt mỗi byte: 11520 lần/s × 2 µs ≈ 2,3%. Ở 1 Mbaud con số thành 20%: chuyển sang DMA.</p>
+<p><strong>Tải CPU (Central Processing Unit) do ngắt:</strong> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>U</mi><mrow><mi>I</mi><mi>S</mi><mi>R</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mi>n</mi><mi>g</mi><mi>ắ</mi><mi>t</mi></mrow></msub><mo>&#x000D7;</mo><msub><mi>t</mi><mrow><mi>I</mi><mi>S</mi><mi>R</mi></mrow></msub></mrow></math></span>. UART (Universal Asynchronous Receiver-Transmitter) 115200 baud, ngắt mỗi byte: 11520 lần/s × 2 µs ≈ 2,3%. Ở 1 Mbaud con số thành 20%: chuyển sang DMA (Direct Memory Access).</p>
 <table>
 <thead>
 <tr>
@@ -224,7 +224,7 @@ math[display="block"] { margin: .7em 0; }
 </tbody>
 </table>
 <ul>
-<li>Biến dùng chung giữa ISR và chương trình chính phải là <code>volatile</code>. <code>volatile</code> không làm thao tác thành nguyên tử: đọc–sửa–ghi vẫn cần vùng găng hoặc lệnh LDREX/STREX.</li>
+<li>Biến dùng chung giữa ISR và chương trình chính phải là <code>volatile</code>. <code>volatile</code> không làm thao tác thành nguyên tử: đọc–sửa–ghi vẫn cần vùng găng hoặc lệnh LDREX/STREX (Load-Exclusive / Store-Exclusive).</li>
 <li>ISR ngắn: xóa cờ, chép dữ liệu, báo cho task. Xử lý nặng đưa về task.</li>
 </ul>
 <h2 id="3-giao-tiếp-nối-tiếp">3. Giao tiếp nối tiếp</h2>
@@ -240,33 +240,33 @@ math[display="block"] { margin: .7em 0; }
 <tbody>
 <tr>
 <td>UART</td>
-<td>TX, RX (+ GND)</td>
+<td>TX (Transmit), RX (+ GND (Ground))</td>
 <td>9600 baud – vài Mbaud</td>
 <td>Không xung nhịp, hai bên phải cùng baud</td>
 </tr>
 <tr>
-<td>RS-485</td>
+<td>RS-485 (Recommended Standard 485)</td>
 <td>Cặp vi sai</td>
 <td>Tới 10 Mbit/s, 1200 m ở tốc độ thấp</td>
 <td>Nhiều nút, bán song công, cần trở đầu cuối 120 Ω</td>
 </tr>
 <tr>
-<td>SPI</td>
-<td>SCK, MOSI, MISO, CS</td>
+<td>SPI (Serial Peripheral Interface)</td>
+<td>SCK (Serial Clock), MOSI (Master Out, Slave In), MISO (Master In, Slave Out), CS (Chip Select)</td>
 <td>1–50 MHz</td>
 <td>Song công, một master, mỗi slave một CS</td>
 </tr>
 <tr>
-<td>I²C</td>
-<td>SDA, SCL (cực máng hở)</td>
+<td>I²C (Inter-Integrated Circuit)</td>
+<td>SDA (Serial Data), SCL (Serial Clock Line) (cực máng hở)</td>
 <td>100 k / 400 k / 1 MHz</td>
-<td>Địa chỉ 7 bit, có ACK, cần điện trở kéo lên</td>
+<td>Địa chỉ 7 bit, có ACK (Acknowledge), cần điện trở kéo lên</td>
 </tr>
 <tr>
-<td>CAN</td>
+<td>CAN (Controller Area Network)</td>
 <td>CANH, CANL</td>
-<td>125 k – 1 Mbit/s; CAN FD tới 5–8 Mbit/s pha dữ liệu</td>
-<td>Phân xử theo ID, CRC, tự động phát lại</td>
+<td>125 k – 1 Mbit/s; CAN FD (CAN with Flexible Data-rate) tới 5–8 Mbit/s pha dữ liệu</td>
+<td>Phân xử theo ID (Identifier), CRC (Cyclic Redundancy Check), tự động phát lại</td>
 </tr>
 </tbody>
 </table>
@@ -276,8 +276,8 @@ math[display="block"] { margin: .7em 0; }
 <thead>
 <tr>
 <th>Chế độ SPI</th>
-<th>CPOL</th>
-<th>CPHA</th>
+<th>CPOL (Clock Polarity)</th>
+<th>CPHA (Clock Phase)</th>
 <th>Lấy mẫu ở</th>
 </tr>
 </thead>
@@ -331,7 +331,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td><code>.data</code></td>
-<td>Flash → chép sang RAM lúc khởi động</td>
+<td>Flash → chép sang RAM (Random-Access Memory) lúc khởi động</td>
 <td>Biến toàn cục có giá trị đầu</td>
 </tr>
 <tr>
@@ -342,7 +342,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Heap, stack</td>
 <td>RAM</td>
-<td>Stack mọc xuống; MSP cho ISR, PSP cho task</td>
+<td>Stack mọc xuống; MSP (Main Stack Pointer) cho ISR, PSP (Process Stack Pointer) cho task</td>
 </tr>
 </tbody>
 </table>
@@ -396,10 +396,10 @@ math[display="block"] { margin: .7em 0; }
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDAgMzMwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjMzMCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT7EkOG6o28gxrB1IHRpw6puLCBraMO0bmcgdsOgIGPDsyBr4bq/IHRo4burYSDGsHUgdGnDqm48L3RpdGxlPgo8cmVjdCB3aWR0aD0iNzQwIiBoZWlnaHQ9IjMzMCIgZmlsbD0iI2ZmZiIvPgo8dGV4dCB4PSI2MC4wIiB5PSIzMC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI2MDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+S2jDtG5nIGvhur8gdGjhu6thOiBIIGNo4budIDYgxJHGoW4gduG7izwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1MC4wIiB5PSI1Ny4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNjAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPkg8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTYwLjAgNjQuMCBMNjg0LjAgNjQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1MC4wIiB5PSI4NS4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXdlaWdodD0iNjAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPk08L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTYwLjAgOTIuMCBMNjg0LjAgOTIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1MC4wIiB5PSIxMTMuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5MPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDEyMC4wIEw2ODQuMCAxMjAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI2MC4wIiB5PSIxMDAuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiMwMGI4OTQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjExMi4wIiB5PSIxMDAuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjE2NC4wIiB5PSI0NC4wIiB3aWR0aD0iNTEuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iIzI1N2RlMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iMjE2LjAiIHk9IjEwMC4wIiB3aWR0aD0iNTEuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iMjY4LjAiIHk9IjcyLjAiIHdpZHRoPSIyMDcuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iI2YyYTYwMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iNDc2LjAiIHk9IjEwMC4wIiB3aWR0aD0iNTEuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iNTI4LjAiIHk9IjQ0LjAiIHdpZHRoPSIxMDMuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iNjMyLjAiIHk9IjEwMC4wIiB3aWR0aD0iNTEuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iIzAwYjg5NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHBhdGggZD0iTTIxNi4wIDU0LjAgTDUyOC4wIDU0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjNDY0NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPgo8dGV4dCB4PSIzNzIuMCIgeT0iNDIuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2VjNDY0NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5IIGLhu4sgY2jhurduPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjYwLjAiIHk9IjE3MC4wIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTkxOTE5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtd2VpZ2h0PSI2MDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+S+G6vyB0aOG7q2EgxrB1IHRpw6puOiBIIGNo4budIDIgxJHGoW4gduG7izwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1MC4wIiB5PSIxOTcuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5IPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDIwNC4wIEw2ODQuMCAyMDQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1MC4wIiB5PSIyMjUuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5NPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDIzMi4wIEw2ODQuMCAyMzIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI1MC4wIiB5PSIyNTMuMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5MPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02MC4wIDI2MC4wIEw2ODQuMCAyNjAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cmVjdCB4PSI2MC4wIiB5PSIyNDAuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiMwMGI4OTQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjExMi4wIiB5PSIyNDAuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjE2NC4wIiB5PSIxODQuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiMyNTdkZTAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjIxNi4wIiB5PSIyNDAuMCIgd2lkdGg9IjEwMy4wIiBoZWlnaHQ9IjIwLjAiIHJ4PSIyIiBmaWxsPSIjZjQ3MjMwIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIvPgo8cmVjdCB4PSIzMjAuMCIgeT0iMTg0LjAiIHdpZHRoPSIxMDMuMCIgaGVpZ2h0PSIyMC4wIiByeD0iMiIgZmlsbD0iI2Y0NzIzMCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiLz4KPHJlY3QgeD0iNDI0LjAiIHk9IjIxMi4wIiB3aWR0aD0iMjA3LjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiNmMmE2MDAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxyZWN0IHg9IjYzMi4wIiB5PSIyNDAuMCIgd2lkdGg9IjUxLjAiIGhlaWdodD0iMjAuMCIgcng9IjIiIGZpbGw9IiMwMGI4OTQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIi8+CjxwYXRoIGQ9Ik0yMTYuMCAxOTQuMCBMMzIwLjAgMTk0LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjNDY0NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNCIvPgo8dGV4dCB4PSIyNjguMCIgeT0iMTgyLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNlYzQ2NDciIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+SCBi4buLIGNo4bq3bjwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyNjguMCIgeT0iMjc0LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+TCBjaOG6oXkgduG7m2kgxrB1IHRpw6puIGPhu6dhIEg8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNjAuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIxMTIuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIxNjQuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MjwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyMTYuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MzwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyNjguMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+NDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIzMjAuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+NTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIzNzIuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+NjwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI0MjQuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+NzwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI0NzYuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+ODwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1MjguMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+OTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI1ODAuMCIgeT0iMzEwLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MTA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNjMyLjAiIHk9IjMxMC4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjExPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjY4NC4wIiB5PSIzMTAuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xMjwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSI1NjAuMCIgeT0iMTguMCIgd2lkdGg9IjE0LjAiIGhlaWdodD0iMTQuMCIgcng9IjAiIGZpbGw9IiNmNDcyMzAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPHRleHQgeD0iNTgwLjAiIHk9IjMwLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxOTE5MTkiIHRleHQtYW5jaG9yPSJzdGFydCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5naeG7ryBtdXRleCAoxJFv4bqhbiBnxINuZyk8L3RzcGFuPjwvdGV4dD4KPC9zdmc+Cg==" alt="Đảo ưu tiên và kế thừa ưu tiên" /></p>
 <p><em>Trên: L giữ mutex, H phải chờ, M chen vào chạy nên H bị trễ không giới hạn. Dưới: L được nâng lên mức của H cho tới khi trả mutex, H chỉ chờ phần găng của L.</em></p>
 <ul>
-<li>ISR chỉ gọi API kết thúc bằng <code>FromISR</code>, và mức ưu tiên ngắt phải yếu hơn hoặc bằng <code>configMAX_SYSCALL_INTERRUPT_PRIORITY</code>. Ngắt mạnh hơn ngưỡng đó không bao giờ bị kernel che, dùng cho vòng điều khiển nhanh, nhưng không được gọi API RTOS.</li>
+<li>ISR chỉ gọi API (Application Programming Interface) kết thúc bằng <code>FromISR</code>, và mức ưu tiên ngắt phải yếu hơn hoặc bằng <code>configMAX_SYSCALL_INTERRUPT_PRIORITY</code>. Ngắt mạnh hơn ngưỡng đó không bao giờ bị kernel che, dùng cho vòng điều khiển nhanh, nhưng không được gọi API RTOS.</li>
 <li>Task tuần hoàn dùng <code>vTaskDelayUntil</code> (chu kỳ cố định). <code>vTaskDelay(n)</code> tính từ lúc gọi nên chu kỳ bị trôi; <code>vTaskDelay(1)</code> có thể chờ gần 0 tới 1 tick.</li>
 <li>Deadlock: luôn lấy nhiều mutex theo cùng một thứ tự, đặt timeout và ghi lỗi khi hết thời gian chờ.</li>
-<li>Kiểm tra lập lịch được (RM, EDF, thời gian đáp ứng): xem <a href="11-toan-roi-rac-thuat-toan.html">mục 7 của cheatsheet 11</a>.</li>
+<li>Kiểm tra lập lịch được (RM (Rate Monotonic), EDF (Earliest Deadline First), thời gian đáp ứng): xem <a href="11-toan-roi-rac-thuat-toan.html">mục 7 của cheatsheet 11</a>.</li>
 </ul>
 <h2 id="6-công-suất-và-watchdog">6. Công suất và watchdog</h2>
 <table>
@@ -411,7 +411,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Công suất động CMOS</td>
+<td>Công suất động CMOS (Complementary Metal–Oxide–Semiconductor)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi><mi>C</mi><msup><mi>V</mi><mn>2</mn></msup><mi>f</mi></mrow></math></span>: hạ điện áp lợi gấp đôi hạ tần số</td>
 </tr>
 <tr>
@@ -423,13 +423,13 @@ math[display="block"] { margin: .7em 0; }
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo></mrow></math></span> dung lượng / <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mrow><mi>t</mi><mi>b</mi></mrow></msub></mrow></math></span>, nhân thêm hệ số 0,7–0,8 cho tự xả và nhiệt độ</td>
 </tr>
 <tr>
-<td>Timeout IWDG</td>
+<td>Timeout IWDG (Independent Watchdog)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mtext>prescaler</mtext><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mtext>reload</mtext><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><msub><mi>f</mi><mrow><mi>L</mi><mi>S</mi><mi>I</mi></mrow></msub></mrow></math></span></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Ví dụ số.</strong> Thức 10 ms mỗi giây ở 10 mA, ngủ 5 µA: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mrow><mi>t</mi><mi>b</mi></mrow></msub></mrow></math></span> ≈ 0,105 mA. Pin 2000 mAh dùng được khoảng 19000 giờ trên lý thuyết, tức hơn 2 năm, trước khi trừ hệ số thực tế. Dòng ngủ là yếu tố quyết định khi D nhỏ: 50 µA thay vì 5 µA làm thời gian giảm gần một nửa.</p>
-<p><strong>Watchdog.</strong> Prescaler 64, reload 499, LSI danh định 32 kHz: timeout 1,0 s. LSI của STM32F4 dao động khoảng 17–47 kHz nên timeout thật là 0,68–1,88 s: đặt timeout theo trường hợp ngắn nhất. Chỉ &quot;cho ăn&quot; watchdog khi mọi task quan trọng đều báo còn sống, không cho ăn trong một ISR timer.</p>
+<p><strong>Watchdog.</strong> Prescaler 64, reload 499, LSI (Low-Speed Internal oscillator) danh định 32 kHz: timeout 1,0 s. LSI của STM32F4 dao động khoảng 17–47 kHz nên timeout thật là 0,68–1,88 s: đặt timeout theo trường hợp ngắn nhất. Chỉ &quot;cho ăn&quot; watchdog khi mọi task quan trọng đều báo còn sống, không cho ăn trong một ISR timer.</p>
 <h2 id="7-lỗi-hay-gặp">7. Lỗi hay gặp</h2>
 <ul>
 <li><strong>Không xóa cờ ngắt ở ngoại vi.</strong> ISR chạy lặp lại ngay khi thoát, chương trình chính đứng hình.</li>

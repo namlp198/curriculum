@@ -4,7 +4,7 @@
 >
 > **Đọc trước:** [11. Bù hai và lập lịch thời gian thực](11-toan-roi-rac-thuat-toan.md), [05. Mạch điện](05-mach-dien-tin-hieu-tuong-tu.md).
 >
-> **Ví dụ số** dùng STM32F4 (Cortex-M4F) như giáo trình Embedded; tên thanh ghi theo ST.
+> **Ví dụ số** dùng STM32F4 (Cortex-M4F) như giáo trình Embedded; tên thanh ghi theo ST (STMicroelectronics).
 
 ## 1. Timer, PWM và encoder
 
@@ -14,30 +14,30 @@ $$
 
 ![Bộ đếm, ngưỡng CCR và xung PWM](images/mc-pwm.svg)
 
-*Đếm lên (căn cạnh): đầu ra ở mức cao khi CNT < CCR. Đếm lên–xuống (căn giữa) cho cùng ARR thì tần số giảm một nửa, xung đối xứng quanh giữa chu kỳ.*
+*Đếm lên (căn cạnh): đầu ra ở mức cao khi CNT (Counter register) < CCR (Capture/Compare Register). Đếm lên–xuống (căn giữa) cho cùng ARR (Auto-Reload Register) thì tần số giảm một nửa, xung đối xứng quanh giữa chu kỳ.*
 
 | Nội dung | Ghi nhớ |
 |---|---|
-| Chọn PSC | PSC nhỏ nhất sao cho ARR ≤ 65535 (timer 16 bit): nhiều mức duty nhất |
-| Preload (ARPE, OCxPE) | CCR, ARR mới chỉ có hiệu lực ở update event kế tiếp: không có chu kỳ lỗi |
-| Dead-time (cầu H, BLDC) | Chèn khoảng cả hai khóa cùng tắt để tránh ngắn mạch qua nửa cầu |
+| Chọn PSC (Prescaler register) | PSC nhỏ nhất sao cho ARR ≤ 65535 (timer 16 bit): nhiều mức duty nhất |
+| Preload (ARPE (Auto-Reload Preload Enable), OCxPE) | CCR, ARR mới chỉ có hiệu lực ở update event kế tiếp: không có chu kỳ lỗi |
+| Dead-time (cầu H, BLDC (Brushless DC)) | Chèn khoảng cả hai khóa cùng tắt để tránh ngắn mạch qua nửa cầu |
 | Encoder chế độ x4 | $4 \times \mathrm{PPR}$ xung mỗi vòng; tốc độ $= \dfrac{\Delta\mathrm{CNT}}{4\,\mathrm{PPR}} \cdot \dfrac{60}{\Delta t}$ vòng/phút |
 | Đo tốc độ chậm | Đo chu kỳ (input capture) thay vì đếm xung trong cửa sổ cố định |
 
-**Ví dụ số.** Timer 90 MHz, cần PWM 20 kHz: (PSC + 1)(ARR + 1) = 4500, chọn PSC = 0, ARR = 4499, độ phân giải ≈ 12,1 bit. Encoder 1000 PPR, đọc mỗi 1 ms được ΔCNT = 200: 200 / 4000 × 60 / 0,001 = 3000 vòng/phút; độ phân giải tốc độ chỉ 15 vòng/phút mỗi xung.
+**Ví dụ số.** Timer 90 MHz, cần PWM (Pulse-Width Modulation) 20 kHz: (PSC + 1)(ARR + 1) = 4500, chọn PSC = 0, ARR = 4499, độ phân giải ≈ 12,1 bit. Encoder 1000 PPR (Pulses Per Revolution), đọc mỗi 1 ms được ΔCNT = 200: 200 / 4000 × 60 / 0,001 = 3000 vòng/phút; độ phân giải tốc độ chỉ 15 vòng/phút mỗi xung.
 
 ## 2. Ngắt và DMA
 
 | Nội dung | Cortex-M |
 |---|---|
 | Độ trễ vào ngắt | 12 chu kỳ khi không có wait state (67 ns ở 180 MHz), cộng lệnh đang chạy và wait state flash |
-| Tail-chaining | 6 chu kỳ giữa hai ISR liên tiếp |
-| Khung ngăn xếp tự động | 8 word (32 byte); 26 word nếu có ngữ cảnh FPU |
+| Tail-chaining | 6 chu kỳ giữa hai ISR (Interrupt Service Routine) liên tiếp |
+| Khung ngăn xếp tự động | 8 word (32 byte); 26 word nếu có ngữ cảnh FPU (Floating-Point Unit) |
 | Ưu tiên | **Số nhỏ = ưu tiên cao**; STM32 có 4 bit, dùng nhóm 4 (chỉ preemption) |
-| Che ngắt | PRIMASK che tất cả; BASEPRI che từ một mức trở xuống (RTOS dùng cách này) |
-| Ba tầng cờ | Cờ của ngoại vi, bit enable của ngoại vi, enable và mức ưu tiên ở NVIC |
+| Che ngắt | PRIMASK (Priority Mask register) che tất cả; BASEPRI (Base Priority register) che từ một mức trở xuống (RTOS (Real-Time Operating System) dùng cách này) |
+| Ba tầng cờ | Cờ của ngoại vi, bit enable của ngoại vi, enable và mức ưu tiên ở NVIC (Nested Vectored Interrupt Controller) |
 
-**Tải CPU do ngắt:** $U_{ISR} = f_{ngắt} \times t_{ISR}$. UART 115200 baud, ngắt mỗi byte: 11520 lần/s × 2 µs ≈ 2,3%. Ở 1 Mbaud con số thành 20%: chuyển sang DMA.
+**Tải CPU (Central Processing Unit) do ngắt:** $U_{ISR} = f_{ngắt} \times t_{ISR}$. UART (Universal Asynchronous Receiver-Transmitter) 115200 baud, ngắt mỗi byte: 11520 lần/s × 2 µs ≈ 2,3%. Ở 1 Mbaud con số thành 20%: chuyển sang DMA (Direct Memory Access).
 
 | DMA | Cách dùng |
 |---|---|
@@ -46,24 +46,24 @@ $$
 | Nhận UART độ dài thay đổi | DMA circular + ngắt IDLE line |
 | Cache (Cortex-M7, H7) | Clean trước khi DMA đọc, invalidate sau khi DMA ghi; căn bộ đệm theo dòng cache 32 byte |
 
-- Biến dùng chung giữa ISR và chương trình chính phải là `volatile`. `volatile` không làm thao tác thành nguyên tử: đọc–sửa–ghi vẫn cần vùng găng hoặc lệnh LDREX/STREX.
+- Biến dùng chung giữa ISR và chương trình chính phải là `volatile`. `volatile` không làm thao tác thành nguyên tử: đọc–sửa–ghi vẫn cần vùng găng hoặc lệnh LDREX/STREX (Load-Exclusive / Store-Exclusive).
 - ISR ngắn: xóa cờ, chép dữ liệu, báo cho task. Xử lý nặng đưa về task.
 
 ## 3. Giao tiếp nối tiếp
 
 | Bus | Dây | Tốc độ điển hình | Đặc điểm |
 |---|---|---|---|
-| UART | TX, RX (+ GND) | 9600 baud – vài Mbaud | Không xung nhịp, hai bên phải cùng baud |
-| RS-485 | Cặp vi sai | Tới 10 Mbit/s, 1200 m ở tốc độ thấp | Nhiều nút, bán song công, cần trở đầu cuối 120 Ω |
-| SPI | SCK, MOSI, MISO, CS | 1–50 MHz | Song công, một master, mỗi slave một CS |
-| I²C | SDA, SCL (cực máng hở) | 100 k / 400 k / 1 MHz | Địa chỉ 7 bit, có ACK, cần điện trở kéo lên |
-| CAN | CANH, CANL | 125 k – 1 Mbit/s; CAN FD tới 5–8 Mbit/s pha dữ liệu | Phân xử theo ID, CRC, tự động phát lại |
+| UART | TX (Transmit), RX (+ GND (Ground)) | 9600 baud – vài Mbaud | Không xung nhịp, hai bên phải cùng baud |
+| RS-485 (Recommended Standard 485) | Cặp vi sai | Tới 10 Mbit/s, 1200 m ở tốc độ thấp | Nhiều nút, bán song công, cần trở đầu cuối 120 Ω |
+| SPI (Serial Peripheral Interface) | SCK (Serial Clock), MOSI (Master Out, Slave In), MISO (Master In, Slave Out), CS (Chip Select) | 1–50 MHz | Song công, một master, mỗi slave một CS |
+| I²C (Inter-Integrated Circuit) | SDA (Serial Data), SCL (Serial Clock Line) (cực máng hở) | 100 k / 400 k / 1 MHz | Địa chỉ 7 bit, có ACK (Acknowledge), cần điện trở kéo lên |
+| CAN (Controller Area Network) | CANH, CANL | 125 k – 1 Mbit/s; CAN FD (CAN with Flexible Data-rate) tới 5–8 Mbit/s pha dữ liệu | Phân xử theo ID (Identifier), CRC (Cyclic Redundancy Check), tự động phát lại |
 
 ![Khung UART 8N1](images/mc-uart.svg)
 
 **UART.** 8N1 tốn 10 bit cho mỗi byte: 115200 baud chở 11520 byte/s. Bộ thu lấy mẫu giữa bit, nên tổng sai lệch baud của hai phía phải dưới khoảng 3–4%; giữ mỗi phía dưới 2%. Ví dụ: 16 MHz, oversampling 16, cần 115200: USARTDIV = 8,68 → ghi 8,6875 (phần lẻ 11/16), baud thực 115108, sai số −0,08%.
 
-| Chế độ SPI | CPOL | CPHA | Lấy mẫu ở |
+| Chế độ SPI | CPOL (Clock Polarity) | CPHA (Clock Phase) | Lấy mẫu ở |
 |---|---|---|---|
 | 0 | 0 | 0 | Cạnh lên |
 | 1 | 0 | 1 | Cạnh xuống |
@@ -85,9 +85,9 @@ $$
 | Vùng | Nằm ở | Nội dung |
 |---|---|---|
 | `.isr_vector`, `.text`, `.rodata` | Flash | Bảng vector, mã, hằng |
-| `.data` | Flash → chép sang RAM lúc khởi động | Biến toàn cục có giá trị đầu |
+| `.data` | Flash → chép sang RAM (Random-Access Memory) lúc khởi động | Biến toàn cục có giá trị đầu |
 | `.bss` | RAM, xóa về 0 lúc khởi động | Biến toàn cục không có giá trị đầu |
-| Heap, stack | RAM | Stack mọc xuống; MSP cho ISR, PSP cho task |
+| Heap, stack | RAM | Stack mọc xuống; MSP (Main Stack Pointer) cho ISR, PSP (Process Stack Pointer) cho task |
 
 - Thứ tự khởi động: nạp MSP từ word đầu bảng vector → `Reset_Handler` → chép `.data`, xóa `.bss` → cấu hình clock → `main`.
 - Dung lượng stack của task = đường gọi sâu nhất + khung ngắt nếu ISR dùng chung stack + biên an toàn 25–50%. Đo bằng watermark (`uxTaskGetStackHighWaterMark`), đừng đoán.
@@ -108,23 +108,23 @@ $$
 
 *Trên: L giữ mutex, H phải chờ, M chen vào chạy nên H bị trễ không giới hạn. Dưới: L được nâng lên mức của H cho tới khi trả mutex, H chỉ chờ phần găng của L.*
 
-- ISR chỉ gọi API kết thúc bằng `FromISR`, và mức ưu tiên ngắt phải yếu hơn hoặc bằng `configMAX_SYSCALL_INTERRUPT_PRIORITY`. Ngắt mạnh hơn ngưỡng đó không bao giờ bị kernel che, dùng cho vòng điều khiển nhanh, nhưng không được gọi API RTOS.
+- ISR chỉ gọi API (Application Programming Interface) kết thúc bằng `FromISR`, và mức ưu tiên ngắt phải yếu hơn hoặc bằng `configMAX_SYSCALL_INTERRUPT_PRIORITY`. Ngắt mạnh hơn ngưỡng đó không bao giờ bị kernel che, dùng cho vòng điều khiển nhanh, nhưng không được gọi API RTOS.
 - Task tuần hoàn dùng `vTaskDelayUntil` (chu kỳ cố định). `vTaskDelay(n)` tính từ lúc gọi nên chu kỳ bị trôi; `vTaskDelay(1)` có thể chờ gần 0 tới 1 tick.
 - Deadlock: luôn lấy nhiều mutex theo cùng một thứ tự, đặt timeout và ghi lỗi khi hết thời gian chờ.
-- Kiểm tra lập lịch được (RM, EDF, thời gian đáp ứng): xem [mục 7 của cheatsheet 11](11-toan-roi-rac-thuat-toan.md).
+- Kiểm tra lập lịch được (RM (Rate Monotonic), EDF (Earliest Deadline First), thời gian đáp ứng): xem [mục 7 của cheatsheet 11](11-toan-roi-rac-thuat-toan.md).
 
 ## 6. Công suất và watchdog
 
 | Nội dung | Công thức |
 |---|---|
-| Công suất động CMOS | $P = \alpha C V^2 f$: hạ điện áp lợi gấp đôi hạ tần số |
+| Công suất động CMOS (Complementary Metal–Oxide–Semiconductor) | $P = \alpha C V^2 f$: hạ điện áp lợi gấp đôi hạ tần số |
 | Dòng trung bình chu kỳ làm việc | $I_{tb} = D \cdot I_{chạy} + (1 - D) \cdot I_{ngủ}$ |
 | Thời gian dùng pin | $\approx$ dung lượng / $I_{tb}$, nhân thêm hệ số 0,7–0,8 cho tự xả và nhiệt độ |
-| Timeout IWDG | $\text{prescaler} \times (\text{reload} + 1) / f_{LSI}$ |
+| Timeout IWDG (Independent Watchdog) | $\text{prescaler} \times (\text{reload} + 1) / f_{LSI}$ |
 
 **Ví dụ số.** Thức 10 ms mỗi giây ở 10 mA, ngủ 5 µA: $I_{tb}$ ≈ 0,105 mA. Pin 2000 mAh dùng được khoảng 19000 giờ trên lý thuyết, tức hơn 2 năm, trước khi trừ hệ số thực tế. Dòng ngủ là yếu tố quyết định khi D nhỏ: 50 µA thay vì 5 µA làm thời gian giảm gần một nửa.
 
-**Watchdog.** Prescaler 64, reload 499, LSI danh định 32 kHz: timeout 1,0 s. LSI của STM32F4 dao động khoảng 17–47 kHz nên timeout thật là 0,68–1,88 s: đặt timeout theo trường hợp ngắn nhất. Chỉ "cho ăn" watchdog khi mọi task quan trọng đều báo còn sống, không cho ăn trong một ISR timer.
+**Watchdog.** Prescaler 64, reload 499, LSI (Low-Speed Internal oscillator) danh định 32 kHz: timeout 1,0 s. LSI của STM32F4 dao động khoảng 17–47 kHz nên timeout thật là 0,68–1,88 s: đặt timeout theo trường hợp ngắn nhất. Chỉ "cho ăn" watchdog khi mọi task quan trọng đều báo còn sống, không cho ăn trong một ISR timer.
 
 ## 7. Lỗi hay gặp
 

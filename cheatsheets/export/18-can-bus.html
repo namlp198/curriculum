@@ -122,17 +122,17 @@ math[display="block"] { margin: .7em 0; }
 <blockquote>
 <p><strong>Dùng nhiều ở:</strong> Embedded Systems (<a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/03-STM32-Low-Level/13-Serial-and-Fieldbus.md">Module 13</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/05-Advanced-Embedded/20-Communication-Protocol-Design.md">20</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/07-Project-Laboratory/Project-03-Communication-Gateway.md">Project 03</a>, <a href="https://github.com/namlp198/embedded-systems-master-curriculum/blob/main/07-Project-Laboratory/Project-09-Robot-DCU.md">Project 09</a>), Network (<a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/11-industrial-iot/lessons/11.2-giao-thuc-cong-nghiep-iot.md">11.2</a>, <a href="https://github.com/namlp198/network-infrastructure-master-curriculum/blob/main/13-robotics-networking/lessons/13.1-kien-truc-hai-mien-mang-tren-robot-onboard-vs-offb.md">13.1</a>), SLAM &amp; Nav2 (<a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/03-nav2/lessons/3.7-bo-chuyen-lenh-chuyen-dong-motion-command-adapter.md">3.7</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/06-system-integration/lessons/6.3-tich-hop-cam-bien.md">6.3</a>).</p>
 <p><strong>Đọc trước:</strong> <a href="14-vi-dieu-khien-rtos.html">14. Ngoại vi và RTOS</a>, <a href="11-toan-roi-rac-thuat-toan.html">11. CRC và lập lịch</a>, <a href="05-mach-dien-tin-hieu-tuong-tu.html">05. Mạch điện</a>.</p>
-<p><strong>Quy ước:</strong> bit <strong>0 = dominant</strong>, <strong>1 = recessive</strong>. &quot;Khung&quot; là frame. Thời gian tính cho ID chuẩn 11 bit nếu không ghi khác. Ví dụ STM32 dùng FDCAN của STM32G4 và bxCAN của STM32F4 như giáo trình Embedded.</p>
+<p><strong>Quy ước:</strong> bit <strong>0 = dominant</strong>, <strong>1 = recessive</strong>. &quot;Khung&quot; là frame. Thời gian tính cho ID (Identifier) chuẩn 11 bit nếu không ghi khác. Ví dụ STM32 dùng FDCAN (Flexible Data-rate CAN) của STM32G4 và bxCAN (basic extended CAN) của STM32F4 như giáo trình Embedded.</p>
 </blockquote>
 <h2 id="1-mô-hình-và-kiến-trúc">1. Mô hình và kiến trúc</h2>
 <table>
 <thead>
 <tr>
 <th>Tiêu chí</th>
-<th>UART</th>
-<th>SPI</th>
-<th>I²C</th>
-<th>CAN</th>
+<th>UART (Universal Asynchronous Receiver-Transmitter)</th>
+<th>SPI (Serial Peripheral Interface)</th>
+<th>I²C (Inter-Integrated Circuit)</th>
+<th>CAN (Controller Area Network)</th>
 </tr>
 </thead>
 <tbody>
@@ -154,8 +154,8 @@ math[display="block"] { margin: .7em 0; }
 <td>Phát hiện lỗi</td>
 <td>Parity (tùy chọn)</td>
 <td>Không</td>
-<td>ACK/NACK</td>
-<td>CRC, 5 loại lỗi, tự phát lại, tự cô lập nút hỏng</td>
+<td>ACK/NACK (Acknowledge / Negative Acknowledge)</td>
+<td>CRC (Cyclic Redundancy Check), 5 loại lỗi, tự phát lại, tự cô lập nút hỏng</td>
 </tr>
 <tr>
 <td>Khoảng cách</td>
@@ -166,7 +166,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Một nút CAN</strong> gồm ba phần: MCU chạy ứng dụng; <strong>bộ điều khiển CAN</strong> (thường nằm trong MCU) lo đóng khung, phân xử, CRC, bộ đếm lỗi, bộ lọc; <strong>transceiver</strong> đổi TX/RX logic sang cặp vi sai CAN_H/CAN_L.</p>
+<p><strong>Một nút CAN</strong> gồm ba phần: MCU (Microcontroller Unit) chạy ứng dụng; <strong>bộ điều khiển CAN</strong> (thường nằm trong MCU) lo đóng khung, phân xử, CRC, bộ đếm lỗi, bộ lọc; <strong>transceiver</strong> đổi TX/RX (Transmit / Receive) logic sang cặp vi sai CAN_H/CAN_L.</p>
 <p><strong>ID là nội dung, không phải địa chỉ.</strong> Mọi khung được phát quảng bá. ID cho biết khung chứa gì (&quot;tốc độ bánh trái&quot;) và quyết định mức ưu tiên. Mỗi nút dùng <strong>bộ lọc chấp nhận</strong> trong phần cứng để chỉ nhận các ID mình cần.</p>
 <table>
 <thead>
@@ -181,13 +181,13 @@ math[display="block"] { margin: .7em 0; }
 <tbody>
 <tr>
 <td>CAN 2.0A / 2.0B (Classical CAN)</td>
-<td>ISO 11898-1</td>
+<td>ISO (International Organization for Standardization) 11898-1</td>
 <td>0–8 byte</td>
 <td>Tới 1 Mbit/s</td>
 <td>ID 11 bit / 29 bit</td>
 </tr>
 <tr>
-<td>CAN FD</td>
+<td>CAN FD (CAN with Flexible Data-rate)</td>
 <td>ISO 11898-1:2015</td>
 <td>Tới 64 byte</td>
 <td>Pha dữ liệu thường 2–5 Mbit/s, tới 8</td>
@@ -197,7 +197,7 @@ math[display="block"] { margin: .7em 0; }
 <td>CAN XL</td>
 <td>ISO 11898-1:2024</td>
 <td>Tới 2048 byte</td>
-<td>Tới 20 Mbit/s với transceiver SIC XL</td>
+<td>Tới 20 Mbit/s với transceiver SIC (Signal Improvement Capability) XL</td>
 <td>Cho tải lớn, có thể chở khung Ethernet</td>
 </tr>
 </tbody>
@@ -296,7 +296,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Transceiver 5 V, CAN FD</td>
-<td>Với MCU 3,3 V phải chọn bản có chân VIO: TJA1051T/3 (5 Mbit/s), TCAN1044V (8 Mbit/s), MCP2562FD (8 Mbit/s). Bản TJA1051 không có VIO dùng mức logic theo VCC 5 V</td>
+<td>Với MCU 3,3 V phải chọn bản có chân VIO (I/O supply voltage pin): TJA1051T/3 (5 Mbit/s), TCAN1044V (8 Mbit/s), MCP2562FD (8 Mbit/s). Bản TJA1051 không có VIO dùng mức logic theo VCC (Voltage at the Common Collector) 5 V</td>
 </tr>
 </tbody>
 </table>
@@ -313,7 +313,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Chiều dài bus gợi ý (TI SLLA270)</td>
+<td>Chiều dài bus gợi ý (TI (Texas Instruments) SLLA270)</td>
 <td>40 m</td>
 <td>100 m</td>
 <td>200 m</td>
@@ -324,7 +324,7 @@ math[display="block"] { margin: .7em 0; }
 </table>
 <p>Chiều dài bị giới hạn vì trong lúc phân xử, mọi nút phải thấy cùng một bit trước điểm lấy mẫu: trễ khứ hồi (dây khoảng 5 ns/m mỗi chiều, cộng trễ transceiver) phải nhỏ hơn đoạn PROP của bit (mục 5).</p>
 <h2 id="3-phân-xử-không-phá-hủy">3. Phân xử không phá hủy</h2>
-<p>Bus hoạt động kiểu <strong>wired-AND</strong>: chỉ cần một nút phát 0 thì cả bus là 0. Khi bus rảnh, mọi nút muốn gửi cùng bắt đầu bằng SOF rồi phát ID từ bit cao nhất, <strong>vừa phát vừa đọc lại bus</strong>. Nút phát 1 mà đọc thấy 0 biết mình thua, lập tức thôi phát, chuyển sang nhận, rồi tự phát lại khi bus rảnh.</p>
+<p>Bus hoạt động kiểu <strong>wired-AND</strong>: chỉ cần một nút phát 0 thì cả bus là 0. Khi bus rảnh, mọi nút muốn gửi cùng bắt đầu bằng SOF (Start of Frame) rồi phát ID từ bit cao nhất, <strong>vừa phát vừa đọc lại bus</strong>. Nút phát 1 mà đọc thấy 0 biết mình thua, lập tức thôi phát, chuyển sang nhận, rồi tự phát lại khi bus rảnh.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzYwIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjM2MCIgZm9udC1mYW1pbHk9IidTZWdvZSBVSScsIHN5c3RlbS11aSwgQXJpYWwsIHNhbnMtc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT5QaMOibiB44butOiB24burYSBwaMOhdCB24burYSDEkeG7jWMgbOG6oWksIHBow6F0IDEgbcOgIHRo4bqleSAwIHRow6wgcsO6dCBsdWk8L3RpdGxlPgo8cmVjdCB3aWR0aD0iNzYwIiBoZWlnaHQ9IjM2MCIgZmlsbD0iI2ZmZiIvPgo8dGV4dCB4PSIxNDMuNSIgeT0iNDIuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5TT0Y8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTEyMC4wIDUwLjAgTDEyMC4wIDI4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjE5MC41IiB5PSI0Mi4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPklEMTA8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTE2Ny4wIDUwLjAgTDE2Ny4wIDI4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjIzNy41IiB5PSI0Mi4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPklEOTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMjE0LjAgNTAuMCBMMjE0LjAgMjg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMjg0LjUiIHk9IjQyLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+SUQ4PC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0yNjEuMCA1MC4wIEwyNjEuMCAyODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIzMzEuNSIgeT0iNDIuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5JRDc8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTMwOC4wIDUwLjAgTDMwOC4wIDI4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjM3OC41IiB5PSI0Mi4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPklENjwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMzU1LjAgNTAuMCBMMzU1LjAgMjg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNDI1LjUiIHk9IjQyLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+SUQ1PC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik00MDIuMCA1MC4wIEw0MDIuMCAyODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI0NzIuNSIgeT0iNDIuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5JRDQ8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTQ0OS4wIDUwLjAgTDQ0OS4wIDI4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjUxOS41IiB5PSI0Mi4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPklEMzwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNDk2LjAgNTAuMCBMNDk2LjAgMjg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNTY2LjUiIHk9IjQyLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+SUQyPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik01NDMuMCA1MC4wIEw1NDMuMCAyODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSI2MTMuNSIgeT0iNDIuMCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5JRDE8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTU5MC4wIDUwLjAgTDU5MC4wIDI4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjY2MC41IiB5PSI0Mi4wIiBmb250LXNpemU9IjExIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPklEMDwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNNjM3LjAgNTAuMCBMNjM3LjAgMjg4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlNiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iNzA3LjUiIHk9IjQyLjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+UlRSPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik02ODQuMCA1MC4wIEw2ODQuMCAyODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlNmU2IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8dGV4dCB4PSIxMTAuMCIgeT0iNzkuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzI1N2RlMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5Ow7p0IDB4MjQxPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0xMjAuMCA4OC4wIEwxNjcuMCA4OC4wIEwxNjcuMCA4OC4wIEwyMTQuMCA4OC4wIEwyMTQuMCA2Mi4wIEwyNjEuMCA2Mi4wIEwyNjEuMCA4OC4wIEwzMDguMCA4OC4wIEwzMDguMCA4OC4wIEwzNTUuMCA4OC4wIEwzNTUuMCA2Mi4wIEw0MDIuMCA2Mi4wIEw0MDIuMCA4OC4wIEw0NDkuMCA4OC4wIEw0NDkuMCA4OC4wIEw0OTYuMCA4OC4wIEw0OTYuMCA4OC4wIEw1NDMuMCA4OC4wIEw1NDMuMCA4OC4wIEw1OTAuMCA4OC4wIEw1OTAuMCA4OC4wIEw2MzcuMCA4OC4wIEw2MzcuMCA2Mi4wIEw2ODQuMCA2Mi4wIEw2ODQuMCA4OC4wIEw3MzEuMCA4OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNTdkZTAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTQzLjUiIHk9IjU3LjAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIxOTAuNSIgeT0iNTcuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjIzNy41IiB5PSI1Ny4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjg0LjUiIHk9IjU3LjAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIzMzEuNSIgeT0iNTcuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjM3OC41IiB5PSI1Ny4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNDI1LjUiIHk9IjU3LjAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI0NzIuNSIgeT0iNTcuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUxOS41IiB5PSI1Ny4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTY2LjUiIHk9IjU3LjAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI2MTMuNSIgeT0iNTcuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjY2MC41IiB5PSI1Ny4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNzA3LjUiIHk9IjU3LjAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+MDwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIxMTAuMCIgeT0iMTQxLjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNmNDcyMzAiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtd2VpZ2h0PSI2MDAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+TsO6dCAweDI0NTwvdHNwYW4+PC90ZXh0Pgo8cGF0aCBkPSJNMTIwLjAgMTUwLjAgTDE2Ny4wIDE1MC4wIEwxNjcuMCAxNTAuMCBMMjE0LjAgMTUwLjAgTDIxNC4wIDEyNC4wIEwyNjEuMCAxMjQuMCBMMjYxLjAgMTUwLjAgTDMwOC4wIDE1MC4wIEwzMDguMCAxNTAuMCBMMzU1LjAgMTUwLjAgTDM1NS4wIDEyNC4wIEw0MDIuMCAxMjQuMCBMNDAyLjAgMTUwLjAgTDQ0OS4wIDE1MC4wIEw0NDkuMCAxNTAuMCBMNDk2LjAgMTUwLjAgTDQ5Ni4wIDE1MC4wIEw1NDMuMCAxNTAuMCBMNTQzLjAgMTI0LjAgTDU5MC4wIDEyNC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNDcyMzAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTQzLjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTkwLjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjM3LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjg0LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMzMxLjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMzc4LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNDI1LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNDcyLjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTE5LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTY2LjUiIHk9IjExOS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTU5MC4wIDE1MC4wIEw3MzEuMCAxNTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjQ3MjMwIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPHJlY3QgeD0iNTQ1LjAiIHk9IjEyMi4wIiB3aWR0aD0iNDMuMCIgaGVpZ2h0PSIzMC4wIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWM0NjQ3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI3MzEuMCIgeT0iMTY3LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNmNDcyMzAiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+dGh1YSDhu58gSUQyOiBwaMOhdCAxLCDEkeG7jWMgMCDihpIgY2jhu4kgbmjhuq1uPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjExMC4wIiB5PSIyMDMuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzAwYjg5NCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5Ow7p0IDB4MjRBPC90c3Bhbj48L3RleHQ+CjxwYXRoIGQ9Ik0xMjAuMCAyMTIuMCBMMTY3LjAgMjEyLjAgTDE2Ny4wIDIxMi4wIEwyMTQuMCAyMTIuMCBMMjE0LjAgMTg2LjAgTDI2MS4wIDE4Ni4wIEwyNjEuMCAyMTIuMCBMMzA4LjAgMjEyLjAgTDMwOC4wIDIxMi4wIEwzNTUuMCAyMTIuMCBMMzU1LjAgMTg2LjAgTDQwMi4wIDE4Ni4wIEw0MDIuMCAyMTIuMCBMNDQ5LjAgMjEyLjAgTDQ0OS4wIDIxMi4wIEw0OTYuMCAyMTIuMCBMNDk2LjAgMTg2LjAgTDU0My4wIDE4Ni4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGI4OTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTQzLjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTkwLjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjM3LjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjg0LjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMzMxLjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMzc4LjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNDI1LjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNDcyLjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjA8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iNTE5LjUiIHk9IjE4MS4wIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjE8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTU0My4wIDIxMi4wIEw3MzEuMCAyMTIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBiODk0IiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPHJlY3QgeD0iNDk4LjAiIHk9IjE4NC4wIiB3aWR0aD0iNDMuMCIgaGVpZ2h0PSIzMC4wIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWM0NjQ3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI3MzEuMCIgeT0iMjI5LjAiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwMGI4OTQiIHRleHQtYW5jaG9yPSJlbmQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+dGh1YSDhu58gSUQzOiBwaMOhdCAxLCDEkeG7jWMgMCDihpIgY2jhu4kgbmjhuq1uPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjExMC4wIiB5PSIyNjUuMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzE5MTkxOSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC13ZWlnaHQ9IjYwMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj5CdXM8L3RzcGFuPjwvdGV4dD4KPHBhdGggZD0iTTEyMC4wIDI3NC4wIEwxNjcuMCAyNzQuMCBMMTY3LjAgMjc0LjAgTDIxNC4wIDI3NC4wIEwyMTQuMCAyNDguMCBMMjYxLjAgMjQ4LjAgTDI2MS4wIDI3NC4wIEwzMDguMCAyNzQuMCBMMzA4LjAgMjc0LjAgTDM1NS4wIDI3NC4wIEwzNTUuMCAyNDguMCBMNDAyLjAgMjQ4LjAgTDQwMi4wIDI3NC4wIEw0NDkuMCAyNzQuMCBMNDQ5LjAgMjc0LjAgTDQ5Ni4wIDI3NC4wIEw0OTYuMCAyNzQuMCBMNTQzLjAgMjc0LjAgTDU0My4wIDI3NC4wIEw1OTAuMCAyNzQuMCBMNTkwLjAgMjc0LjAgTDYzNy4wIDI3NC4wIEw2MzcuMCAyNDguMCBMNjg0LjAgMjQ4LjAgTDY4NC4wIDI3NC4wIEw3MzEuMCAyNzQuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTkxOTE5IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjE0My41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjE5MC41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjIzNy41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjI4NC41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjMzMS41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjM3OC41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjQyNS41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjQ3Mi41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjUxOS41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjU2Ni41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjYxMy41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjY2MC41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4xPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjcwNy41IiB5PSIyNDMuMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjx0c3Bhbj4wPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjEyMC4wIiB5PSIzMjguMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzY2NjY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHRzcGFuPjB4MjQxID0gMDEwIDAxMDAgMDAwMSwgMHgyNDUgPSAwMTAgMDEwMCAwMTAxLCAweDI0QSA9IDAxMCAwMTAwIDEwMTAgKGJpdCBjYW8gbmjhuqV0IHBow6F0IHRyxrDhu5tjKS48L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTIwLjAiIHk9IjM0Ni4wIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNjY2NjY2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48dHNwYW4+QnVzIGzDoCBBTkQgY+G7p2EgbeG7jWkgbsO6dDogbeG7mXQgYml0IDAgKGRvbWluYW50KSBsw6AgxJHhu6cuIElEIG5o4buPIG5o4bqldCB0aOG6r25nIG3DoCBraHVuZyBraMO0bmcgYuG7iyBo4buPbmcuPC90c3Bhbj48L3RleHQ+Cjwvc3ZnPgo=" alt="Ba nút phân xử cùng lúc" /></p>
 <p><em>Ba nút cùng bắt đầu. 0x24A thua ở bit ID3, 0x245 thua ở bit ID2; 0x241 (ID nhỏ nhất) phát tiếp như không có chuyện gì.</em></p>
 <table>
@@ -341,15 +341,15 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Không mất băng thông</td>
-<td>Khác CSMA/CD của Ethernet cũ: khung thắng không bị hỏng, không phải gửi lại</td>
+<td>Khác CSMA/CD (Carrier Sense Multiple Access / Collision Detection) của Ethernet cũ: khung thắng không bị hỏng, không phải gửi lại</td>
 </tr>
 <tr>
 <td>Chuẩn thắng mở rộng</td>
-<td>Cùng 11 bit đầu: khung chuẩn có IDE = 0 nên thắng khung mở rộng</td>
+<td>Cùng 11 bit đầu: khung chuẩn có IDE (Identifier Extension) = 0 nên thắng khung mở rộng</td>
 </tr>
 <tr>
 <td>Data thắng Remote</td>
-<td>Cùng ID: RTR = 0 của data frame thắng RTR = 1</td>
+<td>Cùng ID: RTR (Remote Transmission Request) = 0 của data frame thắng RTR = 1</td>
 </tr>
 <tr>
 <td>Không được trùng ID</td>
@@ -361,7 +361,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Đảo ưu tiên trong nút</td>
-<td>Hàng đợi TX kiểu FIFO đẩy khung ưu tiên thấp ra trước khung ưu tiên cao của cùng nút; dùng hàng đợi theo ID</td>
+<td>Hàng đợi TX (Transmit) kiểu FIFO (First In, First Out) đẩy khung ưu tiên thấp ra trước khung ưu tiên cao của cùng nút; dùng hàng đợi theo ID</td>
 </tr>
 </tbody>
 </table>
@@ -402,7 +402,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Dự trữ (dominant)</td>
 </tr>
 <tr>
-<td>DLC</td>
+<td>DLC (Data Length Code)</td>
 <td>4</td>
 <td>Số byte dữ liệu 0–8 (giá trị 9–15 vẫn là 8 byte ở Classical CAN)</td>
 </tr>
@@ -422,7 +422,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Recessive</td>
 </tr>
 <tr>
-<td>ACK slot</td>
+<td>ACK (Acknowledge) slot</td>
 <td>1</td>
 <td>Bên phát gửi recessive; mọi nút nhận đúng ghi đè dominant</td>
 </tr>
@@ -432,18 +432,18 @@ math[display="block"] { margin: .7em 0; }
 <td>Recessive</td>
 </tr>
 <tr>
-<td>EOF</td>
+<td>EOF (End of Frame)</td>
 <td>7</td>
 <td>7 bit recessive</td>
 </tr>
 <tr>
-<td>IFS</td>
+<td>IFS (Inter-Frame Space)</td>
 <td>3</td>
 <td>Khoảng nghỉ tối thiểu giữa hai khung</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Khung mở rộng (2.0B)</strong> sau 11 bit ID cơ sở có SRR (recessive, thay chỗ RTR), IDE = 1, 18 bit ID mở rộng, RTR, r1, r0. Tổng 20 bit dài hơn khung chuẩn.</p>
+<p><strong>Khung mở rộng (2.0B)</strong> sau 11 bit ID cơ sở có SRR (Substitute Remote Request) (recessive, thay chỗ RTR), IDE = 1, 18 bit ID mở rộng, RTR, r1, r0. Tổng 20 bit dài hơn khung chuẩn.</p>
 <p><strong>Remote frame</strong> yêu cầu nút khác gửi data frame cùng ID; DLC phải khớp với khung được yêu cầu. Hầu như không còn dùng trong thiết kế mới (CANopen khuyên tránh) và không tồn tại trong CAN FD.</p>
 <p><strong>Bit stuffing.</strong> Từ SOF tới hết CRC, sau 5 bit giống nhau liên tiếp, bên phát chèn 1 bit ngược lại; bên nhận tự bỏ đi. Mục đích: luôn có cạnh để các nút đồng bộ lại (CAN không có dây clock), và dành chuỗi 6 bit giống nhau làm <strong>cờ lỗi</strong>. Các trường cố định (CRC delimiter, ACK, EOF) không bị nhồi.</p>
 <p><strong>CRC-15</strong> có khoảng cách Hamming 6: phát hiện mọi tổ hợp tới 5 bit lỗi ngẫu nhiên và mọi lỗi cụm ngắn hơn 15 bit (theo đặc tả Bosch). Classical CAN có điểm yếu đã biết: bit nhồi bị lỗi có thể làm dịch khung và giảm khả năng này; CAN FD (ISO) sửa bằng trường đếm bit nhồi.</p>
@@ -506,10 +506,10 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>PHASE_SEG1, PHASE_SEG2</td>
-<td>Kéo dài PS1 hoặc rút ngắn PS2 để đồng bộ lại khi cạnh đến sớm hay muộn</td>
+<td>Kéo dài PS1 (Phase Segment 1) hoặc rút ngắn PS2 (Phase Segment 2) để đồng bộ lại khi cạnh đến sớm hay muộn</td>
 </tr>
 <tr>
-<td>SJW</td>
+<td>SJW (Synchronization Jump Width)</td>
 <td>Mức chỉnh tối đa mỗi lần đồng bộ lại; ≤ min(PS1, PS2)</td>
 </tr>
 <tr>
@@ -535,7 +535,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Ô tô</td>
 <td>Khoảng 80%, <strong>không cao hơn</strong></td>
-<td>Lấy mẫu sớm hơn thì bus ngắn hơn nhưng bền hơn (CiA, 2018)</td>
+<td>Lấy mẫu sớm hơn thì bus ngắn hơn nhưng bền hơn (CiA (CAN in Automation), 2018)</td>
 </tr>
 </tbody>
 </table>
@@ -545,7 +545,7 @@ math[display="block"] { margin: .7em 0; }
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>f</mi><mo>&#x02264;</mo><mfrac><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>1</mn></mrow><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>2</mn></mrow><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>13</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>2</mn></mrow><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x00394;</mi><mi>f</mi><mo>&#x02264;</mo><mfrac><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">J</mi><mi mathvariant="normal">W</mi></mrow></mrow><mrow><mn>20</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">T</mi></mrow></mrow></mfrac></mrow></math>
 </div>
-<p><strong>Ví dụ số.</strong> 80 tq/bit, PROP = 47, PS1 = 16, PS2 = 16, SJW = 16: Δf ≤ min(0,78%; 1,0%) = 0,78%. Với điểm lấy mẫu 87,5% (PS2 = SJW = 10) chỉ còn 0,49%: lấy mẫu càng muộn, dung sai càng hẹp. Đặc tả Bosch yêu cầu thạch anh cho toàn dải tốc độ; bộ cộng hưởng gốm chỉ nên dùng tới 125 kbit/s. Đừng dùng dao động RC nội.</p>
+<p><strong>Ví dụ số.</strong> 80 tq/bit, PROP = 47, PS1 = 16, PS2 = 16, SJW = 16: Δf ≤ min(0,78%; 1,0%) = 0,78%. Với điểm lấy mẫu 87,5% (PS2 = SJW = 10) chỉ còn 0,49%: lấy mẫu càng muộn, dung sai càng hẹp. Đặc tả Bosch yêu cầu thạch anh cho toàn dải tốc độ; bộ cộng hưởng gốm chỉ nên dùng tới 125 kbit/s. Đừng dùng dao động RC (Resistor–Capacitor) nội.</p>
 <p><strong>Ví dụ cấu hình STM32G4 FDCAN, kernel clock 80 MHz</strong> (cùng prescaler cho hai pha và prescaler nhỏ nhất có thể, theo khuyến nghị CiA 601-3):</p>
 <table>
 <thead>
@@ -554,7 +554,7 @@ math[display="block"] { margin: .7em 0; }
 <th>Tốc độ</th>
 <th>Prescaler</th>
 <th>tq</th>
-<th>NBT</th>
+<th>NBT (Nominal Bit Time)</th>
 <th>Seg1</th>
 <th>Seg2</th>
 <th>SJW</th>
@@ -586,7 +586,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>STM32F446 bxCAN, APB1 45 MHz, 500 kbit/s</strong> (ví dụ trong Module 13): BRP = 9, BS1 = 7, BS2 = 2 → 10 tq, điểm lấy mẫu 80%. Mạng CANopen cần khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%.</p>
+<p><strong>STM32F446 bxCAN, APB1 (Advanced Peripheral Bus 1) 45 MHz, 500 kbit/s</strong> (ví dụ trong Module 13): BRP (Baud Rate Prescaler) = 9, BS1 (Bit Segment 1) = 7, BS2 (Bit Segment 2) = 2 → 10 tq, điểm lấy mẫu 80%. Mạng CANopen cần khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%.</p>
 <p>Có nhiều tq mỗi bit (16–25 hoặc hơn) thì chỉnh điểm lấy mẫu mịn hơn và SJW lớn hơn, nên chịu được sai lệch thạch anh tốt hơn.</p>
 <h2 id="6-phát-hiện-lỗi-và-cô-lập-lỗi">6. Phát hiện lỗi và cô lập lỗi</h2>
 <table>
@@ -631,7 +631,7 @@ math[display="block"] { margin: .7em 0; }
 <thead>
 <tr>
 <th>Sự kiện</th>
-<th>TEC</th>
+<th>TEC (Transmit Error Counter)</th>
 <th>REC</th>
 </tr>
 </thead>
@@ -707,19 +707,19 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>FDF (trước đây gọi EDL)</td>
+<td>FDF (FD Format) (trước đây gọi EDL (Extended Data Length))</td>
 <td>Bit sau IDE: 1 = khung FD</td>
 </tr>
 <tr>
-<td>RRS thay RTR</td>
+<td>RRS (Remote Request Substitution) thay RTR</td>
 <td>Luôn dominant: CAN FD <strong>không có</strong> remote frame</td>
 </tr>
 <tr>
-<td>BRS</td>
+<td>BRS (Bit Rate Switch)</td>
 <td>1 = chuyển sang tốc độ dữ liệu ở điểm lấy mẫu của bit này</td>
 </tr>
 <tr>
-<td>ESI</td>
+<td>ESI (Error State Indicator)</td>
 <td>Báo nút phát đang Error Active (0) hay Error Passive (1)</td>
 </tr>
 <tr>
@@ -804,8 +804,8 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Bù trễ transceiver (TDC).</strong> Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một <strong>điểm lấy mẫu thứ cấp</strong> dời đi theo trễ đo được. CiA 601-3 khuyên bật TDC khi tốc độ dữ liệu trên 1 Mbit/s, với prescaler pha dữ liệu bằng 1 hoặc 2. Trên STM32, vị trí lấy mẫu thứ cấp = trễ đo được + offset (TDCO, tính bằng chu kỳ kernel clock); đặt offset gần điểm lấy mẫu pha dữ liệu, ví dụ DataPrescaler × DataTimeSeg1. Tổng phải nhỏ hơn 6 bit dữ liệu và không quá 127 chu kỳ.</p>
-<p><strong>Điểm lấy mẫu pha dữ liệu</strong> độc lập với pha phân xử và không cần bù khứ hồi. CiA không đưa ra một con số chung: nó phụ thuộc độ bất đối xứng của bit trên mạng cụ thể. Giá trị 70–80% là điểm khởi đầu hay gặp; SAE J2284-4 và J2284-5 định sẵn tham số cho 2 và 5 Mbit/s. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.</p>
+<p><strong>Bù trễ transceiver TDC (Transmitter Delay Compensation).</strong> Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một <strong>điểm lấy mẫu thứ cấp</strong> dời đi theo trễ đo được. CiA 601-3 khuyên bật TDC khi tốc độ dữ liệu trên 1 Mbit/s, với prescaler pha dữ liệu bằng 1 hoặc 2. Trên STM32, vị trí lấy mẫu thứ cấp = trễ đo được + offset (TDCO (Transmitter Delay Compensation Offset), tính bằng chu kỳ kernel clock); đặt offset gần điểm lấy mẫu pha dữ liệu, ví dụ DataPrescaler × DataTimeSeg1. Tổng phải nhỏ hơn 6 bit dữ liệu và không quá 127 chu kỳ.</p>
+<p><strong>Điểm lấy mẫu pha dữ liệu</strong> độc lập với pha phân xử và không cần bù khứ hồi. CiA không đưa ra một con số chung: nó phụ thuộc độ bất đối xứng của bit trên mạng cụ thể. Giá trị 70–80% là điểm khởi đầu hay gặp; SAE (Society of Automotive Engineers) J2284-4 và J2284-5 định sẵn tham số cho 2 và 5 Mbit/s. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.</p>
 <ul>
 <li><strong>Không trộn nút Classical CAN thuần vào bus có khung FD.</strong> Nút cũ thấy bit FDF là lỗi Form, phát cờ lỗi và phá mọi khung FD. Dùng transceiver/bộ điều khiển &quot;FD-tolerant&quot;, tách bus, hoặc chỉ gửi khung Classical.</li>
 <li><strong>ISO CAN FD và non-ISO CAN FD</strong> (bản Bosch đầu tiên, không có stuff count) không tương thích; chọn ISO.</li>
@@ -822,7 +822,7 @@ math[display="block"] { margin: .7em 0; }
 </div>
 <p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>m</mi></msub></mrow></math></span> là khung dài nhất có ưu tiên thấp hơn (đã chiếm bus thì không bị cắt ngang), <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span> là jitter xếp hàng, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C4;</mi><mrow><mi>b</mi><mi>i</mi><mi>t</mi></mrow></msub></mrow></math></span> là thời gian một bit. Lặp tới khi <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></span> hội tụ.</p>
 <p><strong>Ví dụ số.</strong> 500 kbit/s, bốn khung 8 byte (<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> = 270 µs) chu kỳ 1; 2; 5; 10 ms, không jitter. U = 48,6%. Thời gian đáp ứng xấu nhất: 540; 810; 1080; 1080 µs. Khung chu kỳ 1 ms vẫn có thể bị trễ 540 µs: chu kỳ ngắn không có nghĩa trễ ngắn.</p>
-<p><strong>Ví dụ thiết kế (Project 09 Robot DCU).</strong> 16 khớp, mỗi khớp một lệnh và một trạng thái mỗi 1 ms (32 khung/ms):</p>
+<p><strong>Ví dụ thiết kế (Project 09 Robot DCU (Distributed Control Unit)).</strong> 16 khớp, mỗi khớp một lệnh và một trạng thái mỗi 1 ms (32 khung/ms):</p>
 <table>
 <thead>
 <tr>
@@ -872,13 +872,13 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>TX</td>
-<td>3 mailbox, ưu tiên theo ID hoặc theo thứ tự yêu cầu (TXFP)</td>
+<td>3 mailbox, ưu tiên theo ID hoặc theo thứ tự yêu cầu TXFP (Transmit FIFO Priority)</td>
 <td>G4: 3 TX buffer, chế độ queue (theo ID) hoặc FIFO; H7: tới 32</td>
 </tr>
 <tr>
 <td>RX</td>
 <td>2 FIFO × 3 khung</td>
-<td>G4: 2 FIFO × 3 khung (Message RAM cố định); H7: Message RAM cấu hình được</td>
+<td>G4: 2 FIFO × 3 khung (Message RAM (Random-Access Memory) cố định); H7: Message RAM cấu hình được</td>
 </tr>
 <tr>
 <td>Bộ lọc</td>
@@ -892,8 +892,8 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Thoát Bus Off</td>
-<td>Tự động nếu bật ABOM</td>
-<td>Phần cứng đặt CCCR.INIT; phần mềm phải xóa INIT</td>
+<td>Tự động nếu bật ABOM (Automatic Bus-Off Management)</td>
+<td>Phần cứng đặt CCCR (CC Control Register).INIT; phần mềm phải xóa INIT</td>
 </tr>
 </tbody>
 </table>
@@ -936,17 +936,17 @@ math[display="block"] { margin: .7em 0; }
 <ul>
 <li><code>HAL_FDCAN_AddMessageToTxFifoQ</code> trả lỗi khi 3 TX buffer đều đầy: luôn kiểm tra giá trị trả về và đếm số khung bị bỏ.</li>
 <li>Bộ đệm nhận phải đủ 64 byte khi bật CAN FD.</li>
-<li>Đọc TEC/REC và trạng thái (<code>HAL_FDCAN_GetErrorCounters</code>, <code>HAL_FDCAN_GetProtocolStatus</code>) định kỳ và ghi log; đó là chỉ số sức khỏe bus.</li>
-<li>Chế độ silent (chỉ nghe, không ACK) dùng để cắm vào bus đang chạy mà không ảnh hưởng; DAR (tắt tự phát lại) cho lưu lượng kiểu &quot;mới nhất mới có giá trị&quot;.</li>
+<li>Đọc TEC/REC (Transmit / Receive Error Counter) và trạng thái (<code>HAL_FDCAN_GetErrorCounters</code>, <code>HAL_FDCAN_GetProtocolStatus</code>) định kỳ và ghi log; đó là chỉ số sức khỏe bus.</li>
+<li>Chế độ silent (chỉ nghe, không ACK) dùng để cắm vào bus đang chạy mà không ảnh hưởng; DAR (Disable Automatic Retransmission) (tắt tự phát lại) cho lưu lượng kiểu &quot;mới nhất mới có giá trị&quot;.</li>
 <li>Nucleo không có transceiver: cần thêm module transceiver và đầu cuối.</li>
 </ul>
 <h2 id="10-giao-thức-tầng-trên">10. Giao thức tầng trên</h2>
-<p><strong>ISO-TP (ISO 15765-2)</strong> chở thông điệp dài hơn một khung:</p>
+<p><strong>ISO-TP (ISO Transport Protocol, ISO 15765-2)</strong> chở thông điệp dài hơn một khung:</p>
 <table>
 <thead>
 <tr>
 <th>Loại khung</th>
-<th>Byte PCI</th>
+<th>Byte PCI (Protocol Control Information)</th>
 <th>Nội dung</th>
 </tr>
 </thead>
@@ -969,19 +969,19 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Flow Control</td>
 <td><code>3S BS STmin</code></td>
-<td>S: tiếp tục / chờ / tràn; BS: số CF mỗi khối; STmin: khoảng cách tối thiểu giữa các CF</td>
+<td>S: tiếp tục / chờ / tràn; BS (Block Size): số CF (Consecutive Frame) mỗi khối; STmin (Separation Time minimum): khoảng cách tối thiểu giữa các CF</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Ví dụ số.</strong> Một thông điệp 4095 byte cần 1 FF + 585 CF. Nạp firmware 256 kB qua Classical CAN 500 kbit/s mất khoảng 10 s ở tốc độ tối đa lý thuyết (khoảng 26 kB/s); qua CAN FD 500 k/2 M với khung 64 byte (63 byte dữ liệu mỗi CF) chỉ khoảng 1,7 s.</p>
-<p><strong>UDS (ISO 14229)</strong> chạy trên ISO-TP. Trả lời dương = SID + 0x40; trả lời âm = <code>7F SID NRC</code>.</p>
+<p><strong>Ví dụ số.</strong> Một thông điệp 4095 byte cần 1 FF (First Frame) + 585 CF. Nạp firmware 256 kB qua Classical CAN 500 kbit/s mất khoảng 10 s ở tốc độ tối đa lý thuyết (khoảng 26 kB/s); qua CAN FD 500 k/2 M với khung 64 byte (63 byte dữ liệu mỗi CF) chỉ khoảng 1,7 s.</p>
+<p><strong>UDS (Unified Diagnostic Services, ISO 14229)</strong> chạy trên ISO-TP. Trả lời dương = SID (Service Identifier) + 0x40; trả lời âm = <code>7F SID NRC</code>.</p>
 <table>
 <thead>
 <tr>
 <th>SID</th>
 <th>Dịch vụ</th>
 <th></th>
-<th>NRC</th>
+<th>NRC (Negative Response Code)</th>
 <th>Nghĩa</th>
 </tr>
 </thead>
@@ -995,14 +995,14 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>0x11</td>
-<td>Reset ECU</td>
+<td>Reset ECU (Electronic Control Unit)</td>
 <td></td>
 <td>0x13</td>
 <td>Sai độ dài</td>
 </tr>
 <tr>
 <td>0x22 / 0x2E</td>
-<td>Đọc / ghi DID</td>
+<td>Đọc / ghi DID (Data Identifier)</td>
 <td></td>
 <td>0x22</td>
 <td>Điều kiện chưa đúng</td>
@@ -1037,7 +1037,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>OBD-II (SAE J1979)</strong> trên CAN 500 kbit/s: hỏi chung ID 0x7DF, ECU trả lời 0x7E8–0x7EF. Ví dụ mode 01 PID 0x0C (vòng tua) = (256A + B)/4 rpm; PID 0x0D (tốc độ) = A km/h.</p>
+<p><strong>OBD-II (On-Board Diagnostics, 2nd generation, SAE J1979)</strong> trên CAN 500 kbit/s: hỏi chung ID 0x7DF, ECU trả lời 0x7E8–0x7EF. Ví dụ mode 01 PID 0x0C (vòng tua) = (256A + B)/4 rpm; PID 0x0D (tốc độ) = A km/h.</p>
 <p><strong>SAE J1939</strong> (xe tải, máy công trình, nông nghiệp; 250 hoặc 500 kbit/s) dùng ID 29 bit:</p>
 <table>
 <thead>
@@ -1055,16 +1055,16 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Trường</td>
 <td>Ưu tiên</td>
-<td>EDP (dự trữ)</td>
-<td>DP</td>
-<td>PF</td>
-<td>PS</td>
+<td>EDP (Extended Data Page) (dự trữ)</td>
+<td>DP (Data Page)</td>
+<td>PF (PDU Format)</td>
+<td>PS (PDU Specific)</td>
 <td>Địa chỉ nguồn</td>
 </tr>
 </tbody>
 </table>
-<p>PGN = EDP, DP, PF, PS (PS chỉ thuộc PGN khi PF ≥ 240; khi PF &lt; 240, PS là địa chỉ đích). <strong>Ví dụ:</strong> ID 0x0CF00400 = ưu tiên 3, PGN 0xF004 (EEC1), nguồn 0x00; tốc độ động cơ ở byte 4–5, 0,125 rpm mỗi bit. Thông điệp dài tới 1785 byte qua giao thức truyền tải BAM/CMDT; địa chỉ nút được thương lượng bằng address claim.</p>
-<p><strong>CANopen (CiA 301)</strong>: COB-ID 11 bit = mã chức năng 4 bit + node ID 7 bit (1–127):</p>
+<p>PGN (Parameter Group Number) = EDP, DP, PF, PS (PS chỉ thuộc PGN khi PF ≥ 240; khi PF &lt; 240, PS là địa chỉ đích). <strong>Ví dụ:</strong> ID 0x0CF00400 = ưu tiên 3, PGN 0xF004 EEC1 (Electronic Engine Controller 1), nguồn 0x00; tốc độ động cơ ở byte 4–5, 0,125 rpm mỗi bit. Thông điệp dài tới 1785 byte qua giao thức truyền tải BAM/CMDT (Broadcast Announce Message / Connection Mode Data Transfer); địa chỉ nút được thương lượng bằng address claim.</p>
+<p><strong>CANopen (CiA 301)</strong>: COB-ID (Communication Object Identifier) 11 bit = mã chức năng 4 bit + node ID 7 bit (1–127):</p>
 <table>
 <thead>
 <tr>
@@ -1077,21 +1077,21 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>NMT</td>
+<td>NMT (Network Management)</td>
 <td>0x000</td>
 <td></td>
-<td>TPDO1 / RPDO1</td>
+<td>TPDO1 (Transmit Process Data Object 1) / RPDO1 (Receive Process Data Object 1)</td>
 <td>0x180 / 0x200 + ID</td>
 </tr>
 <tr>
-<td>SYNC</td>
+<td>SYNC (Synchronization object)</td>
 <td>0x080</td>
 <td></td>
 <td>TPDO2 / RPDO2</td>
 <td>0x280 / 0x300 + ID</td>
 </tr>
 <tr>
-<td>EMCY</td>
+<td>EMCY (Emergency)</td>
 <td>0x080 + ID</td>
 <td></td>
 <td>TPDO3–4 / RPDO3–4</td>
@@ -1101,7 +1101,7 @@ math[display="block"] { margin: .7em 0; }
 <td>TIME</td>
 <td>0x100</td>
 <td></td>
-<td>SDO (server → client / client → server)</td>
+<td>SDO (Service Data Object) (server → client / client → server)</td>
 <td>0x580 / 0x600 + ID</td>
 </tr>
 <tr>
@@ -1115,7 +1115,7 @@ math[display="block"] { margin: .7em 0; }
 </table>
 <ul>
 <li><strong>Từ điển đối tượng</strong> (index 16 bit + subindex 8 bit) chứa mọi tham số: 0x1017 chu kỳ heartbeat, 0x1400/0x1600 tham số và ánh xạ RPDO, 0x1800/0x1A00 cho TPDO.</li>
-<li><strong>PDO</strong> chở dữ liệu thời gian thực, không có giao thức (tới 8 byte); <strong>SDO</strong> đọc ghi từ điển kiểu hỏi–đáp (lệnh 0x40 đọc, 0x23/0x27/0x2B/0x2F ghi 4/3/2/1 byte, 0x80 hủy).</li>
+<li><strong>PDO</strong> (Process Data Object) chở dữ liệu thời gian thực, không có giao thức (tới 8 byte); <strong>SDO</strong> đọc ghi từ điển kiểu hỏi–đáp (lệnh 0x40 đọc, 0x23/0x27/0x2B/0x2F ghi 4/3/2/1 byte, 0x80 hủy).</li>
 <li><strong>NMT:</strong> Initialisation → Pre-operational → Operational ↔ Stopped. Lệnh <code>000# 01 nn</code> khởi động nút nn; heartbeat byte 0x05 = Operational, 0x7F = Pre-operational.</li>
 <li><strong>CiA 402</strong> (driver động cơ, rất phổ biến trên robot): controlword 0x6040, statusword 0x6041, chế độ 0x6060, vận tốc đặt 0x60FF, vị trí thực 0x6064.</li>
 </ul>
@@ -1160,7 +1160,7 @@ VAL_ 256 Gear 0 "P" 1 "R" 2 "N" 3 "D" ;
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Giá&#x000A0;trị&#x000A0;vật&#x000A0;lý</mtext><mo>&#x0003D;</mo><mtext>raw</mtext><mo>&#x000D7;</mo><mtext>factor</mtext><mo>&#x0002B;</mo><mtext>offset</mtext></mrow></math>
 </div>
 <p><strong>Ví dụ số.</strong> Hai byte đầu là <code>10 27</code>. Intel 16 bit từ bit 0: raw = 0x2710 = 10000 → 2500 rpm. Nếu tín hiệu thực ra là Motorola: raw = 0x1027 = 4135 → 1033,75 rpm. Giá trị trông hợp lý nhưng sai: luôn kiểm tra thứ tự byte bằng một giá trị đã biết.</p>
-<p><strong>Bit bắt đầu</strong> của Intel là bit thấp nhất (LSB) của tín hiệu; của Motorola trong DBC là bit cao nhất (MSB), đánh số theo kiểu &quot;răng cưa&quot; (bit 7 của byte 0 là bit 7, bit 0 của byte 1 là bit 8). Đây là nguồn lỗi phổ biến nhất khi viết bộ giải mã tay: dùng thư viện (cantools) thay vì tự tính.</p>
+<p><strong>Bit bắt đầu</strong> của Intel là bit thấp nhất LSB (Least Significant Bit) của tín hiệu; của Motorola trong DBC (CAN Database) là bit cao nhất MSB (Most Significant Bit), đánh số theo kiểu &quot;răng cưa&quot; (bit 7 của byte 0 là bit 7, bit 0 của byte 1 là bit 8). Đây là nguồn lỗi phổ biến nhất khi viết bộ giải mã tay: dùng thư viện (cantools) thay vì tự tính.</p>
 <h2 id="12-công-cụ-và-quy-trình-gỡ-lỗi">12. Công cụ và quy trình gỡ lỗi</h2>
 <pre><code><span class="c1"># Linux SocketCAN</span>
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">500000</span><span class="w"> </span>sample-point<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span>restart-ms<span class="w"> </span><span class="m">100</span>
@@ -1202,7 +1202,7 @@ candump<span class="w"> </span>-l<span class="w"> </span>can0<span class="w"> </
 <tr>
 <td>2. Điện áp tĩnh</td>
 <td>Vôn kế khi bật nguồn, bus rảnh</td>
-<td>Cả hai dây ≈ 2,5 V so với GND</td>
+<td>Cả hai dây ≈ 2,5 V so với GND (Ground)</td>
 </tr>
 <tr>
 <td>3. Dạng sóng</td>
@@ -1264,15 +1264,15 @@ candump<span class="w"> </span>-l<span class="w"> </span>can0<span class="w"> </
 <h2 id="13-an-toàn-chức-năng-và-bảo-mật">13. An toàn chức năng và bảo mật</h2>
 <ul>
 <li><strong>CRC của CAN chỉ bảo vệ đường truyền.</strong> Nó không phát hiện ECU phát bị treo (gửi lặp một giá trị cũ), dữ liệu sai từ phần mềm, hay khung đến từ nút giả mạo.</li>
-<li><strong>Bảo vệ đầu–cuối (E2E, AUTOSAR):</strong> thêm vào payload một <strong>bộ đếm</strong> (alive counter, thường 4 bit) và <strong>checksum</strong> (ví dụ CRC-8 SAE J1850, đa thức 0x1D) tính cả trên Data ID. Bên nhận kiểm: bộ đếm tăng đúng, CRC đúng, khung đến kịp.</li>
+<li><strong>Bảo vệ đầu–cuối (E2E (End-to-End), AUTOSAR (AUTomotive Open System ARchitecture)):</strong> thêm vào payload một <strong>bộ đếm</strong> (alive counter, thường 4 bit) và <strong>checksum</strong> (ví dụ CRC-8 SAE J1850, đa thức 0x1D) tính cả trên Data ID. Bên nhận kiểm: bộ đếm tăng đúng, CRC đúng, khung đến kịp.</li>
 <li><strong>Giám sát timeout:</strong> mỗi khung chu kỳ có hạn chót, thường 2–5 lần chu kỳ; quá hạn thì vào trạng thái an toàn (dừng động cơ). Mất heartbeat là sự kiện an toàn, không chỉ là log.</li>
-<li><strong>Không có xác thực.</strong> Ai cắm vào bus cũng gửi được mọi ID. Biện pháp: tách bus theo miền và đặt gateway có bộ lọc; AUTOSAR <strong>SecOC</strong> (MAC rút gọn + bộ đếm độ tươi); CAN XL có <strong>CANsec</strong>. Chẩn đoán phải khóa bằng security access và không dùng thuật toán seed/key tự chế.</li>
+<li><strong>Không có xác thực.</strong> Ai cắm vào bus cũng gửi được mọi ID. Biện pháp: tách bus theo miền và đặt gateway có bộ lọc; AUTOSAR <strong>SecOC</strong> (Secure Onboard Communication) (MAC (Message Authentication Code) rút gọn + bộ đếm độ tươi); CAN XL có <strong>CANsec</strong>. Chẩn đoán phải khóa bằng security access và không dùng thuật toán seed/key tự chế.</li>
 </ul>
 <h2 id="14-lỗi-hay-gặp">14. Lỗi hay gặp</h2>
 <ul>
 <li><strong>Thử một board mà không bật loopback.</strong> Không có ACK, khung phát lại vô tận.</li>
 <li><strong>Gắn đầu cuối ở mọi nút, hoặc không gắn ở đâu.</strong> Đo 60 Ω trước khi nghi phần mềm.</li>
-<li><strong>Dùng HSI làm clock cho CAN.</strong> Lỗi chỉ xuất hiện khi nóng lên hoặc khi thêm nút.</li>
+<li><strong>Dùng HSI (High-Speed Internal oscillator) làm clock cho CAN.</strong> Lỗi chỉ xuất hiện khi nóng lên hoặc khi thêm nút.</li>
 <li><strong>Để mặc định FDCAN nhận mọi khung.</strong> FIFO 3 phần tử tràn ngay khi bus đông.</li>
 <li><strong>TX kiểu FIFO cho khung có ưu tiên khác nhau.</strong> Khung khẩn của chính nút bị kẹt sau khung không khẩn.</li>
 <li><strong>Coi ACK là xác nhận của nút đích.</strong> Dùng phản hồi ở tầng ứng dụng và timeout.</li>

@@ -2,6 +2,8 @@
 
 19 bản tóm tắt để tra cứu nhanh: công thức, hình minh họa, ví dụ số, lỗi hay gặp và nguồn tài liệu. Chúng không thay cho bài học trong từng giáo trình.
 
+Mỗi từ viết tắt được viết đầy đủ tiếng Anh một lần ở lần dùng đầu tiên trong từng cheatsheet, dạng *ABC (Full Name)*. Tra nhanh theo lĩnh vực ở [Thuật ngữ viết tắt](thuat-ngu-viet-tat.md) ([HTML](export/thuat-ngu-viet-tat.html), [PDF](export/thuat-ngu-viet-tat.pdf)).
+
 | # | Môn | Nội dung chính | HTML | PDF |
 |---|---|---|---|---|
 | 01 | [Đại số tuyến tính](01-dai-so-tuyen-tinh.md) | Hạng, QR, trị riêng, SPD, SVD, PCA, bình phương tối thiểu, Schur, số điều kiện | [HTML](export/01-dai-so-tuyen-tinh.html) | [PDF](export/01-dai-so-tuyen-tinh.pdf) |

@@ -10,7 +10,7 @@
 
 | Nội dung | Ghi nhớ |
 |---|---|
-| BPE | Bắt đầu từ byte, lặp lại việc gộp cặp xuất hiện nhiều nhất thành token mới |
+| BPE (Byte-Pair Encoding) | Bắt đầu từ byte, lặp lại việc gộp cặp xuất hiện nhiều nhất thành token mới |
 | Tiếng Anh | Khoảng 4 ký tự hoặc 0,75 từ mỗi token |
 | Tiếng Việt, mã nguồn, số | Thường tốn nhiều token hơn cho cùng nội dung; đo bằng đúng tokenizer của mô hình |
 | Chi phí một lời gọi | $n_{in} \cdot p_{in} + n_{out} \cdot p_{out}$; giá token ra thường gấp vài lần token vào |
@@ -22,16 +22,16 @@ Token là đơn vị của mọi thứ: giá, độ trễ, giới hạn ngữ c�
 
 | Đại lượng | Công thức xấp xỉ |
 |---|---|
-| Tham số mỗi tầng (FFN rộng 4d) | $\approx 12d^2$: attention $4d^2$, FFN $8d^2$ |
+| Tham số mỗi tầng (FFN (Feed-Forward Network) rộng 4d) | $\approx 12d^2$: attention $4d^2$, FFN $8d^2$ |
 | Tổng tham số | $N \approx 12Ld^2 + Vd$ |
-| FLOP suy luận | $\approx 2N$ cho mỗi token |
+| FLOP (Floating-Point Operation) suy luận | $\approx 2N$ cho mỗi token |
 | FLOP huấn luyện | $\approx 6ND$ với $D$ token huấn luyện |
-| Bộ nhớ trọng số | $N \times$ byte mỗi số: 8B ở fp16 là 16 GB, ở int4 khoảng 4–5 GB |
-| KV cache | $2 \cdot L \cdot n_{kv} \cdot d_{head} \cdot T \cdot B \cdot$ byte |
+| Bộ nhớ trọng số | $N \times$ byte mỗi số: 8B ở fp16 là 16 GB (gigabyte), ở int4 khoảng 4–5 GB |
+| KV (Key–Value) cache | $2 \cdot L \cdot n_{kv} \cdot d_{head} \cdot T \cdot B \cdot$ byte |
 
 ![Bộ nhớ KV cache tăng tuyến tính theo độ dài ngữ cảnh](images/llm-kvcache.svg)
 
-*Mô hình 8B: 32 tầng, 8 đầu KV, d_head = 128, fp16. Mỗi token tốn 128 KiB; 8192 token là 1 GiB cho mỗi chuỗi.*
+*Mô hình 8B: 32 tầng, 8 đầu KV, d_head = 128, fp16. Mỗi token tốn 128 KiB (kibibyte); 8192 token là 1 GiB (gibibyte) cho mỗi chuỗi.*
 
 **Prefill và decode.** Prefill xử lý cả prompt song song, bị giới hạn bởi khả năng tính toán. Decode sinh từng token, mỗi bước phải đọc lại toàn bộ trọng số và KV cache, nên bị giới hạn bởi băng thông bộ nhớ:
 
@@ -39,12 +39,12 @@ $$
 \text{token/s (batch 1)} \lesssim \frac{\text{băng thông bộ nhớ}}{\text{byte trọng số} + \text{byte KV cache}}
 $$
 
-**Ví dụ số.** 16 GB trọng số trên GPU 1 TB/s: tối đa khoảng 60 token/s cho một chuỗi. Batch lớn hơn dùng chung một lần đọc trọng số, nên tổng thông lượng tăng gần tuyến tính cho tới khi chạm giới hạn tính toán hoặc bộ nhớ KV.
+**Ví dụ số.** 16 GB trọng số trên GPU (Graphics Processing Unit) 1 TB (terabyte)/s: tối đa khoảng 60 token/s cho một chuỗi. Batch lớn hơn dùng chung một lần đọc trọng số, nên tổng thông lượng tăng gần tuyến tính cho tới khi chạm giới hạn tính toán hoặc bộ nhớ KV.
 
 | Chỉ số độ trễ | Định nghĩa |
 |---|---|
-| TTFT | Thời gian tới token đầu tiên: hàng đợi + prefill |
-| TPOT | Thời gian mỗi token ra trong pha decode |
+| TTFT (Time To First Token) | Thời gian tới token đầu tiên: hàng đợi + prefill |
+| TPOT (Time Per Output Token) | Thời gian mỗi token ra trong pha decode |
 | Tổng | $\mathrm{TTFT} + (n_{out} - 1) \cdot \mathrm{TPOT}$ |
 
 ## 3. Sinh token và độ bất định
@@ -64,7 +64,7 @@ $$
 | Top-p (nucleus) | Giữ tập nhỏ nhất có tổng xác suất $\ge p$ | Văn bản tự nhiên, thường p = 0,9–0,95 |
 | Phạt lặp | Giảm logit của token đã xuất hiện | Tránh vòng lặp |
 
-- **Perplexity:** $\mathrm{PPL} = \exp\left(-\frac{1}{T}\sum_t \log p(x_t \mid x_{<t})\right)$. NLL trung bình 2,0 nat cho PPL ≈ 7,4: mô hình "phân vân" như giữa khoảng 7 lựa chọn đều nhau. Chỉ so sánh được khi dùng cùng tokenizer.
+- **Perplexity:** $\mathrm{PPL} = \exp\left(-\frac{1}{T}\sum_t \log p(x_t \mid x_{<t})\right)$. NLL (Negative Log-Likelihood) trung bình 2,0 nat cho PPL (Perplexity) ≈ 7,4: mô hình "phân vân" như giữa khoảng 7 lựa chọn đều nhau. Chỉ so sánh được khi dùng cùng tokenizer.
 - **$\tau = 0$ vẫn chưa chắc tất định:** thứ tự cộng dấu phẩy động thay đổi theo batch và phần cứng. Cần tái lập thì ghi lại cả phiên bản mô hình, prompt và tham số; kiểm thử bằng tiêu chí, không bằng so khớp chuỗi.
 
 ## 4. Embedding và tìm kiếm vector
@@ -78,8 +78,8 @@ $$
 | Chỉ mục | Tìm kiếm | Khi nào |
 |---|---|---|
 | Flat (vét cạn) | $O(Nd)$, chính xác | Dưới khoảng 10⁵ vector, hoặc làm chuẩn để đo recall |
-| HNSW | Đồ thị nhiều tầng, gần $O(\log N)$ | Mặc định phổ biến; tốn thêm RAM cho cạnh |
-| IVF (+PQ) | Gom cụm, chỉ quét vài cụm; PQ nén vector | Rất nhiều vector, RAM hạn chế |
+| HNSW (Hierarchical Navigable Small World) | Đồ thị nhiều tầng, gần $O(\log N)$ | Mặc định phổ biến; tốn thêm RAM (Random-Access Memory) cho cạnh |
+| IVF (Inverted File index) (+PQ (Product Quantization)) | Gom cụm, chỉ quét vài cụm; PQ nén vector | Rất nhiều vector, RAM hạn chế |
 
 **Ví dụ số.** 1 triệu đoạn văn, d = 1024, float32: 1 triệu × 1024 × 4 byte ≈ 4,1 GB chưa kể chỉ mục. Lượng tử hóa int8 còn khoảng 1 GB.
 
@@ -89,7 +89,7 @@ $$
 
 ![Luồng RAG: truy hồi lai, gộp, xếp hạng lại, sinh câu trả lời](images/llm-rag.svg)
 
-**BM25** cho từ khóa, mã định danh, tên riêng:
+**BM25** (Best Matching 25) cho từ khóa, mã định danh, tên riêng:
 
 $$
 \mathrm{BM25}(q, D) = \sum_{t \in q} \mathrm{IDF}(t)\,\frac{f(t, D)\,(k_1 + 1)}{f(t, D) + k_1\left(1 - b + b\,\dfrac{\lvert D\rvert}{\mathrm{avgdl}}\right)}
@@ -97,7 +97,7 @@ $$
 
 với $\mathrm{IDF}(t) = \ln\left(\dfrac{N - n_t + 0{,}5}{n_t + 0{,}5} + 1\right)$, thường $k_1 \in [1{,}2;\ 2]$, $b = 0{,}75$. $f$ là số lần từ xuất hiện trong tài liệu; $k_1$ làm bão hòa tần suất; $b$ phạt tài liệu dài.
 
-**RRF** gộp nhiều danh sách chỉ dựa vào thứ hạng, không cần chuẩn hóa điểm:
+**RRF** (Reciprocal Rank Fusion) gộp nhiều danh sách chỉ dựa vào thứ hạng, không cần chuẩn hóa điểm:
 
 $$
 \mathrm{RRF}(d) = \sum_{r \in \text{các bộ truy hồi}} \frac{1}{k + \mathrm{rank}_r(d)}, \qquad k = 60
@@ -118,14 +118,14 @@ $$
 |---|---|---|
 | Recall@k | Số tài liệu liên quan trong top k / tổng số liên quan | Có lấy đủ bằng chứng không |
 | Precision@k | Số liên quan trong top k / k | Ngữ cảnh có bị nhiễu không |
-| MRR | Trung bình $1/\mathrm{rank}$ của kết quả đúng đầu tiên | Kết quả đúng có đứng đầu không |
+| MRR (Mean Reciprocal Rank) | Trung bình $1/\mathrm{rank}$ của kết quả đúng đầu tiên | Kết quả đúng có đứng đầu không |
 | nDCG@k | $\mathrm{DCG}/\mathrm{IDCG}$, $\mathrm{DCG} = \sum_i \dfrac{rel_i}{\log_2(i + 1)}$ | Thứ tự, có mức độ liên quan |
 | Faithfulness | Tỉ lệ khẳng định trong câu trả lời được ngữ cảnh hỗ trợ | Bịa thêm (hallucination) |
 | Answer relevance | Câu trả lời có đáp đúng câu hỏi không | Lạc đề, trả lời né |
 
 **Cỡ mẫu.** Khoảng tin cậy 95% cho một tỉ lệ: $\pm 1{,}96\sqrt{p(1-p)/n}$. 100 câu hỏi với độ chính xác 80% cho ±7,8 điểm phần trăm, nên chênh 3 điểm giữa hai cấu hình chưa nói lên gì. Cần ±5% ở p = 0,5 thì phải khoảng 385 câu. So sánh hai cấu hình trên **cùng** bộ câu hỏi (cặp) thì cần ít mẫu hơn.
 
-**Giám khảo LLM.** Hiệu chuẩn với nhãn người trên một tập nhỏ trước khi tin; đổi thứ tự hai đáp án khi so cặp để khử thiên vị vị trí; chấm theo thang rõ ràng thay vì "tốt/xấu".
+**Giám khảo LLM (Large Language Model).** Hiệu chuẩn với nhãn người trên một tập nhỏ trước khi tin; đổi thứ tự hai đáp án khi so cặp để khử thiên vị vị trí; chấm theo thang rõ ràng thay vì "tốt/xấu".
 
 ## 7. Lỗi hay gặp
 

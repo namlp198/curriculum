@@ -8,34 +8,34 @@
 
 ## 1. CANopen là gì
 
-CAN chỉ định nghĩa khung, phân xử và lỗi. **CANopen** (CiA 301) thêm phần còn thiếu: ý nghĩa của ID, từ điển đối tượng để cấu hình thiết bị, dữ liệu thời gian thực có cấu hình (PDO), trạng thái mạng (NMT, heartbeat), báo lỗi (EMCY), và file mô tả thiết bị (EDS).
+CAN (Controller Area Network) chỉ định nghĩa khung, phân xử và lỗi. **CANopen** (CiA (CAN in Automation) 301) thêm phần còn thiếu: ý nghĩa của ID (Identifier), từ điển đối tượng để cấu hình thiết bị, dữ liệu thời gian thực có cấu hình PDO (Process Data Object), trạng thái mạng (NMT (Network Management), heartbeat), báo lỗi EMCY (Emergency), và file mô tả thiết bị EDS (Electronic Data Sheet).
 
-| | CAN thô | CANopen | J1939 | UDS/ISO-TP |
+| | CAN thô | CANopen | J1939 | UDS (Unified Diagnostic Services)/ISO-TP (ISO Transport Protocol) |
 |---|---|---|---|---|
-| ID nghĩa là | Tự quy ước | Chức năng + node-ID (11 bit) | PGN + địa chỉ (29 bit) | Địa chỉ chẩn đoán |
-| Cấu hình thiết bị | Tự làm | OD + SDO | PGN cấu hình riêng | DID, routine |
+| ID nghĩa là | Tự quy ước | Chức năng + node-ID (11 bit) | PGN (Parameter Group Number) + địa chỉ (29 bit) | Địa chỉ chẩn đoán |
+| Cấu hình thiết bị | Tự làm | OD (Object Dictionary) + SDO (Service Data Object) | PGN cấu hình riêng | DID (Data Identifier), routine |
 | Dữ liệu chu kỳ | Tự đóng gói | PDO cấu hình được | PGN chu kỳ | Không |
 | Thay thiết bị hãng khác | Không | Có (device profile) | Có (xe tải, máy công trình) | Không |
-| Hợp với | 2 MCU trên một bo | Máy công nghiệp, robot, servo | Xe tải, nông nghiệp | Chẩn đoán xe |
+| Hợp với | 2 MCU (Microcontroller Unit) trên một bo | Máy công nghiệp, robot, servo | Xe tải, nông nghiệp | Chẩn đoán xe |
 
-**Nên dùng** khi có nhiều nút của nhiều hãng, cần công cụ cấu hình sẵn, cần thời gian xác định trên bus dài. **Không nên** khi chỉ có vài tín hiệu cố định giữa hai MCU: chi phí là OD, stack, RAM và cấu hình.
+**Nên dùng** khi có nhiều nút của nhiều hãng, cần công cụ cấu hình sẵn, cần thời gian xác định trên bus dài. **Không nên** khi chỉ có vài tín hiệu cố định giữa hai MCU: chi phí là OD, stack, RAM (Random-Access Memory) và cấu hình.
 
 ## 2. COB-ID định sẵn
 
-COB-ID 11 bit = mã chức năng (4 bit cao) + node-ID (7 bit, 1–127). ID nhỏ thì ưu tiên cao.
+COB-ID (Communication Object Identifier) 11 bit = mã chức năng (4 bit cao) + node-ID (7 bit, 1–127). ID nhỏ thì ưu tiên cao.
 
 | Đối tượng | COB-ID | Đối tượng | COB-ID |
 |---|---|---|---|
-| NMT | `0x000` | RPDO1 / TPDO1 | `0x200` / `0x180` + ID |
-| SYNC | `0x080` | RPDO2 / TPDO2 | `0x300` / `0x280` + ID |
+| NMT | `0x000` | RPDO1 (Receive Process Data Object 1) / TPDO1 (Transmit Process Data Object 1) | `0x200` / `0x180` + ID |
+| SYNC (Synchronization object) | `0x080` | RPDO2 / TPDO2 | `0x300` / `0x280` + ID |
 | EMCY | `0x080` + ID | RPDO3 / TPDO3 | `0x400` / `0x380` + ID |
 | TIME | `0x100` | RPDO4 / TPDO4 | `0x500` / `0x480` + ID |
 | SDO server → client | `0x580` + ID | Heartbeat, boot-up | `0x700` + ID |
-| SDO client → server | `0x600` + ID | LSS master → slave / slave → master | `0x7E5` / `0x7E4` |
+| SDO client → server | `0x600` + ID | LSS (Layer Setting Services) master → slave / slave → master | `0x7E5` / `0x7E4` |
 
 - **Tên PDO theo góc nhìn của thiết bị:** TPDO là nút *phát*, RPDO là nút *nhận*.
 - SDO và heartbeat có ID lớn nên ưu tiên **thấp hơn** PDO: truyền dữ liệu lớn bằng SDO làm chậm chính nó chứ không chặn điều khiển.
-- Mỗi nút một node-ID. Hai nút cùng ID phát cùng COB-ID, gây lỗi bit/CRC hàng loạt thay vì thua phân xử bình thường.
+- Mỗi nút một node-ID. Hai nút cùng ID phát cùng COB-ID, gây lỗi bit/CRC (Cyclic Redundancy Check) hàng loạt thay vì thua phân xử bình thường.
 
 **Ví dụ.** TPDO2 của node `0x25`: `0x280 + 0x25 = 0x2A5`. Heartbeat node 5: `0x705`.
 
@@ -66,7 +66,7 @@ Mọi thứ nút cho ngoài thấy nằm trong OD: **index** 16 bit, **subindex*
 | `0x1800+` / `0x1A00+` | TPDO communication / mapping | |
 | `0x1F50`–`0x1F57` | Chương trình (CiA 302-3) | Mục 10 |
 
-**EDS** mô tả OD của một *loại* thiết bị (tệp INI); **DCF** là EDS đã điền giá trị cho một nút cụ thể. Sinh code OD từ EDS (hoặc cả hai từ một nguồn) để firmware và tài liệu không lệch nhau.
+**EDS** mô tả OD của một *loại* thiết bị (tệp INI); **DCF** (Device Configuration File) là EDS đã điền giá trị cho một nút cụ thể. Sinh code OD từ EDS (hoặc cả hai từ một nguồn) để firmware và tài liệu không lệch nhau.
 
 ## 4. NMT, boot-up và heartbeat
 
@@ -75,7 +75,7 @@ Mọi thứ nút cho ngoài thấy nằm trong OD: **index** 16 bit, **subindex*
 - Khung NMT: `000# <lệnh> <node-ID>`; node-ID `0` là quảng bá. Lệnh: `01` Start, `02` Stop, `80` Pre-operational, `81` Reset node, `82` Reset communication.
 - **PDO chỉ chạy ở Operational**; SDO chạy ở Pre-operational và Operational; Stopped chỉ còn NMT và heartbeat.
 - **Heartbeat** `0x700 + ID`, 1 byte: `0x04` Stopped, `0x05` Operational, `0x7F` Pre-operational. Byte `0x00` chỉ là khung **boot-up** một lần khi khởi động.
-- **Consumer** đặt timeout ở `0x1016`; quá hạn thì báo lỗi (EMCY `0x8130`) và chuyển sang xử lý an toàn. Không dùng node guarding (RTR) cho thiết kế mới.
+- **Consumer** đặt timeout ở `0x1016`; quá hạn thì báo lỗi (EMCY `0x8130`) và chuyển sang xử lý an toàn. Không dùng node guarding RTR (Remote Transmission Request) cho thiết kế mới.
 - **Trình tự khởi động thường gặp:** boot-up → master đọc `0x1000`/`0x1018` → cấu hình bằng SDO → NMT Start → PDO chạy.
 
 ## 5. SDO: đọc ghi OD
@@ -94,13 +94,13 @@ Byte 0 là lệnh, byte 1–2 index (little-endian), byte 3 subindex, byte 4–7
 |---|---|---|---|
 | Expedited | ≤ 4 byte | 2 | |
 | Segmented | Dài hơn | Khởi đầu (`21`), rồi mỗi đoạn 7 byte, toggle bit đổi mỗi đoạn, mỗi đoạn có xác nhận (`20`/`30`) | ≈ 15,8 kB/s |
-| Block | Khối lớn, firmware | Một ACK cho cả block | ≈ 31,3 kB/s |
+| Block | Khối lớn, firmware | Một ACK (Acknowledge) cho cả block | ≈ 31,3 kB/s |
 
 ![SDO block download](images/canopen-sdo-block.svg)
 
 - **Block:** khởi đầu `C6` (có CRC, có kích thước); server đáp `A4` kèm `blksize` (1–127). Đoạn: byte 0 = `seqno` (bit 7 = đoạn cuối) + 7 byte dữ liệu. ACK `A2 ackseq blksize`. Kết thúc `C1 | n<<2` (n = số byte đệm của đoạn cuối) + CRC-16; đáp `A1`.
 - **CRC-16 của block:** poly `0x1021`, giá trị đầu 0, không đảo bit (XMODEM); `crc("123456789") = 0x31C3`.
-- **Chọn `blksize`:** RAM bằng `blksize × 7` byte. Khi bus sạch càng lớn càng nhanh; khi mất đoạn, mất cả phần còn lại của block. Mô phỏng 64 KiB ở 500 kbit/s, rơi 5% đoạn: `blksize` 127 mất 14,0 s, 32 mất 4,6 s, 16 mất 3,3 s (sạch: 2,1 s).
+- **Chọn `blksize`:** RAM bằng `blksize × 7` byte. Khi bus sạch càng lớn càng nhanh; khi mất đoạn, mất cả phần còn lại của block. Mô phỏng 64 KiB (kibibyte) ở 500 kbit/s, rơi 5% đoạn: `blksize` 127 mất 14,0 s, 32 mất 4,6 s, 16 mất 3,3 s (sạch: 2,1 s).
 - Server phải **luôn trả abort đúng mã**, không im lặng, và không để một lệnh sai làm hỏng trạng thái SDO.
 
 | Mã abort | Nghĩa | Mã abort | Nghĩa |
@@ -110,7 +110,7 @@ Byte 0 là lệnh, byte 1–2 index (little-endian), byte 3 subindex, byte 4–7
 | `0x05040001` | Lệnh không hợp lệ | `0x06070010` | Sai kiểu hoặc độ dài |
 | `0x05040002` / `03` | Sai blksize / seqno | `0x06090011` | Không có subindex |
 | `0x05040004` | Sai CRC | `0x06090030` | Giá trị ngoài dải |
-| `0x06010001` / `02` | Đọc WO / ghi RO | `0x08000022` | Sai trạng thái thiết bị |
+| `0x06010001` / `02` | Đọc WO (Write-Only) / ghi RO (Read-Only) | `0x08000022` | Sai trạng thái thiết bị |
 
 ## 6. PDO: dữ liệu thời gian thực
 
@@ -144,7 +144,7 @@ Khung `n` byte ≈ `47 + 8n` bit (danh định); 8 byte = 111 bit, xấu nhất 
 | SYNC 2 ms | 91% | 182% |
 | SYNC 5 ms | **36,5%** | 73% |
 
-Heartbeat 100 ms của 8 nút chỉ `8 × 55 bit / 0,1 s = 4,4 kbit/s` (0,44% ở 1 Mbit/s). Chữa khi quá tải, theo thứ tự: giảm payload, chia bus, tăng chu kỳ, gửi theo sự kiện, CAN FD. Mục tiêu thiết kế < 50% (tính cả bit-stuffing xấu nhất khi kiểm hạn chót).
+Heartbeat 100 ms của 8 nút chỉ `8 × 55 bit / 0,1 s = 4,4 kbit/s` (0,44% ở 1 Mbit/s). Chữa khi quá tải, theo thứ tự: giảm payload, chia bus, tăng chu kỳ, gửi theo sự kiện, CAN FD (CAN with Flexible Data-rate). Mục tiêu thiết kế < 50% (tính cả bit-stuffing xấu nhất khi kiểm hạn chót).
 
 ## 7. SYNC, EMCY, TIME
 
@@ -161,11 +161,11 @@ Heartbeat 100 ms của 8 nút chỉ `8 × 55 bit / 0,1 s = 4,4 kbit/s` (0,44% �
 
 ## 8. Node-ID và LSS
 
-Node-ID đặt bằng DIP switch, chân cấu hình, flash, hoặc **LSS** (CiA 305): nút chưa cấu hình có node-ID `255` chờ master gán qua `0x7E5` (đáp `0x7E4`); chọn nút bằng bộ bốn `0x1018` hoặc **Fast Scan** khi chưa biết nút nào có mặt. Lắp thêm nút cùng loại không cần DIP switch.
+Node-ID đặt bằng DIP (Dual In-line Package) switch, chân cấu hình, flash, hoặc **LSS** (CiA 305): nút chưa cấu hình có node-ID `255` chờ master gán qua `0x7E5` (đáp `0x7E4`); chọn nút bằng bộ bốn `0x1018` hoặc **Fast Scan** khi chưa biết nút nào có mặt. Lắp thêm nút cùng loại không cần DIP switch.
 
 ## 9. Device profile: CiA 402 tối thiểu
 
-Driver, servo, biến tần. Đối tượng chính: controlword `0x6040`, statusword `0x6041`, chế độ `0x6060`, vận tốc đặt `0x60FF`, vị trí thực `0x6064`. Chế độ: 1 profile position, 3 profile velocity, 6 homing, 8 CSP, 9 CSV, 10 CST.
+Driver, servo, biến tần. Đối tượng chính: controlword `0x6040`, statusword `0x6041`, chế độ `0x6060`, vận tốc đặt `0x60FF`, vị trí thực `0x6064`. Chế độ: 1 profile position, 3 profile velocity, 6 homing, 8 CSP (Cyclic Synchronous Position), 9 CSV (Cyclic Synchronous Velocity), 10 CST (Cyclic Synchronous Torque).
 
 | Muốn | Controlword | Trạng thái đạt được (statusword & `0x6F`) |
 |---|---|---|
@@ -196,7 +196,7 @@ Thời gian ở 500 kbit/s, chưa tính xóa/ghi: 64 KiB mất 4,16 s (segmented
 |---|---|
 | Soạn OD, sinh EDS và code | CANopenEditor, công cụ của hãng stack |
 | Stack | CANopenNode (C, có cổng STM32) hoặc thương mại |
-| Master trên PC | `python-canopen`: `canopen.Network()`, `network.add_node(id, eds)`, `node.sdo[...]`, `node.sdo.open(index, sub, "wb", size=n, block_transfer=True)` |
+| Master trên PC (Personal Computer) | `python-canopen`: `canopen.Network()`, `network.add_node(id, eds)`, `node.sdo[...]`, `node.sdo.open(index, sub, "wb", size=n, block_transfer=True)` |
 | Bắt khung | `candump`, `cansend` (SocketCAN); `python-can` có bus `virtual` không cần phần cứng |
 | Đo | Analyzer giải mã CAN, oscilloscope vi sai, ohm kế (60 Ω khi tắt nguồn) |
 
@@ -218,7 +218,7 @@ Tên tham số có thể đổi giữa các bản `python-canopen`; đối chi�
 - **Cấu hình PDO khi PDO còn hợp lệ.** Khung gửi ra với mapping nửa cũ nửa mới; tắt PDO (bit 31) trước khi đổi.
 - **Không tính tải bus.** 8 trục 1 kHz với PDO 8 byte hai chiều không vừa 1 Mbit/s (182%).
 - **Timeout SDO ngắn cho lệnh xóa flash.** Lệnh `0x1F51:1 = 3` mất vài giây; timeout theo từng loại lệnh.
-- **Xử lý SDO trong ISR, hoặc giữ khóa OD khi ghi flash.** ISR chỉ nhận khung; không khóa OD trong lúc chặn CPU.
+- **Xử lý SDO trong ISR (Interrupt Service Routine), hoặc giữ khóa OD khi ghi flash.** ISR chỉ nhận khung; không khóa OD trong lúc chặn CPU (Central Processing Unit).
 - **Quên NMT Start.** Nút ở Pre-operational im lặng về PDO dù cấu hình đúng.
 - **Không có hành động khi mất heartbeat.** Đầu ra giữ giá trị cuối; xác định trước và thử bằng cách rút cáp.
 - **Ghi `0x1F50` khi ứng dụng đang chạy.** Chỉ chấp nhận ở bootloader; trả `0x08000022` ở chế độ khác.

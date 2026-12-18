@@ -10,12 +10,12 @@
 
 | Nội dung | Ghi nhớ |
 |---|---|
-| Xám từ màu (BT.601, OpenCV dùng) | $Y = 0{,}299R + 0{,}587G + 0{,}114B$ |
-| Xám từ màu (BT.709, HDTV, sRGB) | $Y = 0{,}2126R + 0{,}7152G + 0{,}0722B$ |
-| Thứ tự kênh | OpenCV đọc ảnh theo **BGR**; Matplotlib, PIL, PyTorch theo RGB |
-| HSV | Tách màu (H) khỏi độ sáng (V); OpenCV 8 bit để H trong 0–179 |
+| Xám từ màu (BT.601, OpenCV (Open Source Computer Vision Library) dùng) | $Y = 0{,}299R + 0{,}587G + 0{,}114B$ |
+| Xám từ màu (BT.709, HDTV (High-Definition Television), sRGB) | $Y = 0{,}2126R + 0{,}7152G + 0{,}0722B$ |
+| Thứ tự kênh | OpenCV đọc ảnh theo **BGR** (Blue-Green-Red); Matplotlib, PIL (Python Imaging Library), PyTorch theo RGB (Red-Green-Blue) |
+| HSV (Hue–Saturation–Value) | Tách màu (H) khỏi độ sáng (V); OpenCV 8 bit để H trong 0–179 |
 | sRGB | Mã hóa gamma ≈ 2,2; trộn, làm mờ, đổi kích thước đúng nhất trong không gian tuyến tính |
-| Dung lượng | 1920 × 1080 × 3 byte ≈ 6,2 MB mỗi khung; 30 fps là 187 MB/s chưa nén |
+| Dung lượng | 1920 × 1080 × 3 byte ≈ 6,2 MB (megabyte) mỗi khung; 30 fps là 187 MB/s chưa nén |
 
 ## 2. Phép toán điểm và phân ngưỡng
 
@@ -24,7 +24,7 @@
 | Kéo giãn tương phản | $s = (r - r_{min}) \dfrac{L - 1}{r_{max} - r_{min}}$ |
 | Gamma | $s = (L - 1)\left(\dfrac{r}{L - 1}\right)^{\gamma}$; $\gamma < 1$ làm sáng vùng tối |
 | Cân bằng histogram | $s_k = (L - 1)\,\mathrm{CDF}(r_k)$ |
-| CLAHE | Cân bằng theo từng ô, cắt histogram ở ngưỡng clip để không khuếch đại nhiễu |
+| CLAHE (Contrast Limited Adaptive Histogram Equalization) | Cân bằng theo từng ô, cắt histogram ở ngưỡng clip để không khuếch đại nhiễu |
 | Ngưỡng thích nghi | So với trung bình hoặc Gauss cục bộ trừ hằng số $C$: chịu được ánh sáng không đều |
 
 **Otsu** chọn ngưỡng $t$ cực đại hóa phương sai giữa hai lớp:
@@ -46,11 +46,11 @@ $$
 | Trung vị | Giá trị giữa của cửa sổ | Nhiễu muối tiêu; giữ cạnh |
 | Song phương (bilateral) | Trọng số theo khoảng cách ($\sigma_s$) và chênh lệch cường độ ($\sigma_r$) | Làm mịn mà giữ cạnh; chậm |
 | Sobel | $G_x = \begin{bmatrix} -1 & 0 & 1 \\ -2 & 0 & 2 \\ -1 & 0 & 1 \end{bmatrix}$, $G_y = G_x^T$ | Đạo hàm bậc nhất có làm mịn |
-| Laplace | $\begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix}$ | Đạo hàm bậc hai; rất nhạy nhiễu, thường dùng sau Gauss (LoG) |
+| Laplace | $\begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix}$ | Đạo hàm bậc hai; rất nhạy nhiễu, thường dùng sau Gauss LoG (Laplacian of Gaussian) |
 | Làm nét (unsharp mask) | $I + \alpha(I - G_\sigma * I)$ | Tăng độ nét cảm nhận |
 
 - Độ lớn gradient $\sqrt{G_x^2 + G_y^2}$, hướng $\mathrm{atan2}(G_y, G_x)$, vuông góc với cạnh.
-- DoG (hiệu hai Gauss với tỉ lệ σ khoảng 1,6) xấp xỉ LoG; đây là nền của SIFT.
+- DoG (Difference of Gaussians) (hiệu hai Gauss với tỉ lệ σ khoảng 1,6) xấp xỉ LoG; đây là nền của SIFT (Scale-Invariant Feature Transform).
 - Biên ảnh: phản xạ (`BORDER_REFLECT_101`, mặc định OpenCV) ít tạo cạnh giả hơn đệm 0.
 
 ![Đạo hàm của tín hiệu có nhiễu, trước và sau khi làm mịn Gauss](images/ip-edge.svg)
@@ -59,7 +59,7 @@ $$
 
 ## 4. Cạnh, góc và đặc trưng
 
-**Canny:** làm mịn Gauss → gradient → triệt tiêu điểm không cực đại theo hướng gradient (NMS) → ngưỡng trễ với cao : thấp khoảng 2 : 1 đến 3 : 1, giữ cạnh yếu chỉ khi nối với cạnh mạnh.
+**Canny:** làm mịn Gauss → gradient → triệt tiêu điểm không cực đại theo hướng gradient NMS (Non-Maximum Suppression) → ngưỡng trễ với cao : thấp khoảng 2 : 1 đến 3 : 1, giữ cạnh yếu chỉ khi nối với cạnh mạnh.
 
 **Harris và Shi–Tomasi.** Ma trận cấu trúc trong cửa sổ $w$:
 
@@ -76,10 +76,10 @@ $$
 | Đặc trưng | Mô tả | So khớp | Ghi chú |
 |---|---|---|---|
 | SIFT | 128 số thực, bất biến tỉ lệ và xoay | L2 | Chính xác, chậm hơn |
-| ORB | FAST + BRIEF có hướng, 256 bit | Hamming | Rất nhanh; dùng trong ORB-SLAM |
-| AKAZE | Không gian tỉ lệ phi tuyến, nhị phân | Hamming | Giữ cạnh tốt hơn |
+| ORB (Oriented FAST and Rotated BRIEF) | FAST + BRIEF (Binary Robust Independent Elementary Features) có hướng, 256 bit | Hamming | Rất nhanh; dùng trong ORB-SLAM |
+| AKAZE (Accelerated-KAZE) | Không gian tỉ lệ phi tuyến, nhị phân | Hamming | Giữ cạnh tốt hơn |
 
-- **Ratio test (Lowe):** giữ cặp khi khoảng cách tốt nhất < 0,7–0,8 lần khoảng cách tốt nhì. Sau đó lọc bằng RANSAC với mô hình hình học (homography, ma trận cơ bản).
+- **Ratio test (Lowe):** giữ cặp khi khoảng cách tốt nhất < 0,7–0,8 lần khoảng cách tốt nhì. Sau đó lọc bằng RANSAC (RANdom SAmple Consensus) với mô hình hình học (homography, ma trận cơ bản).
 - **Hough đường thẳng:** $\rho = x\cos\theta + y\sin\theta$; mỗi điểm cạnh bỏ phiếu cho một đường sin trong không gian $(\rho, \theta)$.
 
 ## 5. Hình thái học và vùng liên thông
@@ -117,20 +117,20 @@ Vùng liên thông: kề 4 hoặc kề 8 cho kết quả khác nhau ở các pix
 
 | Chỉ số | Công thức | Ghi chú |
 |---|---|---|
-| PSNR | $10\log_{10}\dfrac{\mathrm{MAX}^2}{\mathrm{MSE}}$ | 8 bit: 30 dB ứng với RMSE ≈ 8 mức xám; 40 dB ≈ 2,6 |
-| SSIM | So sánh độ sáng, tương phản, cấu trúc cục bộ; tối đa 1 | Gần cảm nhận của người hơn PSNR |
+| PSNR (Peak Signal-to-Noise Ratio) | $10\log_{10}\dfrac{\mathrm{MAX}^2}{\mathrm{MSE}}$ | 8 bit: 30 dB ứng với RMSE (Root Mean Square Error) ≈ 8 mức xám; 40 dB ≈ 2,6 |
+| SSIM (Structural Similarity Index Measure) | So sánh độ sáng, tương phản, cấu trúc cục bộ; tối đa 1 | Gần cảm nhận của người hơn PSNR |
 | Độ nét | Phương sai của ảnh Laplace | So sánh tương đối trên cùng cảnh; dùng để lấy nét tự động |
-| SNR do nhiễu photon | $\sqrt{N}$ với $N$ electron thu được | 10000 e⁻ cho SNR 100 (40 dB) |
+| SNR (Signal-to-Noise Ratio) do nhiễu photon | $\sqrt{N}$ với $N$ electron thu được | 10000 e⁻ cho SNR 100 (40 dB) |
 
 ## 8. Lỗi hay gặp
 
 - **Lẫn BGR và RGB.** Màu sai, mô hình học sâu giảm độ chính xác mà không báo lỗi.
-- **Tràn số `uint8`.** NumPy quay vòng (250 + 10 = 4), OpenCV bão hòa (255); đổi sang `int16` hoặc `float32` trước khi cộng trừ.
+- **Tràn số `uint8`.** NumPy (Numerical Python) quay vòng (250 + 10 = 4), OpenCV bão hòa (255); đổi sang `int16` hoặc `float32` trước khi cộng trừ.
 - **Nhầm (x, y) với (hàng, cột).** `img[y, x]` trong NumPy, nhưng `cv2.circle(img, (x, y), …)`.
 - **Thu nhỏ ảnh không lọc trước.** Chồng phổ tạo vân moiré và cạnh răng cưa.
 - **Lấy đạo hàm khi chưa làm mịn.** Nhiễu lấn át cạnh; dùng Sobel, Scharr hoặc đạo hàm của Gauss.
 - **Ngưỡng cố định dưới ánh sáng thay đổi.** Dùng Otsu, ngưỡng thích nghi, hoặc kiểm soát chiếu sáng (thường là cách rẻ nhất trong thị giác công nghiệp).
-- **Phân ngưỡng ảnh JPEG.** Nhiễu khối 8 × 8 tạo đường biên giả; lấy ảnh không nén khi cần đo chính xác.
+- **Phân ngưỡng ảnh JPEG (Joint Photographic Experts Group).** Nhiễu khối 8 × 8 tạo đường biên giả; lấy ảnh không nén khi cần đo chính xác.
 
 ## Nguồn
 

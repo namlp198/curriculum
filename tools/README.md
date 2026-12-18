@@ -29,3 +29,11 @@ npm install --prefix .venv\mermaid --ignore-scripts mermaid@11
 ```
 
 Thêm một phần tên repo để chỉ xuất repo đó (ví dụ `slam`), `cheatsheets` để chỉ xuất cheatsheets, hoặc `--no-pdf` để chỉ tạo HTML. Chạy lại sau khi sửa bài; đầu ra không tự cập nhật.
+
+## Thuật ngữ viết tắt
+
+`glossary_data.py` là danh sách từ viết tắt (tên tiếng Anh, nghĩa, lĩnh vực). `expand_abbreviations.py` chèn *ABC (Full Name)* ở lần dùng đầu tiên trong từng cheatsheet (bỏ qua code, công thức, liên kết, tiêu đề và mục Nguồn) và sinh `cheatsheets/thuat-ngu-viet-tat.md`. Chạy lại nhiều lần không chèn trùng; `--check` chỉ báo cáo.
+
+```powershell
+python tools\expand_abbreviations.py
+```

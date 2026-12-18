@@ -122,7 +122,7 @@ math[display="block"] { margin: .7em 0; }
 <blockquote>
 <p><strong>Dùng nhiều ở:</strong> SLAM &amp; Nav2 (<a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/01-estimation-slam-math/lessons/1.7-scan-matching.md">1.7</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/01-estimation-slam-math/lessons/1.8-bieu-dien-ban-do.md">1.8</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/02-lidar-visual-lio/lessons/2.6-phuong-phap-danh-gia-cung-t3.md">2.6</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/03-nav2/lessons/3.2-costmap.md">3.2</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/03-nav2/lessons/3.3-lap-ke-hoach-toan-cuc.md">3.3</a>, <a href="https://github.com/namlp198/slam-nav2-master-curriculum/blob/main/03-nav2/lessons/3.4-dieu-khien-cuc-bo.md">3.4</a>), Computer Vision (<a href="https://github.com/namlp198/computer-vision-master-curriculum/blob/main/07-3d-vision/lessons/7.3-point-cloud-processing.md">7.3</a>, <a href="https://github.com/namlp198/computer-vision-master-curriculum/blob/main/09-robotics-vision/lessons/9.3-navigation-perception.md">9.3</a>).</p>
 <p><strong>Đọc trước:</strong> <a href="08-hinh-hoc-3d.html">08. Hình học 3D</a>, <a href="09-uoc-luong-trang-thai.html">09. Ước lượng trạng thái</a>, <a href="11-toan-roi-rac-thuat-toan.html">11. Dijkstra và A*</a>, <a href="07-dieu-khien-tu-dong.html">07. Điều khiển</a>.</p>
-<p><strong>Quy ước:</strong> khung robot theo REP-103 (x tiến, y trái, z lên); khoảng cách tính bằng mét.</p>
+<p><strong>Quy ước:</strong> khung robot theo REP-103 (ROS Enhancement Proposal 103) (x tiến, y trái, z lên); khoảng cách tính bằng mét.</p>
 </blockquote>
 <h2 id="1-lưới-chiếm-dụng">1. Lưới chiếm dụng</h2>
 <p>Mỗi ô lưu log-odds <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0003D;</mo><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>p</mi></mrow></mfrac></mstyle></mrow></math></span>. Với giả định các ô độc lập, cập nhật Bayes trở thành phép cộng:</p>
@@ -153,11 +153,11 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Bộ nhớ</td>
-<td>100 m × 100 m ở 5 cm: 2000 × 2000 = 4 triệu ô, 4 MB nếu 1 byte mỗi ô</td>
+<td>100 m × 100 m ở 5 cm: 2000 × 2000 = 4 triệu ô, 4 MB (megabyte) nếu 1 byte mỗi ô</td>
 </tr>
 <tr>
 <td>Biểu diễn khác</td>
-<td>OctoMap (3D, cây bát phân), bản đồ độ cao 2,5D, TSDF/ESDF (khoảng cách tới bề mặt)</td>
+<td>OctoMap (3D, cây bát phân), bản đồ độ cao 2,5D, TSDF/ESDF (Truncated / Euclidean Signed Distance Field) (khoảng cách tới bề mặt)</td>
 </tr>
 </tbody>
 </table>
@@ -178,7 +178,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>ICP điểm–điểm</td>
+<td>ICP (Iterative Closest Point) điểm–điểm</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mi>R</mi><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>t</mi><mo>&#x02212;</mo><msub><mi>q</mi><mi>i</mi></msub><msup><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mn>2</mn></msup></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow></math></span> là điểm gần nhất</td>
 <td>Đơn giản; hội tụ chậm, cần khởi tạo tốt</td>
 </tr>
@@ -188,17 +188,17 @@ math[display="block"] { margin: .7em 0; }
 <td>Hội tụ nhanh hơn nhiều trên bề mặt phẳng; cần pháp tuyến</td>
 </tr>
 <tr>
-<td>GICP</td>
+<td>GICP (Generalized Iterative Closest Point)</td>
 <td>Mỗi điểm có hiệp phương sai cục bộ</td>
 <td>Gộp hai cách trên; bền hơn</td>
 </tr>
 <tr>
-<td>NDT</td>
+<td>NDT (Normal Distributions Transform)</td>
 <td>Mỗi ô lưới là một phân phối Gauss</td>
 <td>Hàm chi phí trơn, không cần tìm điểm gần nhất</td>
 </tr>
 <tr>
-<td>Correlative (CSM)</td>
+<td>Correlative CSM (Correlative Scan Matching)</td>
 <td>Vét cạn một cửa sổ <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> trên lưới xác suất, đa phân giải</td>
 <td>Bền với khởi tạo kém; dùng trong slam_toolbox, Cartographer</td>
 </tr>
@@ -208,7 +208,7 @@ math[display="block"] { margin: .7em 0; }
 <li><strong>Tìm điểm gần nhất:</strong> KD-tree dựng mất <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>, mỗi truy vấn khoảng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" stretchy="false" lspace="0.17em" rspace="0.12em">log</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span>. Hạ mẫu bằng voxel grid trước.</li>
 <li><strong>Loại cặp xấu:</strong> bỏ cặp xa hơn một ngưỡng, hoặc dùng hàm mất mát bền (Huber, Cauchy) như ở cheatsheet 04.</li>
 <li><strong>Hiệp phương sai của kết quả:</strong> <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><msup><mi>J</mi><mi>T</mi></msup><mi>J</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math></span>; dùng làm nhiễu cho cạnh trong pose graph.</li>
-<li><strong>Suy biến:</strong> hành lang thẳng, đường hầm, cánh đồng trống. Trị riêng nhỏ nhất của <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>J</mi><mi>T</mi></msup><mi>J</mi></mrow></math></span> gần 0 chỉ ra hướng không được ràng buộc; thuật toán vẫn báo hội tụ nhưng vị trí trôi theo hướng đó. Cách xử lý: gộp odometry/IMU, chỉ cập nhật theo các hướng đủ ràng buộc.</li>
+<li><strong>Suy biến:</strong> hành lang thẳng, đường hầm, cánh đồng trống. Trị riêng nhỏ nhất của <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>J</mi><mi>T</mi></msup><mi>J</mi></mrow></math></span> gần 0 chỉ ra hướng không được ràng buộc; thuật toán vẫn báo hội tụ nhưng vị trí trôi theo hướng đó. Cách xử lý: gộp odometry/IMU (Inertial Measurement Unit), chỉ cập nhật theo các hướng đủ ràng buộc.</li>
 </ul>
 <h2 id="3-costmap">3. Costmap</h2>
 <table>
@@ -282,13 +282,13 @@ math[display="block"] { margin: .7em 0; }
 <td>Robot có ràng buộc phức tạp</td>
 </tr>
 <tr>
-<td>RRT / RRT*</td>
+<td>RRT (Rapidly-exploring Random Tree) / RRT*</td>
 <td>Lấy mẫu ngẫu nhiên</td>
 <td>Đầy đủ theo xác suất; RRT* tối ưu tiệm cận</td>
 <td>Không gian nhiều chiều (tay máy)</td>
 </tr>
 <tr>
-<td>PRM</td>
+<td>PRM (Probabilistic Roadmap)</td>
 <td>Đồ thị mẫu dựng trước</td>
 <td>Truy vấn nhiều lần trên cùng bản đồ</td>
 <td>Môi trường tĩnh</td>
@@ -315,7 +315,7 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>DWB (DWA)</td>
+<td>DWB DWA (Dynamic Window Approach)</td>
 <td>Lấy mẫu <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>v</mi><mo>&#x0002C;</mo><mi>&#x003C9;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> trong cửa sổ động <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>v</mi><mi>c</mi></msub><mi>&#x000B1;</mi><mi>a</mi><mi>&#x00394;</mi><mi>t</mi><mo stretchy="false">]</mo></mrow></math></span>, mô phỏng ngắn, chấm điểm bằng các critic</td>
 <td>Robot vi sai, holonomic; dễ chỉnh từng tiêu chí</td>
 </tr>
@@ -325,7 +325,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Đường đã mượt, kho bãi, Ackermann</td>
 </tr>
 <tr>
-<td>MPPI</td>
+<td>MPPI (Model Predictive Path Integral)</td>
 <td>Lấy mẫu hàng nghìn chuỗi điều khiển, trọng số <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>k</mi></msub><mo>&#x0221D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>S</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>S</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003BB;</mi></mrow></msup></mrow></math></span></td>
 <td>Chi phí phức tạp, cần né vật cản động</td>
 </tr>
@@ -348,12 +348,12 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>ATE</td>
-<td>RMSE của sai số vị trí sau khi căn chỉnh toàn quỹ đạo: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x02211;</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>Q</mi><mi>i</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><mi>S</mi><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></span></td>
+<td>ATE (Absolute Trajectory Error)</td>
+<td>RMSE (Root Mean Square Error) của sai số vị trí sau khi căn chỉnh toàn quỹ đạo: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mo>&#x02211;</mo><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>Q</mi><mi>i</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><mi>S</mi><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false" lspace="0.05em" rspace="0.05em">&#x02016;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></span></td>
 <td>Độ chính xác tổng thể; phụ thuộc cách căn chỉnh</td>
 </tr>
 <tr>
-<td>RPE</td>
+<td>RPE (Relative Pose Error)</td>
 <td>Sai số chuyển động tương đối trên khoảng <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math></span>: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>Q</mi><mi>i</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><msub><mi>Q</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi></mrow></msub><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><msubsup><mi>P</mi><mi>i</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msubsup><msub><mi>P</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
 <td>Độ trôi cục bộ, không phụ thuộc căn chỉnh</td>
 </tr>
@@ -374,14 +374,14 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>SE(3)</td>
+<td>SE(3) (Special Euclidean group in 3D)</td>
 <td>6</td>
-<td>LiDAR, stereo, có tỉ lệ thật</td>
+<td>LiDAR (Light Detection and Ranging), stereo, có tỉ lệ thật</td>
 </tr>
 <tr>
 <td>4-DoF (yaw + tịnh tiến)</td>
 <td>4</td>
-<td>VIO, LIO: trọng lực đã cố định roll và pitch</td>
+<td>VIO (Visual-Inertial Odometry), LIO (LiDAR-Inertial Odometry): trọng lực đã cố định roll và pitch</td>
 </tr>
 <tr>
 <td>Sim(3)</td>
@@ -393,7 +393,7 @@ math[display="block"] { margin: .7em 0; }
 <p>Báo cáo nhiều lần chạy, ghi rõ cách ghép thời gian và căn chỉnh; công cụ thường dùng là <code>evo</code>.</p>
 <h2 id="7-lỗi-hay-gặp">7. Lỗi hay gặp</h2>
 <ul>
-<li><strong>TF hoặc dấu thời gian sai.</strong> Bản đồ nhòe, scan matching thất bại; kiểm tra TF và đồng bộ đồng hồ trước khi chỉnh tham số.</li>
+<li><strong>TF (Transform) hoặc dấu thời gian sai.</strong> Bản đồ nhòe, scan matching thất bại; kiểm tra TF và đồng bộ đồng hồ trước khi chỉnh tham số.</li>
 <li><strong>Coi ô chưa biết là trống.</strong> Planner lao vào vùng chưa quét.</li>
 <li><strong>Inflation quá lớn.</strong> Cửa hẹp bị chặn; inflation quá nhỏ thì đường đi ôm sát tường.</li>
 <li><strong>Lookahead quá ngắn.</strong> Robot dao động quanh đường; quá dài thì cắt góc và đâm vào cạnh.</li>

@@ -219,25 +219,25 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>EKF</td>
+<td>EKF (Extended Kalman Filter)</td>
 <td>Tuyến tính hóa tại ước lượng: <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003D;</mo><mo>&#x02202;</mo><mi>f</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow></math></span>, <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mo>&#x02202;</mo><mi>h</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow></math></span></td>
 <td>Phi tuyến nhẹ, cần nhanh</td>
 <td>Khởi tạo sai lớn</td>
 </tr>
 <tr>
-<td>ESKF</td>
+<td>ESKF (Error-State Kalman Filter)</td>
 <td>Lọc sai số nhỏ quanh trạng thái danh định</td>
-<td>Có phép quay, IMU</td>
+<td>Có phép quay, IMU (Inertial Measurement Unit)</td>
 <td></td>
 </tr>
 <tr>
-<td>IEKF</td>
+<td>IEKF (Iterated Extended Kalman Filter)</td>
 <td>Lặp lại bước hiệu chỉnh</td>
-<td>Phép đo phi tuyến mạnh (LiDAR)</td>
+<td>Phép đo phi tuyến mạnh LiDAR (Light Detection and Ranging)</td>
 <td></td>
 </tr>
 <tr>
-<td>UKF</td>
+<td>UKF (Unscented Kalman Filter)</td>
 <td>Truyền <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math></span> điểm sigma</td>
 <td>Khó viết Jacobian</td>
 <td>Trạng thái nhiều chiều</td>
@@ -251,7 +251,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Factor graph</td>
 <td>Tối ưu cả quỹ đạo hoặc cửa sổ trượt</td>
-<td>SLAM, có khép vòng</td>
+<td>SLAM (Simultaneous Localization and Mapping), có khép vòng</td>
 <td>Vi điều khiển yếu</td>
 </tr>
 </tbody>
@@ -394,12 +394,12 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>Mật độ nhiễu trắng gyro (ARW)</td>
+<td>Mật độ nhiễu trắng gyro ARW (Angle Random Walk)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>g</mi></msub></mrow></math></span>, rad/s/√Hz</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mrow><mi>g</mi><mi>d</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mi>g</mi></msub><mo>&#x0002F;</mo><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mrow></math></span></td>
 </tr>
 <tr>
-<td>Mật độ nhiễu trắng gia tốc (VRW)</td>
+<td>Mật độ nhiễu trắng gia tốc VRW (Velocity Random Walk)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mi>a</mi></msub></mrow></math></span>, m/s²/√Hz</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C3;</mi><mrow><mi>a</mi><mi>d</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mi>a</mi></msub><mo>&#x0002F;</mo><msqrt><mrow><mi>&#x00394;</mi><mi>t</mi></mrow></msqrt></mrow></math></span></td>
 </tr>
@@ -451,7 +451,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Tính quan sát được.</strong> VIO có 4 bậc tự do không quan sát được: vị trí toàn cục (3) và yaw. Roll và pitch quan sát được nhờ trọng lực; tỉ lệ của camera đơn chỉ quan sát được khi có gia tốc. EKF tuyến tính hóa tại các điểm khác nhau có thể &quot;giả vờ&quot; quan sát được yaw, làm P quá lạc quan; cách sửa là First-Estimates Jacobian (FEJ) hoặc bộ lọc bất biến (invariant EKF).</p>
+<p><strong>Tính quan sát được.</strong> VIO (Visual-Inertial Odometry) có 4 bậc tự do không quan sát được: vị trí toàn cục (3) và yaw. Roll và pitch quan sát được nhờ trọng lực; tỉ lệ của camera đơn chỉ quan sát được khi có gia tốc. EKF tuyến tính hóa tại các điểm khác nhau có thể &quot;giả vờ&quot; quan sát được yaw, làm P quá lạc quan; cách sửa là First-Estimates Jacobian (FEJ) hoặc bộ lọc bất biến (invariant EKF).</p>
 <table>
 <thead>
 <tr>
@@ -481,12 +481,12 @@ math[display="block"] { margin: .7em 0; }
 </thead>
 <tbody>
 <tr>
-<td>NIS (không cần giá trị thật)</td>
+<td>NIS (Normalized Innovation Squared) (không cần giá trị thật)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003BD;</mi><mi>T</mi></msup><msup><mi>S</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>&#x003BD;</mi></mrow></math></span></td>
 <td>Trung bình ≈ số chiều phép đo</td>
 </tr>
 <tr>
-<td>NEES (cần giá trị thật)</td>
+<td>NEES (Normalized Estimation Error Squared) (cần giá trị thật)</td>
 <td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mi>T</mi></msup><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>e</mi></mrow></math></span></td>
 <td>Trung bình ≈ số chiều trạng thái</td>
 </tr>

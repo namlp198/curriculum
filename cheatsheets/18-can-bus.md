@@ -4,26 +4,26 @@
 >
 > **Đọc trước:** [14. Ngoại vi và RTOS](14-vi-dieu-khien-rtos.md), [11. CRC và lập lịch](11-toan-roi-rac-thuat-toan.md), [05. Mạch điện](05-mach-dien-tin-hieu-tuong-tu.md).
 >
-> **Quy ước:** bit **0 = dominant**, **1 = recessive**. "Khung" là frame. Thời gian tính cho ID chuẩn 11 bit nếu không ghi khác. Ví dụ STM32 dùng FDCAN của STM32G4 và bxCAN của STM32F4 như giáo trình Embedded.
+> **Quy ước:** bit **0 = dominant**, **1 = recessive**. "Khung" là frame. Thời gian tính cho ID (Identifier) chuẩn 11 bit nếu không ghi khác. Ví dụ STM32 dùng FDCAN (Flexible Data-rate CAN) của STM32G4 và bxCAN (basic extended CAN) của STM32F4 như giáo trình Embedded.
 
 ## 1. Mô hình và kiến trúc
 
-| Tiêu chí | UART | SPI | I²C | CAN |
+| Tiêu chí | UART (Universal Asynchronous Receiver-Transmitter) | SPI (Serial Peripheral Interface) | I²C (Inter-Integrated Circuit) | CAN (Controller Area Network) |
 |---|---|---|---|---|
 | Cấu trúc | Điểm–điểm | Một master, mỗi slave một CS | Một (hoặc vài) master, địa chỉ 7 bit | Đa master, không có địa chỉ nút |
 | Tín hiệu | Đơn cực | Đơn cực | Cực máng hở | Vi sai, chịu nhiễu đồng pha |
-| Phát hiện lỗi | Parity (tùy chọn) | Không | ACK/NACK | CRC, 5 loại lỗi, tự phát lại, tự cô lập nút hỏng |
+| Phát hiện lỗi | Parity (tùy chọn) | Không | ACK/NACK (Acknowledge / Negative Acknowledge) | CRC (Cyclic Redundancy Check), 5 loại lỗi, tự phát lại, tự cô lập nút hỏng |
 | Khoảng cách | Vài m | Trên mạch in | Trên mạch in | 40 m ở 1 Mbit/s tới khoảng 500 m ở 100 kbit/s |
 
-**Một nút CAN** gồm ba phần: MCU chạy ứng dụng; **bộ điều khiển CAN** (thường nằm trong MCU) lo đóng khung, phân xử, CRC, bộ đếm lỗi, bộ lọc; **transceiver** đổi TX/RX logic sang cặp vi sai CAN_H/CAN_L.
+**Một nút CAN** gồm ba phần: MCU (Microcontroller Unit) chạy ứng dụng; **bộ điều khiển CAN** (thường nằm trong MCU) lo đóng khung, phân xử, CRC, bộ đếm lỗi, bộ lọc; **transceiver** đổi TX/RX (Transmit / Receive) logic sang cặp vi sai CAN_H/CAN_L.
 
 **ID là nội dung, không phải địa chỉ.** Mọi khung được phát quảng bá. ID cho biết khung chứa gì ("tốc độ bánh trái") và quyết định mức ưu tiên. Mỗi nút dùng **bộ lọc chấp nhận** trong phần cứng để chỉ nhận các ID mình cần.
 
 | Phiên bản | Chuẩn | Dữ liệu | Tốc độ | Ghi chú |
 |---|---|---|---|---|
-| CAN 2.0A / 2.0B (Classical CAN) | ISO 11898-1 | 0–8 byte | Tới 1 Mbit/s | ID 11 bit / 29 bit |
-| CAN FD | ISO 11898-1:2015 | Tới 64 byte | Pha dữ liệu thường 2–5 Mbit/s, tới 8 | Phân xử vẫn ở tốc độ thường |
-| CAN XL | ISO 11898-1:2024 | Tới 2048 byte | Tới 20 Mbit/s với transceiver SIC XL | Cho tải lớn, có thể chở khung Ethernet |
+| CAN 2.0A / 2.0B (Classical CAN) | ISO (International Organization for Standardization) 11898-1 | 0–8 byte | Tới 1 Mbit/s | ID 11 bit / 29 bit |
+| CAN FD (CAN with Flexible Data-rate) | ISO 11898-1:2015 | Tới 64 byte | Pha dữ liệu thường 2–5 Mbit/s, tới 8 | Phân xử vẫn ở tốc độ thường |
+| CAN XL | ISO 11898-1:2024 | Tới 2048 byte | Tới 20 Mbit/s với transceiver SIC (Signal Improvement Capability) XL | Cho tải lớn, có thể chở khung Ethernet |
 
 ## 2. Lớp vật lý
 
@@ -54,17 +54,17 @@
 | Đầu cuối chia đôi | 2 × 60 Ω, điểm giữa nối 4,7 nF xuống đất: giảm phát xạ |
 | Đất chung | Các nút phải chung đất tham chiếu (hoặc dùng transceiver cách ly như ISO1042) khi có động cơ công suất |
 | Transceiver 3,3 V | SN65HVD230: nguồn 3–3,6 V, chỉ Classical CAN tới 1 Mbit/s |
-| Transceiver 5 V, CAN FD | Với MCU 3,3 V phải chọn bản có chân VIO: TJA1051T/3 (5 Mbit/s), TCAN1044V (8 Mbit/s), MCP2562FD (8 Mbit/s). Bản TJA1051 không có VIO dùng mức logic theo VCC 5 V |
+| Transceiver 5 V, CAN FD | Với MCU 3,3 V phải chọn bản có chân VIO (I/O supply voltage pin): TJA1051T/3 (5 Mbit/s), TCAN1044V (8 Mbit/s), MCP2562FD (8 Mbit/s). Bản TJA1051 không có VIO dùng mức logic theo VCC (Voltage at the Common Collector) 5 V |
 
 | Tốc độ | 1 Mbit/s | 500 kbit/s | 250 kbit/s | 100 kbit/s | 50 kbit/s |
 |---|---|---|---|---|---|
-| Chiều dài bus gợi ý (TI SLLA270) | 40 m | 100 m | 200 m | 500 m | 1000 m |
+| Chiều dài bus gợi ý (TI (Texas Instruments) SLLA270) | 40 m | 100 m | 200 m | 500 m | 1000 m |
 
 Chiều dài bị giới hạn vì trong lúc phân xử, mọi nút phải thấy cùng một bit trước điểm lấy mẫu: trễ khứ hồi (dây khoảng 5 ns/m mỗi chiều, cộng trễ transceiver) phải nhỏ hơn đoạn PROP của bit (mục 5).
 
 ## 3. Phân xử không phá hủy
 
-Bus hoạt động kiểu **wired-AND**: chỉ cần một nút phát 0 thì cả bus là 0. Khi bus rảnh, mọi nút muốn gửi cùng bắt đầu bằng SOF rồi phát ID từ bit cao nhất, **vừa phát vừa đọc lại bus**. Nút phát 1 mà đọc thấy 0 biết mình thua, lập tức thôi phát, chuyển sang nhận, rồi tự phát lại khi bus rảnh.
+Bus hoạt động kiểu **wired-AND**: chỉ cần một nút phát 0 thì cả bus là 0. Khi bus rảnh, mọi nút muốn gửi cùng bắt đầu bằng SOF (Start of Frame) rồi phát ID từ bit cao nhất, **vừa phát vừa đọc lại bus**. Nút phát 1 mà đọc thấy 0 biết mình thua, lập tức thôi phát, chuyển sang nhận, rồi tự phát lại khi bus rảnh.
 
 ![Ba nút phân xử cùng lúc](images/can-arbitration.svg)
 
@@ -73,12 +73,12 @@ Bus hoạt động kiểu **wired-AND**: chỉ cần một nút phát 0 thì c�
 | Hệ quả | Chi tiết |
 |---|---|
 | ID nhỏ hơn = ưu tiên cao hơn | Đặt ID theo độ khẩn: E-stop, đồng bộ thời gian ở ID nhỏ nhất |
-| Không mất băng thông | Khác CSMA/CD của Ethernet cũ: khung thắng không bị hỏng, không phải gửi lại |
-| Chuẩn thắng mở rộng | Cùng 11 bit đầu: khung chuẩn có IDE = 0 nên thắng khung mở rộng |
-| Data thắng Remote | Cùng ID: RTR = 0 của data frame thắng RTR = 1 |
+| Không mất băng thông | Khác CSMA/CD (Carrier Sense Multiple Access / Collision Detection) của Ethernet cũ: khung thắng không bị hỏng, không phải gửi lại |
+| Chuẩn thắng mở rộng | Cùng 11 bit đầu: khung chuẩn có IDE (Identifier Extension) = 0 nên thắng khung mở rộng |
+| Data thắng Remote | Cùng ID: RTR (Remote Transmission Request) = 0 của data frame thắng RTR = 1 |
 | Không được trùng ID | Hai nút cùng phát một ID đi qua được phân xử, rồi va nhau ở vùng dữ liệu và sinh Bit Error |
 | Ưu tiên cố định | ID thấp luôn chờ khi ID cao chiếm bus liên tục ("babbling idiot"); cần giới hạn tần suất phát ở từng nút |
-| Đảo ưu tiên trong nút | Hàng đợi TX kiểu FIFO đẩy khung ưu tiên thấp ra trước khung ưu tiên cao của cùng nút; dùng hàng đợi theo ID |
+| Đảo ưu tiên trong nút | Hàng đợi TX (Transmit) kiểu FIFO (First In, First Out) đẩy khung ưu tiên thấp ra trước khung ưu tiên cao của cùng nút; dùng hàng đợi theo ID |
 
 ## 4. Cấu trúc khung
 
@@ -91,16 +91,16 @@ Bus hoạt động kiểu **wired-AND**: chỉ cần một nút phát 0 thì c�
 | RTR | 1 | 0 = data frame, 1 = remote frame |
 | IDE | 1 | 0 = ID chuẩn, 1 = ID mở rộng |
 | r0 | 1 | Dự trữ (dominant) |
-| DLC | 4 | Số byte dữ liệu 0–8 (giá trị 9–15 vẫn là 8 byte ở Classical CAN) |
+| DLC (Data Length Code) | 4 | Số byte dữ liệu 0–8 (giá trị 9–15 vẫn là 8 byte ở Classical CAN) |
 | Data | 0–64 | 0–8 byte |
 | CRC | 15 | Đa thức $x^{15} + x^{14} + x^{10} + x^8 + x^7 + x^4 + x^3 + 1$ (0x4599) |
 | CRC delimiter | 1 | Recessive |
-| ACK slot | 1 | Bên phát gửi recessive; mọi nút nhận đúng ghi đè dominant |
+| ACK (Acknowledge) slot | 1 | Bên phát gửi recessive; mọi nút nhận đúng ghi đè dominant |
 | ACK delimiter | 1 | Recessive |
-| EOF | 7 | 7 bit recessive |
-| IFS | 3 | Khoảng nghỉ tối thiểu giữa hai khung |
+| EOF (End of Frame) | 7 | 7 bit recessive |
+| IFS (Inter-Frame Space) | 3 | Khoảng nghỉ tối thiểu giữa hai khung |
 
-**Khung mở rộng (2.0B)** sau 11 bit ID cơ sở có SRR (recessive, thay chỗ RTR), IDE = 1, 18 bit ID mở rộng, RTR, r1, r0. Tổng 20 bit dài hơn khung chuẩn.
+**Khung mở rộng (2.0B)** sau 11 bit ID cơ sở có SRR (Substitute Remote Request) (recessive, thay chỗ RTR), IDE = 1, 18 bit ID mở rộng, RTR, r1, r0. Tổng 20 bit dài hơn khung chuẩn.
 
 **Remote frame** yêu cầu nút khác gửi data frame cùng ID; DLC phải khớp với khung được yêu cầu. Hầu như không còn dùng trong thiết kế mới (CANopen khuyên tránh) và không tồn tại trong CAN FD.
 
@@ -135,14 +135,14 @@ $$
 |---|---|
 | SYNC_SEG (1 tq) | Cạnh tín hiệu được mong đợi rơi vào đây |
 | PROP_SEG | Bù trễ khứ hồi khi phân xử: $\ge 2(t_{dây} + t_{transceiver})$ |
-| PHASE_SEG1, PHASE_SEG2 | Kéo dài PS1 hoặc rút ngắn PS2 để đồng bộ lại khi cạnh đến sớm hay muộn |
-| SJW | Mức chỉnh tối đa mỗi lần đồng bộ lại; ≤ min(PS1, PS2) |
+| PHASE_SEG1, PHASE_SEG2 | Kéo dài PS1 (Phase Segment 1) hoặc rút ngắn PS2 (Phase Segment 2) để đồng bộ lại khi cạnh đến sớm hay muộn |
+| SJW (Synchronization Jump Width) | Mức chỉnh tối đa mỗi lần đồng bộ lại; ≤ min(PS1, PS2) |
 | Điểm lấy mẫu | Cuối PS1. Chọn theo mạng, xem bảng dưới |
 
 | Mạng | Điểm lấy mẫu khuyến nghị | Lý do |
 |---|---|---|
 | CANopen, công nghiệp | 87,5% (dải 85–90%) | Lấy mẫu muộn cho phép bus dài nhất |
-| Ô tô | Khoảng 80%, **không cao hơn** | Lấy mẫu sớm hơn thì bus ngắn hơn nhưng bền hơn (CiA, 2018) |
+| Ô tô | Khoảng 80%, **không cao hơn** | Lấy mẫu sớm hơn thì bus ngắn hơn nhưng bền hơn (CiA (CAN in Automation), 2018) |
 
 Không có một con số đúng cho mọi nơi: điều quan trọng là **mọi nút trên bus dùng cùng điểm lấy mẫu**.
 
@@ -154,16 +154,16 @@ $$
 \Delta f \le \frac{\min(\mathrm{PS1}, \mathrm{PS2})}{2\,(13\,\mathrm{NBT} - \mathrm{PS2})}, \qquad \Delta f \le \frac{\mathrm{SJW}}{20\,\mathrm{NBT}}
 $$
 
-**Ví dụ số.** 80 tq/bit, PROP = 47, PS1 = 16, PS2 = 16, SJW = 16: Δf ≤ min(0,78%; 1,0%) = 0,78%. Với điểm lấy mẫu 87,5% (PS2 = SJW = 10) chỉ còn 0,49%: lấy mẫu càng muộn, dung sai càng hẹp. Đặc tả Bosch yêu cầu thạch anh cho toàn dải tốc độ; bộ cộng hưởng gốm chỉ nên dùng tới 125 kbit/s. Đừng dùng dao động RC nội.
+**Ví dụ số.** 80 tq/bit, PROP = 47, PS1 = 16, PS2 = 16, SJW = 16: Δf ≤ min(0,78%; 1,0%) = 0,78%. Với điểm lấy mẫu 87,5% (PS2 = SJW = 10) chỉ còn 0,49%: lấy mẫu càng muộn, dung sai càng hẹp. Đặc tả Bosch yêu cầu thạch anh cho toàn dải tốc độ; bộ cộng hưởng gốm chỉ nên dùng tới 125 kbit/s. Đừng dùng dao động RC (Resistor–Capacitor) nội.
 
 **Ví dụ cấu hình STM32G4 FDCAN, kernel clock 80 MHz** (cùng prescaler cho hai pha và prescaler nhỏ nhất có thể, theo khuyến nghị CiA 601-3):
 
-| Pha | Tốc độ | Prescaler | tq | NBT | Seg1 | Seg2 | SJW | Điểm lấy mẫu |
+| Pha | Tốc độ | Prescaler | tq | NBT (Nominal Bit Time) | Seg1 | Seg2 | SJW | Điểm lấy mẫu |
 |---|---|---|---|---|---|---|---|---|
 | Nominal | 500 kbit/s | 2 | 25 ns | 80 | 63 | 16 | 16 | 80% |
 | Data (FD) | 2 Mbit/s | 2 | 25 ns | 20 | 14 | 5 | 5 | 75% |
 
-**STM32F446 bxCAN, APB1 45 MHz, 500 kbit/s** (ví dụ trong Module 13): BRP = 9, BS1 = 7, BS2 = 2 → 10 tq, điểm lấy mẫu 80%. Mạng CANopen cần khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%.
+**STM32F446 bxCAN, APB1 (Advanced Peripheral Bus 1) 45 MHz, 500 kbit/s** (ví dụ trong Module 13): BRP (Baud Rate Prescaler) = 9, BS1 (Bit Segment 1) = 7, BS2 (Bit Segment 2) = 2 → 10 tq, điểm lấy mẫu 80%. Mạng CANopen cần khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%.
 
 Có nhiều tq mỗi bit (16–25 hoặc hơn) thì chỉnh điểm lấy mẫu mịn hơn và SJW lớn hơn, nên chịu được sai lệch thạch anh tốt hơn.
 
@@ -181,7 +181,7 @@ Có nhiều tq mỗi bit (16–25 hoặc hơn) thì chỉnh điểm lấy mẫu 
 
 ![Ba trạng thái lỗi của một nút](images/can-errors.svg)
 
-| Sự kiện | TEC | REC |
+| Sự kiện | TEC (Transmit Error Counter) | REC |
 |---|---|---|
 | Bên phát phát hiện lỗi | +8 | |
 | Bên nhận phát hiện lỗi | | +1 |
@@ -206,10 +206,10 @@ Tỉ lệ +8/−1 nghĩa là một nút chỉ ổn định khi lỗi phát ít h
 
 | Khác biệt so với Classical CAN | Chi tiết |
 |---|---|
-| FDF (trước đây gọi EDL) | Bit sau IDE: 1 = khung FD |
-| RRS thay RTR | Luôn dominant: CAN FD **không có** remote frame |
-| BRS | 1 = chuyển sang tốc độ dữ liệu ở điểm lấy mẫu của bit này |
-| ESI | Báo nút phát đang Error Active (0) hay Error Passive (1) |
+| FDF (FD Format) (trước đây gọi EDL (Extended Data Length)) | Bit sau IDE: 1 = khung FD |
+| RRS (Remote Request Substitution) thay RTR | Luôn dominant: CAN FD **không có** remote frame |
+| BRS (Bit Rate Switch) | 1 = chuyển sang tốc độ dữ liệu ở điểm lấy mẫu của bit này |
+| ESI (Error State Indicator) | Báo nút phát đang Error Active (0) hay Error Passive (1) |
 | DLC 9–15 | 12, 16, 20, 24, 32, 48, 64 byte |
 | CRC | 17 bit (≤ 16 byte) hoặc 21 bit (> 16 byte), tính cả bit nhồi |
 | Stuff count (ISO) | 3 bit đếm số bit nhồi (mod 8) + parity; chữa điểm yếu CRC của Classical CAN |
@@ -229,9 +229,9 @@ Tỉ lệ +8/−1 nghĩa là một nút chỉ ổn định khi lỗi phát ít h
 | FD 64 byte | 333–406 µs, dữ liệu 1,26–1,54 Mbit/s | 139–169 µs, dữ liệu 3,0–3,7 Mbit/s |
 | So sánh: Classical 8 byte ở 500 kbit/s | 222–270 µs, dữ liệu 0,24–0,29 Mbit/s | |
 
-**Bù trễ transceiver (TDC).** Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một **điểm lấy mẫu thứ cấp** dời đi theo trễ đo được. CiA 601-3 khuyên bật TDC khi tốc độ dữ liệu trên 1 Mbit/s, với prescaler pha dữ liệu bằng 1 hoặc 2. Trên STM32, vị trí lấy mẫu thứ cấp = trễ đo được + offset (TDCO, tính bằng chu kỳ kernel clock); đặt offset gần điểm lấy mẫu pha dữ liệu, ví dụ DataPrescaler × DataTimeSeg1. Tổng phải nhỏ hơn 6 bit dữ liệu và không quá 127 chu kỳ.
+**Bù trễ transceiver TDC (Transmitter Delay Compensation).** Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một **điểm lấy mẫu thứ cấp** dời đi theo trễ đo được. CiA 601-3 khuyên bật TDC khi tốc độ dữ liệu trên 1 Mbit/s, với prescaler pha dữ liệu bằng 1 hoặc 2. Trên STM32, vị trí lấy mẫu thứ cấp = trễ đo được + offset (TDCO (Transmitter Delay Compensation Offset), tính bằng chu kỳ kernel clock); đặt offset gần điểm lấy mẫu pha dữ liệu, ví dụ DataPrescaler × DataTimeSeg1. Tổng phải nhỏ hơn 6 bit dữ liệu và không quá 127 chu kỳ.
 
-**Điểm lấy mẫu pha dữ liệu** độc lập với pha phân xử và không cần bù khứ hồi. CiA không đưa ra một con số chung: nó phụ thuộc độ bất đối xứng của bit trên mạng cụ thể. Giá trị 70–80% là điểm khởi đầu hay gặp; SAE J2284-4 và J2284-5 định sẵn tham số cho 2 và 5 Mbit/s. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.
+**Điểm lấy mẫu pha dữ liệu** độc lập với pha phân xử và không cần bù khứ hồi. CiA không đưa ra một con số chung: nó phụ thuộc độ bất đối xứng của bit trên mạng cụ thể. Giá trị 70–80% là điểm khởi đầu hay gặp; SAE (Society of Automotive Engineers) J2284-4 và J2284-5 định sẵn tham số cho 2 và 5 Mbit/s. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.
 
 - **Không trộn nút Classical CAN thuần vào bus có khung FD.** Nút cũ thấy bit FDF là lỗi Form, phát cờ lỗi và phá mọi khung FD. Dùng transceiver/bộ điều khiển "FD-tolerant", tách bus, hoặc chỉ gửi khung Classical.
 - **ISO CAN FD và non-ISO CAN FD** (bản Bosch đầu tiên, không có stuff count) không tương thích; chọn ISO.
@@ -255,7 +255,7 @@ $B_m$ là khung dài nhất có ưu tiên thấp hơn (đã chiếm bus thì kh�
 
 **Ví dụ số.** 500 kbit/s, bốn khung 8 byte ($C$ = 270 µs) chu kỳ 1; 2; 5; 10 ms, không jitter. U = 48,6%. Thời gian đáp ứng xấu nhất: 540; 810; 1080; 1080 µs. Khung chu kỳ 1 ms vẫn có thể bị trễ 540 µs: chu kỳ ngắn không có nghĩa trễ ngắn.
 
-**Ví dụ thiết kế (Project 09 Robot DCU).** 16 khớp, mỗi khớp một lệnh và một trạng thái mỗi 1 ms (32 khung/ms):
+**Ví dụ thiết kế (Project 09 Robot DCU (Distributed Control Unit)).** 16 khớp, mỗi khớp một lệnh và một trạng thái mỗi 1 ms (32 khung/ms):
 
 | Phương án | Thời gian mỗi ms | Kết luận |
 |---|---|---|
@@ -271,11 +271,11 @@ Bài học: tính tải **trước** khi chọn chu kỳ; gộp lệnh vào mộ
 | | bxCAN (F1, F4, F7) | FDCAN (G4, H7, U5) |
 |---|---|---|
 | Giao thức | Classical CAN | Classical CAN và CAN FD |
-| TX | 3 mailbox, ưu tiên theo ID hoặc theo thứ tự yêu cầu (TXFP) | G4: 3 TX buffer, chế độ queue (theo ID) hoặc FIFO; H7: tới 32 |
-| RX | 2 FIFO × 3 khung | G4: 2 FIFO × 3 khung (Message RAM cố định); H7: Message RAM cấu hình được |
+| TX | 3 mailbox, ưu tiên theo ID hoặc theo thứ tự yêu cầu TXFP (Transmit FIFO Priority) | G4: 3 TX buffer, chế độ queue (theo ID) hoặc FIFO; H7: tới 32 |
+| RX | 2 FIFO × 3 khung | G4: 2 FIFO × 3 khung (Message RAM (Random-Access Memory) cố định); H7: Message RAM cấu hình được |
 | Bộ lọc | 14 hoặc 28 bank, mask hoặc danh sách | G4: 28 chuẩn + 8 mở rộng; kiểu range, dual ID, mask |
 | Khung không khớp bộ lọc | Bỏ | **Mặc định nhận vào RX FIFO0** (global filter) |
-| Thoát Bus Off | Tự động nếu bật ABOM | Phần cứng đặt CCCR.INIT; phần mềm phải xóa INIT |
+| Thoát Bus Off | Tự động nếu bật ABOM (Automatic Bus-Off Management) | Phần cứng đặt CCCR (CC Control Register).INIT; phần mềm phải xóa INIT |
 
 **Bộ lọc mask:** khung được nhận khi `(ID & mask) == (filter_id & mask)`. Ví dụ filter 0x120, mask 0x7F0 nhận 0x120–0x12F.
 
@@ -318,57 +318,57 @@ void HAL_FDCAN_ErrorStatusCallback(FDCAN_HandleTypeDef *h, uint32_t its) {
 
 - `HAL_FDCAN_AddMessageToTxFifoQ` trả lỗi khi 3 TX buffer đều đầy: luôn kiểm tra giá trị trả về và đếm số khung bị bỏ.
 - Bộ đệm nhận phải đủ 64 byte khi bật CAN FD.
-- Đọc TEC/REC và trạng thái (`HAL_FDCAN_GetErrorCounters`, `HAL_FDCAN_GetProtocolStatus`) định kỳ và ghi log; đó là chỉ số sức khỏe bus.
-- Chế độ silent (chỉ nghe, không ACK) dùng để cắm vào bus đang chạy mà không ảnh hưởng; DAR (tắt tự phát lại) cho lưu lượng kiểu "mới nhất mới có giá trị".
+- Đọc TEC/REC (Transmit / Receive Error Counter) và trạng thái (`HAL_FDCAN_GetErrorCounters`, `HAL_FDCAN_GetProtocolStatus`) định kỳ và ghi log; đó là chỉ số sức khỏe bus.
+- Chế độ silent (chỉ nghe, không ACK) dùng để cắm vào bus đang chạy mà không ảnh hưởng; DAR (Disable Automatic Retransmission) (tắt tự phát lại) cho lưu lượng kiểu "mới nhất mới có giá trị".
 - Nucleo không có transceiver: cần thêm module transceiver và đầu cuối.
 
 ## 10. Giao thức tầng trên
 
-**ISO-TP (ISO 15765-2)** chở thông điệp dài hơn một khung:
+**ISO-TP (ISO Transport Protocol, ISO 15765-2)** chở thông điệp dài hơn một khung:
 
-| Loại khung | Byte PCI | Nội dung |
+| Loại khung | Byte PCI (Protocol Control Information) | Nội dung |
 |---|---|---|
 | Single Frame | `0L` | L ≤ 7 byte (Classical); FD tới 62 byte |
 | First Frame | `1L LL` | Độ dài 12 bit (≤ 4095 byte), 6 byte dữ liệu đầu. Từ bản 2016: `10 00` + độ dài 32 bit cho thông điệp dài hơn |
 | Consecutive Frame | `2N` | N = số thứ tự 0–F quay vòng, 7 byte dữ liệu |
-| Flow Control | `3S BS STmin` | S: tiếp tục / chờ / tràn; BS: số CF mỗi khối; STmin: khoảng cách tối thiểu giữa các CF |
+| Flow Control | `3S BS STmin` | S: tiếp tục / chờ / tràn; BS (Block Size): số CF (Consecutive Frame) mỗi khối; STmin (Separation Time minimum): khoảng cách tối thiểu giữa các CF |
 
-**Ví dụ số.** Một thông điệp 4095 byte cần 1 FF + 585 CF. Nạp firmware 256 kB qua Classical CAN 500 kbit/s mất khoảng 10 s ở tốc độ tối đa lý thuyết (khoảng 26 kB/s); qua CAN FD 500 k/2 M với khung 64 byte (63 byte dữ liệu mỗi CF) chỉ khoảng 1,7 s.
+**Ví dụ số.** Một thông điệp 4095 byte cần 1 FF (First Frame) + 585 CF. Nạp firmware 256 kB qua Classical CAN 500 kbit/s mất khoảng 10 s ở tốc độ tối đa lý thuyết (khoảng 26 kB/s); qua CAN FD 500 k/2 M với khung 64 byte (63 byte dữ liệu mỗi CF) chỉ khoảng 1,7 s.
 
-**UDS (ISO 14229)** chạy trên ISO-TP. Trả lời dương = SID + 0x40; trả lời âm = `7F SID NRC`.
+**UDS (Unified Diagnostic Services, ISO 14229)** chạy trên ISO-TP. Trả lời dương = SID (Service Identifier) + 0x40; trả lời âm = `7F SID NRC`.
 
-| SID | Dịch vụ | | NRC | Nghĩa |
+| SID | Dịch vụ | | NRC (Negative Response Code) | Nghĩa |
 |---|---|---|---|---|
 | 0x10 | Đổi phiên chẩn đoán | | 0x11 | Không hỗ trợ dịch vụ |
-| 0x11 | Reset ECU | | 0x13 | Sai độ dài |
-| 0x22 / 0x2E | Đọc / ghi DID | | 0x22 | Điều kiện chưa đúng |
+| 0x11 | Reset ECU (Electronic Control Unit) | | 0x13 | Sai độ dài |
+| 0x22 / 0x2E | Đọc / ghi DID (Data Identifier) | | 0x22 | Điều kiện chưa đúng |
 | 0x27 | Security access (seed/key) | | 0x31 | Ngoài phạm vi |
 | 0x31 | Routine control | | 0x33 | Chưa mở khóa bảo mật |
 | 0x34 / 0x36 / 0x37 | Request download / Transfer data / Exit | | 0x35 | Key sai |
 | 0x3E | Tester present (giữ phiên) | | 0x78 | Đang xử lý, chờ tiếp |
 
-**OBD-II (SAE J1979)** trên CAN 500 kbit/s: hỏi chung ID 0x7DF, ECU trả lời 0x7E8–0x7EF. Ví dụ mode 01 PID 0x0C (vòng tua) = (256A + B)/4 rpm; PID 0x0D (tốc độ) = A km/h.
+**OBD-II (On-Board Diagnostics, 2nd generation, SAE J1979)** trên CAN 500 kbit/s: hỏi chung ID 0x7DF, ECU trả lời 0x7E8–0x7EF. Ví dụ mode 01 PID 0x0C (vòng tua) = (256A + B)/4 rpm; PID 0x0D (tốc độ) = A km/h.
 
 **SAE J1939** (xe tải, máy công trình, nông nghiệp; 250 hoặc 500 kbit/s) dùng ID 29 bit:
 
 | Bit | 28–26 | 25 | 24 | 23–16 | 15–8 | 7–0 |
 |---|---|---|---|---|---|---|
-| Trường | Ưu tiên | EDP (dự trữ) | DP | PF | PS | Địa chỉ nguồn |
+| Trường | Ưu tiên | EDP (Extended Data Page) (dự trữ) | DP (Data Page) | PF (PDU Format) | PS (PDU Specific) | Địa chỉ nguồn |
 
-PGN = EDP, DP, PF, PS (PS chỉ thuộc PGN khi PF ≥ 240; khi PF < 240, PS là địa chỉ đích). **Ví dụ:** ID 0x0CF00400 = ưu tiên 3, PGN 0xF004 (EEC1), nguồn 0x00; tốc độ động cơ ở byte 4–5, 0,125 rpm mỗi bit. Thông điệp dài tới 1785 byte qua giao thức truyền tải BAM/CMDT; địa chỉ nút được thương lượng bằng address claim.
+PGN (Parameter Group Number) = EDP, DP, PF, PS (PS chỉ thuộc PGN khi PF ≥ 240; khi PF < 240, PS là địa chỉ đích). **Ví dụ:** ID 0x0CF00400 = ưu tiên 3, PGN 0xF004 EEC1 (Electronic Engine Controller 1), nguồn 0x00; tốc độ động cơ ở byte 4–5, 0,125 rpm mỗi bit. Thông điệp dài tới 1785 byte qua giao thức truyền tải BAM/CMDT (Broadcast Announce Message / Connection Mode Data Transfer); địa chỉ nút được thương lượng bằng address claim.
 
-**CANopen (CiA 301)**: COB-ID 11 bit = mã chức năng 4 bit + node ID 7 bit (1–127):
+**CANopen (CiA 301)**: COB-ID (Communication Object Identifier) 11 bit = mã chức năng 4 bit + node ID 7 bit (1–127):
 
 | Đối tượng | COB-ID | | Đối tượng | COB-ID |
 |---|---|---|---|---|
-| NMT | 0x000 | | TPDO1 / RPDO1 | 0x180 / 0x200 + ID |
-| SYNC | 0x080 | | TPDO2 / RPDO2 | 0x280 / 0x300 + ID |
-| EMCY | 0x080 + ID | | TPDO3–4 / RPDO3–4 | 0x380, 0x480 / 0x400, 0x500 + ID |
-| TIME | 0x100 | | SDO (server → client / client → server) | 0x580 / 0x600 + ID |
+| NMT (Network Management) | 0x000 | | TPDO1 (Transmit Process Data Object 1) / RPDO1 (Receive Process Data Object 1) | 0x180 / 0x200 + ID |
+| SYNC (Synchronization object) | 0x080 | | TPDO2 / RPDO2 | 0x280 / 0x300 + ID |
+| EMCY (Emergency) | 0x080 + ID | | TPDO3–4 / RPDO3–4 | 0x380, 0x480 / 0x400, 0x500 + ID |
+| TIME | 0x100 | | SDO (Service Data Object) (server → client / client → server) | 0x580 / 0x600 + ID |
 | | | | Heartbeat | 0x700 + ID |
 
 - **Từ điển đối tượng** (index 16 bit + subindex 8 bit) chứa mọi tham số: 0x1017 chu kỳ heartbeat, 0x1400/0x1600 tham số và ánh xạ RPDO, 0x1800/0x1A00 cho TPDO.
-- **PDO** chở dữ liệu thời gian thực, không có giao thức (tới 8 byte); **SDO** đọc ghi từ điển kiểu hỏi–đáp (lệnh 0x40 đọc, 0x23/0x27/0x2B/0x2F ghi 4/3/2/1 byte, 0x80 hủy).
+- **PDO** (Process Data Object) chở dữ liệu thời gian thực, không có giao thức (tới 8 byte); **SDO** đọc ghi từ điển kiểu hỏi–đáp (lệnh 0x40 đọc, 0x23/0x27/0x2B/0x2F ghi 4/3/2/1 byte, 0x80 hủy).
 - **NMT:** Initialisation → Pre-operational → Operational ↔ Stopped. Lệnh `000# 01 nn` khởi động nút nn; heartbeat byte 0x05 = Operational, 0x7F = Pre-operational.
 - **CiA 402** (driver động cơ, rất phổ biến trên robot): controlword 0x6040, statusword 0x6041, chế độ 0x6060, vận tốc đặt 0x60FF, vị trí thực 0x6064.
 
@@ -396,7 +396,7 @@ $$
 
 **Ví dụ số.** Hai byte đầu là `10 27`. Intel 16 bit từ bit 0: raw = 0x2710 = 10000 → 2500 rpm. Nếu tín hiệu thực ra là Motorola: raw = 0x1027 = 4135 → 1033,75 rpm. Giá trị trông hợp lý nhưng sai: luôn kiểm tra thứ tự byte bằng một giá trị đã biết.
 
-**Bit bắt đầu** của Intel là bit thấp nhất (LSB) của tín hiệu; của Motorola trong DBC là bit cao nhất (MSB), đánh số theo kiểu "răng cưa" (bit 7 của byte 0 là bit 7, bit 0 của byte 1 là bit 8). Đây là nguồn lỗi phổ biến nhất khi viết bộ giải mã tay: dùng thư viện (cantools) thay vì tự tính.
+**Bit bắt đầu** của Intel là bit thấp nhất LSB (Least Significant Bit) của tín hiệu; của Motorola trong DBC (CAN Database) là bit cao nhất MSB (Most Significant Bit), đánh số theo kiểu "răng cưa" (bit 7 của byte 0 là bit 7, bit 0 của byte 1 là bit 8). Đây là nguồn lỗi phổ biến nhất khi viết bộ giải mã tay: dùng thư viện (cantools) thay vì tự tính.
 
 ## 12. Công cụ và quy trình gỡ lỗi
 
@@ -432,7 +432,7 @@ Công cụ thương mại: Vector (CANoe, CANalyzer, CANdb++), PEAK PCAN-USB, Kv
 | Bước | Đo gì | Bình thường |
 |---|---|---|
 | 1. Đầu cuối | Ohm kế giữa CAN_H–CAN_L, tắt nguồn | ≈ 60 Ω |
-| 2. Điện áp tĩnh | Vôn kế khi bật nguồn, bus rảnh | Cả hai dây ≈ 2,5 V so với GND |
+| 2. Điện áp tĩnh | Vôn kế khi bật nguồn, bus rảnh | Cả hai dây ≈ 2,5 V so với GND (Ground) |
 | 3. Dạng sóng | Oscilloscope đo vi sai (hoặc hai kênh trừ nhau) | Cạnh sạch, không vọt lố hay rung kéo dài; 2 V khi dominant |
 | 4. Bit rate, điểm lấy mẫu | Đo độ rộng bit ngắn nhất trên scope; so cấu hình mọi nút | Cùng bit rate và gần cùng điểm lấy mẫu |
 | 5. Bộ đếm lỗi | TEC/REC, trạng thái, số khung lỗi | TEC, REC gần 0 và không tăng |
@@ -450,15 +450,15 @@ Công cụ thương mại: Vector (CANoe, CANalyzer, CANdb++), PEAK PCAN-USB, Kv
 ## 13. An toàn chức năng và bảo mật
 
 - **CRC của CAN chỉ bảo vệ đường truyền.** Nó không phát hiện ECU phát bị treo (gửi lặp một giá trị cũ), dữ liệu sai từ phần mềm, hay khung đến từ nút giả mạo.
-- **Bảo vệ đầu–cuối (E2E, AUTOSAR):** thêm vào payload một **bộ đếm** (alive counter, thường 4 bit) và **checksum** (ví dụ CRC-8 SAE J1850, đa thức 0x1D) tính cả trên Data ID. Bên nhận kiểm: bộ đếm tăng đúng, CRC đúng, khung đến kịp.
+- **Bảo vệ đầu–cuối (E2E (End-to-End), AUTOSAR (AUTomotive Open System ARchitecture)):** thêm vào payload một **bộ đếm** (alive counter, thường 4 bit) và **checksum** (ví dụ CRC-8 SAE J1850, đa thức 0x1D) tính cả trên Data ID. Bên nhận kiểm: bộ đếm tăng đúng, CRC đúng, khung đến kịp.
 - **Giám sát timeout:** mỗi khung chu kỳ có hạn chót, thường 2–5 lần chu kỳ; quá hạn thì vào trạng thái an toàn (dừng động cơ). Mất heartbeat là sự kiện an toàn, không chỉ là log.
-- **Không có xác thực.** Ai cắm vào bus cũng gửi được mọi ID. Biện pháp: tách bus theo miền và đặt gateway có bộ lọc; AUTOSAR **SecOC** (MAC rút gọn + bộ đếm độ tươi); CAN XL có **CANsec**. Chẩn đoán phải khóa bằng security access và không dùng thuật toán seed/key tự chế.
+- **Không có xác thực.** Ai cắm vào bus cũng gửi được mọi ID. Biện pháp: tách bus theo miền và đặt gateway có bộ lọc; AUTOSAR **SecOC** (Secure Onboard Communication) (MAC (Message Authentication Code) rút gọn + bộ đếm độ tươi); CAN XL có **CANsec**. Chẩn đoán phải khóa bằng security access và không dùng thuật toán seed/key tự chế.
 
 ## 14. Lỗi hay gặp
 
 - **Thử một board mà không bật loopback.** Không có ACK, khung phát lại vô tận.
 - **Gắn đầu cuối ở mọi nút, hoặc không gắn ở đâu.** Đo 60 Ω trước khi nghi phần mềm.
-- **Dùng HSI làm clock cho CAN.** Lỗi chỉ xuất hiện khi nóng lên hoặc khi thêm nút.
+- **Dùng HSI (High-Speed Internal oscillator) làm clock cho CAN.** Lỗi chỉ xuất hiện khi nóng lên hoặc khi thêm nút.
 - **Để mặc định FDCAN nhận mọi khung.** FIFO 3 phần tử tràn ngay khi bus đông.
 - **TX kiểu FIFO cho khung có ưu tiên khác nhau.** Khung khẩn của chính nút bị kẹt sau khung không khẩn.
 - **Coi ACK là xác nhận của nút đích.** Dùng phản hồi ở tầng ứng dụng và timeout.

@@ -1941,6 +1941,68 @@ def can_fd_throughput():
     return f
 
 
+@figure
+def canopen_nmt():
+    f = Fig(720, 330, "NMT: trạng thái của một nút CANopen")
+    f.box(360, 55, 230, 50, "Initialisation|gửi boot-up 0x700+ID [00]", GRAY_L, MUTED)
+    f.box(150, 170, 200, 62, "Pre-operational|SDO, NMT, heartbeat", YELLOW + "40", YELLOW)
+    f.box(570, 170, 200, 62, "Operational|SDO, PDO, SYNC, EMCY", AQUA_L, AQUA)
+    f.box(360, 260, 200, 44, "Stopped|chỉ NMT, heartbeat", ORANGE_L, RED, 12)
+    f.arrow(300, 80, 190, 138, INK, 1.6)
+    f.text(190, 100, "tự động", 11, MUTED)
+    f.arrow(250, 158, 470, 158, INK, 1.6)
+    f.text(360, 150, "0x01 Start", 11, anchor="middle")
+    f.arrow(470, 184, 250, 184, INK, 1.6)
+    f.text(360, 200, "0x80 Pre-operational", 11, anchor="middle")
+    f.arrow(130, 203, 290, 252, INK, 1.4)
+    f.arrow(590, 203, 430, 252, INK, 1.4)
+    f.text(190, 245, "0x02 Stop", 11, MUTED)
+    f.text(520, 245, "0x02 Stop", 11, MUTED)
+    f.text(20, 320, "0x81 Reset node và 0x82 Reset communication đưa nút về Initialisation từ mọi trạng thái.", 11, MUTED)
+    return f
+
+
+@figure
+def canopen_sdo_block():
+    f = Fig(720, 330, "SDO block download: ví dụ node 5 ghi 0x1F50:1")
+    f.text(130, 40, "Client (master)", 13, bold=True, anchor="middle")
+    f.text(590, 40, "Server (node 5)", 13, bold=True, anchor="middle")
+    f.path([(130, 52), (130, 318)], MUTED, 1.4)
+    f.path([(590, 52), (590, 318)], MUTED, 1.4)
+    rows = [(75, True, "0x605  C6 50 1F 01 <kích thước>", "khởi đầu, hỗ trợ CRC"),
+            (110, False, "0x585  A4 50 1F 01 <blksize>", "chấp nhận, blksize ≤ 127"),
+            (150, True, "0x605  seq 1 … blksize (7 byte mỗi đoạn)", "không ACK từng đoạn"),
+            (190, False, "0x585  A2 <ackseq> <blksize mới>", "ACK một lần cho cả block"),
+            (230, True, "0x605  C1 | n<<2  <CRC-16>", "kết thúc, n = byte đệm"),
+            (270, False, "0x585  A1", "xác nhận kết thúc")]
+    for y, right, label, note in rows:
+        if right:
+            f.arrow(135, y, 585, y, BLUE, 1.8)
+        else:
+            f.arrow(585, y, 135, y, ORANGE, 1.8)
+        f.text(360, y - 7, label, 11, anchor="middle")
+        f.text(360, y + 14, note, 10, MUTED, anchor="middle")
+    f.text(20, 312, "Mất đoạn: ackseq nhỏ hơn số đã gửi; client gửi lại từ đoạn ackseq + 1 trong block kế tiếp.", 11, MUTED)
+    return f
+
+
+@figure
+def canopen_busload():
+    f = Fig(720, 300, "Tải bus của PDO hai chiều 8 byte mỗi chu kỳ SYNC (1 Mbit/s, không nhồi bit)")
+    a = f.axes(60, 30, 420, 220, (1, 10), (0, 200), "", "chu kỳ SYNC (ms)", "tải bus (%)", (1, 2, 3, 5, 7, 10), (0, 50, 100, 150, 200))
+    for nodes, c in ((4, BLUE), (8, ORANGE), (16, RED)):
+        bits = 47 + nodes * 2 * 111
+        a.fn(lambda t, b=bits: b / 1e6 / (t * 1e-3) * 100, c, 200, 2.2)
+    a.hline(50, MUTED)
+    a.hline(100, RED)
+    f.legend(500, 60, [(BLUE, "4 nút"), (ORANGE, "8 nút"), (RED, "16 nút")], 22)
+    f.text(500, 150, "Khung 8 byte: 111 bit; SYNC: 47 bit.", 12, MUTED)
+    f.text(500, 168, "8 nút: 1823 bit mỗi chu kỳ,", 12, MUTED)
+    f.text(500, 186, "5 ms → 36,5%; 1 ms → 182%.", 12, MUTED)
+    f.text(500, 210, "Đường xám: mục tiêu 50%.", 12, MUTED)
+    return f
+
+
 # ---------------------------------------------------------------- 01–03 (mở rộng)
 
 @figure

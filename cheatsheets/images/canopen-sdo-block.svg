@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>SDO block download: ví dụ node 5 ghi 0x1F50:1</title>
+<rect width="720" height="330" fill="#fff"/>
+<text x="130.0" y="40.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Client (master)</tspan></text>
+<text x="590.0" y="40.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Server (node 5)</tspan></text>
+<path d="M130.0 52.0 L130.0 318.0" fill="none" stroke="#666666" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590.0 52.0 L590.0 318.0" fill="none" stroke="#666666" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M135.0 75.0 L577.0 75.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M585.0 75.0 L577.0 78.6 L577.0 71.4 Z" fill="#257de0" stroke="#257de0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="68.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x605  C6 50 1F 01 &lt;kích thước&gt;</tspan></text>
+<text x="360.0" y="89.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>khởi đầu, hỗ trợ CRC</tspan></text>
+<path d="M585.0 110.0 L143.0 110.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M135.0 110.0 L143.0 106.4 L143.0 113.6 Z" fill="#f47230" stroke="#f47230" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="103.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x585  A4 50 1F 01 &lt;blksize&gt;</tspan></text>
+<text x="360.0" y="124.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>chấp nhận, blksize ≤ 127</tspan></text>
+<path d="M135.0 150.0 L577.0 150.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M585.0 150.0 L577.0 153.6 L577.0 146.4 Z" fill="#257de0" stroke="#257de0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="143.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x605  seq 1 … blksize (7 byte mỗi đoạn)</tspan></text>
+<text x="360.0" y="164.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>không ACK từng đoạn</tspan></text>
+<path d="M585.0 190.0 L143.0 190.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M135.0 190.0 L143.0 186.4 L143.0 193.6 Z" fill="#f47230" stroke="#f47230" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="183.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x585  A2 &lt;ackseq&gt; &lt;blksize mới&gt;</tspan></text>
+<text x="360.0" y="204.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>ACK một lần cho cả block</tspan></text>
+<path d="M135.0 230.0 L577.0 230.0" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M585.0 230.0 L577.0 233.6 L577.0 226.4 Z" fill="#257de0" stroke="#257de0" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="223.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x605  C1 | n&lt;&lt;2  &lt;CRC-16&gt;</tspan></text>
+<text x="360.0" y="244.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>kết thúc, n = byte đệm</tspan></text>
+<path d="M585.0 270.0 L143.0 270.0" fill="none" stroke="#f47230" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M135.0 270.0 L143.0 266.4 L143.0 273.6 Z" fill="#f47230" stroke="#f47230" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="263.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x585  A1</tspan></text>
+<text x="360.0" y="284.0" font-size="10" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>xác nhận kết thúc</tspan></text>
+<text x="20.0" y="312.0" font-size="11" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Mất đoạn: ackseq nhỏ hơn số đã gửi; client gửi lại từ đoạn ackseq + 1 trong block kế tiếp.</tspan></text>
+</svg>

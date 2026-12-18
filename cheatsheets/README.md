@@ -1,6 +1,6 @@
 # Cheatsheets – kiến thức nền cho 5 giáo trình
 
-18 bản tóm tắt để tra cứu nhanh: công thức, hình minh họa, ví dụ số, lỗi hay gặp và nguồn tài liệu. Chúng không thay cho bài học trong từng giáo trình.
+19 bản tóm tắt để tra cứu nhanh: công thức, hình minh họa, ví dụ số, lỗi hay gặp và nguồn tài liệu. Chúng không thay cho bài học trong từng giáo trình.
 
 | # | Môn | Nội dung chính | HTML | PDF |
 |---|---|---|---|---|
@@ -22,18 +22,19 @@
 | 16 | [Bản đồ, scan matching và lập kế hoạch](16-ban-do-va-lap-ke-hoach-robot.md) | Log-odds, ICP, costmap, Hybrid-A*, Pure Pursuit, ATE/RPE | [HTML](export/16-ban-do-va-lap-ke-hoach-robot.html) | [PDF](export/16-ban-do-va-lap-ke-hoach-robot.pdf) |
 | 17 | [Xử lý ảnh cổ điển](17-xu-ly-anh.md) | Otsu, lọc, Canny, Harris, ORB, hình thái học, PSNR | [HTML](export/17-xu-ly-anh.html) | [PDF](export/17-xu-ly-anh.pdf) |
 | 18 | [CAN bus chuyên sâu](18-can-bus.md) | Phân xử, khung, bit timing, lỗi, CAN FD, tải bus, FDCAN, ISO-TP/UDS, J1939, CANopen, DBC | [HTML](export/18-can-bus.html) | [PDF](export/18-can-bus.pdf) |
+| 19 | [CANopen](19-canopen.md) | COB-ID, OD/EDS, NMT, SDO (block), PDO và tải bus, EMCY, LSS, CiA 402, update firmware qua CiA 302-3 | [HTML](export/19-canopen.html) | [PDF](export/19-canopen.pdf) |
 
 ## Cần môn nào cho giáo trình nào
 
 ● cần trước khi học · ○ hữu ích khi gặp
 
-| Giáo trình | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| AI Engineering | ● | ● | ● | ○ | | | | | | ● | ○ | ○ | ● | | ○ | | | |
-| Computer Vision | ● | ● | ● | ● | ○ | ● | ○ | ● | ● | ● | ○ | | ○ | ○ | | ○ | ● | |
-| Embedded Systems | | ○ | ○ | | ● | ● | ● | | | | ● | ○ | | ● | ○ | | | ● |
-| Network Infrastructure | | | ○ | | ○ | | | | | | ● | ● | | | ● | | | ○ |
-| SLAM & Nav2 | ● | ● | ● | ● | | ○ | ○ | ● | ● | | ○ | | | ○ | ○ | ● | ○ | ○ |
+| Giáo trình | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AI Engineering | ● | ● | ● | ○ | | | | | | ● | ○ | ○ | ● | | ○ | | | | |
+| Computer Vision | ● | ● | ● | ● | ○ | ● | ○ | ● | ● | ● | ○ | | ○ | ○ | | ○ | ● | | |
+| Embedded Systems | | ○ | ○ | | ● | ● | ● | | | | ● | ○ | | ● | ○ | | | ● | ○ |
+| Network Infrastructure | | | ○ | | ○ | | | | | | ● | ● | | | ● | | | ○ | ○ |
+| SLAM & Nav2 | ● | ● | ● | ● | | ○ | ○ | ● | ● | | ○ | | | ○ | ○ | ● | ○ | ○ | |
 
 ## Sửa và xuất lại
 

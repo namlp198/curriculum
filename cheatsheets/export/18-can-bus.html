@@ -162,7 +162,7 @@ math[display="block"] { margin: .7em 0; }
 <td>Vài m</td>
 <td>Trên mạch in</td>
 <td>Trên mạch in</td>
-<td>40 m ở 1 Mbit/s tới khoảng 500 m ở 125 kbit/s</td>
+<td>40 m ở 1 Mbit/s tới khoảng 500 m ở 100 kbit/s</td>
 </tr>
 </tbody>
 </table>
@@ -197,7 +197,7 @@ math[display="block"] { margin: .7em 0; }
 <td>CAN XL</td>
 <td>ISO 11898-1:2024</td>
 <td>Tới 2048 byte</td>
-<td>Tới 10–20 Mbit/s với transceiver SIC XL</td>
+<td>Tới 20 Mbit/s với transceiver SIC XL</td>
 <td>Cho tải lớn, có thể chở khung Ethernet</td>
 </tr>
 </tbody>
@@ -232,7 +232,7 @@ math[display="block"] { margin: .7em 0; }
 </tbody>
 </table>
 <ul>
-<li><strong>Vì sao chịu nhiễu:</strong> nhiễu cảm ứng lên cặp dây xoắn gần như bằng nhau ở hai dây; bộ thu chỉ đọc hiệu điện áp nên nhiễu đồng pha bị triệt. Dải đồng pha của transceiver theo ISO 11898-2 là −2 V tới +7 V.</li>
+<li><strong>Vì sao chịu nhiễu:</strong> nhiễu cảm ứng lên cặp dây xoắn gần như bằng nhau ở hai dây; bộ thu chỉ đọc hiệu điện áp nên nhiễu đồng pha bị triệt. Dải đồng pha theo ISO 11898 là −2 V tới +7 V; nhiều transceiver chịu được ±12 V (ví dụ TCAN1044V).</li>
 <li><strong>Recessive không có ai lái:</strong> điện áp về 2,5 V nhờ điện trở. Đây là lý do một bit 0 của bất kỳ nút nào cũng &quot;thắng&quot; (wired-AND).</li>
 </ul>
 <p><strong>Điện trở đầu cuối.</strong> 120 Ω ở <strong>hai đầu vật lý</strong> của bus (bằng trở kháng đặc tính của cáp xoắn): chống phản xạ và giúp bus xả nhanh từ dominant về recessive.</p>
@@ -280,7 +280,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Nhánh rẽ (stub)</td>
-<td>≤ 0,3 m ở 1 Mbit/s; tốc độ càng cao càng phải ngắn</td>
+<td>≤ 0,3 m ở 1 Mbit/s; tốc độ càng cao càng phải ngắn. CAN FD: cỡ cm, không phải cỡ m</td>
 </tr>
 <tr>
 <td>Đầu cuối chia đôi</td>
@@ -291,8 +291,12 @@ math[display="block"] { margin: .7em 0; }
 <td>Các nút phải chung đất tham chiếu (hoặc dùng transceiver cách ly như ISO1042) khi có động cơ công suất</td>
 </tr>
 <tr>
-<td>Transceiver</td>
-<td>3,3 V: SN65HVD230 (Classical); có CAN FD: TJA1051/TJA1441, TCAN1042/TCAN1044, MCP2562FD</td>
+<td>Transceiver 3,3 V</td>
+<td>SN65HVD230: nguồn 3–3,6 V, chỉ Classical CAN tới 1 Mbit/s</td>
+</tr>
+<tr>
+<td>Transceiver 5 V, CAN FD</td>
+<td>Với MCU 3,3 V phải chọn bản có chân VIO: TJA1051T/3 (5 Mbit/s), TCAN1044V (8 Mbit/s), MCP2562FD (8 Mbit/s). Bản TJA1051 không có VIO dùng mức logic theo VCC 5 V</td>
 </tr>
 </tbody>
 </table>
@@ -303,16 +307,18 @@ math[display="block"] { margin: .7em 0; }
 <th>1 Mbit/s</th>
 <th>500 kbit/s</th>
 <th>250 kbit/s</th>
-<th>125 kbit/s</th>
+<th>100 kbit/s</th>
+<th>50 kbit/s</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Chiều dài bus gợi ý</td>
+<td>Chiều dài bus gợi ý (TI SLLA270)</td>
 <td>40 m</td>
 <td>100 m</td>
-<td>250 m</td>
+<td>200 m</td>
 <td>500 m</td>
+<td>1000 m</td>
 </tr>
 </tbody>
 </table>
@@ -440,7 +446,7 @@ math[display="block"] { margin: .7em 0; }
 <p><strong>Khung mở rộng (2.0B)</strong> sau 11 bit ID cơ sở có SRR (recessive, thay chỗ RTR), IDE = 1, 18 bit ID mở rộng, RTR, r1, r0. Tổng 20 bit dài hơn khung chuẩn.</p>
 <p><strong>Remote frame</strong> yêu cầu nút khác gửi data frame cùng ID; DLC phải khớp với khung được yêu cầu. Hầu như không còn dùng trong thiết kế mới (CANopen khuyên tránh) và không tồn tại trong CAN FD.</p>
 <p><strong>Bit stuffing.</strong> Từ SOF tới hết CRC, sau 5 bit giống nhau liên tiếp, bên phát chèn 1 bit ngược lại; bên nhận tự bỏ đi. Mục đích: luôn có cạnh để các nút đồng bộ lại (CAN không có dây clock), và dành chuỗi 6 bit giống nhau làm <strong>cờ lỗi</strong>. Các trường cố định (CRC delimiter, ACK, EOF) không bị nhồi.</p>
-<p><strong>CRC-15</strong> có khoảng cách Hamming 6: phát hiện mọi tổ hợp tới 5 bit lỗi ngẫu nhiên và mọi lỗi cụm dài ≤ 15 bit trong khung. Classical CAN có điểm yếu đã biết: bit nhồi bị lỗi có thể làm dịch khung và giảm khả năng này; CAN FD (ISO) sửa bằng trường đếm bit nhồi.</p>
+<p><strong>CRC-15</strong> có khoảng cách Hamming 6: phát hiện mọi tổ hợp tới 5 bit lỗi ngẫu nhiên và mọi lỗi cụm ngắn hơn 15 bit (theo đặc tả Bosch). Classical CAN có điểm yếu đã biết: bit nhồi bị lỗi có thể làm dịch khung và giảm khả năng này; CAN FD (ISO) sửa bằng trường đếm bit nhồi.</p>
 <p><strong>ACK chỉ nói &quot;có ít nhất một nút nhận đúng&quot;</strong>, kể cả nút đã lọc bỏ ID đó. ACK không chứng minh nút đích đã xử lý: cần giám sát timeout ở tầng ứng dụng (mục 13).</p>
 <p><strong>Độ dài khung</strong> (gồm IFS 3 bit; <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span> byte dữ liệu; nhồi bit xấu nhất theo Davis và cộng sự):</p>
 <div class="math block">
@@ -508,17 +514,39 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 <tr>
 <td>Điểm lấy mẫu</td>
-<td>Cuối PS1. Classical CAN thường 75–87,5%; CiA và SAE J2284 khuyên khoảng 87,5%</td>
+<td>Cuối PS1. Chọn theo mạng, xem bảng dưới</td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Mạng</th>
+<th>Điểm lấy mẫu khuyến nghị</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CANopen, công nghiệp</td>
+<td>87,5% (dải 85–90%)</td>
+<td>Lấy mẫu muộn cho phép bus dài nhất</td>
+</tr>
+<tr>
+<td>Ô tô</td>
+<td>Khoảng 80%, <strong>không cao hơn</strong></td>
+<td>Lấy mẫu sớm hơn thì bus ngắn hơn nhưng bền hơn (CiA, 2018)</td>
+</tr>
+</tbody>
+</table>
+<p>Không có một con số đúng cho mọi nơi: điều quan trọng là <strong>mọi nút trên bus dùng cùng điểm lấy mẫu</strong>.</p>
 <p><strong>Đồng bộ.</strong> Đồng bộ cứng ở cạnh SOF; sau đó đồng bộ lại ở mỗi cạnh recessive → dominant, chỉnh tối đa SJW. Bit nhồi bảo đảm có cạnh ít nhất mỗi 5 bit, nên sai lệch thạch anh tích lũy có giới hạn.</p>
 <p><strong>Dung sai thạch anh</strong> (mỗi nút, cả hai điều kiện):</p>
 <div class="math block">
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>f</mi><mo>&#x02264;</mo><mfrac><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>1</mn></mrow><mo>&#x0002C;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>2</mn></mrow><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>13</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">T</mi></mrow><mo>&#x02212;</mo><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">S</mi><mn>2</mn></mrow><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x00394;</mi><mi>f</mi><mo>&#x02264;</mo><mfrac><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">J</mi><mi mathvariant="normal">W</mi></mrow></mrow><mrow><mn>20</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">T</mi></mrow></mrow></mfrac></mrow></math>
 </div>
-<p><strong>Ví dụ số.</strong> 80 tq/bit, PROP = 32, PS1 = 37, PS2 = 10, SJW = 10: Δf ≤ 0,49%. Dao động RC nội (HSI của STM32 sai số tới ±1% theo nhiệt độ) không đủ: dùng thạch anh ngoài.</p>
-<p><strong>Ví dụ cấu hình STM32G4 FDCAN, kernel clock 80 MHz</strong> (cùng prescaler cho hai pha theo khuyến nghị CiA 601-3):</p>
+<p><strong>Ví dụ số.</strong> 80 tq/bit, PROP = 47, PS1 = 16, PS2 = 16, SJW = 16: Δf ≤ min(0,78%; 1,0%) = 0,78%. Với điểm lấy mẫu 87,5% (PS2 = SJW = 10) chỉ còn 0,49%: lấy mẫu càng muộn, dung sai càng hẹp. Đặc tả Bosch yêu cầu thạch anh cho toàn dải tốc độ; bộ cộng hưởng gốm chỉ nên dùng tới 125 kbit/s. Đừng dùng dao động RC nội.</p>
+<p><strong>Ví dụ cấu hình STM32G4 FDCAN, kernel clock 80 MHz</strong> (cùng prescaler cho hai pha và prescaler nhỏ nhất có thể, theo khuyến nghị CiA 601-3):</p>
 <table>
 <thead>
 <tr>
@@ -540,10 +568,10 @@ math[display="block"] { margin: .7em 0; }
 <td>2</td>
 <td>25 ns</td>
 <td>80</td>
-<td>69</td>
-<td>10</td>
-<td>10</td>
-<td>87,5%</td>
+<td>63</td>
+<td>16</td>
+<td>16</td>
+<td>80%</td>
 </tr>
 <tr>
 <td>Data (FD)</td>
@@ -558,7 +586,7 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>STM32F446 bxCAN, APB1 45 MHz, 500 kbit/s</strong> (ví dụ trong Module 13): BRP = 9, BS1 = 7, BS2 = 2 → 10 tq, điểm lấy mẫu 80%. Muốn khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%. Mọi nút trên bus nên dùng cùng điểm lấy mẫu.</p>
+<p><strong>STM32F446 bxCAN, APB1 45 MHz, 500 kbit/s</strong> (ví dụ trong Module 13): BRP = 9, BS1 = 7, BS2 = 2 → 10 tq, điểm lấy mẫu 80%. Mạng CANopen cần khoảng 87,5% thì dùng BRP = 6 (15 tq), BS1 = 12, BS2 = 2 → 86,7%.</p>
 <p>Có nhiều tq mỗi bit (16–25 hoặc hơn) thì chỉnh điểm lấy mẫu mịn hơn và SJW lớn hơn, nên chịu được sai lệch thạch anh tốt hơn.</p>
 <h2 id="6-phát-hiện-lỗi-và-cô-lập-lỗi">6. Phát hiện lỗi và cô lập lỗi</h2>
 <table>
@@ -662,7 +690,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Bus Off</td>
 <td>TEC &gt; 255</td>
-<td>Ngắt khỏi bus hoàn toàn; chỉ quay lại sau 128 lần thấy 11 bit recessive liên tiếp, và (tùy bộ điều khiển) phần mềm cho phép</td>
+<td>Ngắt khỏi bus hoàn toàn; chỉ quay lại sau 128 lần thấy 11 bit recessive liên tiếp, và (tùy bộ điều khiển) phần mềm cho phép. FDCAN của STM32 đếm 129 lần</td>
 </tr>
 </tbody>
 </table>
@@ -776,12 +804,12 @@ math[display="block"] { margin: .7em 0; }
 </tr>
 </tbody>
 </table>
-<p><strong>Bù trễ transceiver (TDC).</strong> Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một <strong>điểm lấy mẫu thứ cấp</strong> dời đi theo trễ đo được. Bật TDC khi tốc độ dữ liệu trên khoảng 1 Mbit/s; trên STM32 thường đặt offset bằng DataPrescaler × DataTimeSeg1.</p>
-<p><strong>Điểm lấy mẫu pha dữ liệu</strong> thường 70–80% (CiA 601-3), sớm hơn pha nominal vì không cần bù khứ hồi. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.</p>
+<p><strong>Bù trễ transceiver (TDC).</strong> Ở pha dữ liệu nhanh, trễ vòng TX → bus → RX của transceiver (thường 100–250 ns) có thể dài hơn một bit (200 ns ở 5 Mbit/s). Bên phát khi đó không so sánh bit vừa phát với bit đang đọc mà với một <strong>điểm lấy mẫu thứ cấp</strong> dời đi theo trễ đo được. CiA 601-3 khuyên bật TDC khi tốc độ dữ liệu trên 1 Mbit/s, với prescaler pha dữ liệu bằng 1 hoặc 2. Trên STM32, vị trí lấy mẫu thứ cấp = trễ đo được + offset (TDCO, tính bằng chu kỳ kernel clock); đặt offset gần điểm lấy mẫu pha dữ liệu, ví dụ DataPrescaler × DataTimeSeg1. Tổng phải nhỏ hơn 6 bit dữ liệu và không quá 127 chu kỳ.</p>
+<p><strong>Điểm lấy mẫu pha dữ liệu</strong> độc lập với pha phân xử và không cần bù khứ hồi. CiA không đưa ra một con số chung: nó phụ thuộc độ bất đối xứng của bit trên mạng cụ thể. Giá trị 70–80% là điểm khởi đầu hay gặp; SAE J2284-4 và J2284-5 định sẵn tham số cho 2 và 5 Mbit/s. Ở tốc độ dữ liệu cao, đối xứng cạnh lên/xuống của transceiver và chất lượng dây (nhánh rẽ, đầu cuối) quan trọng hơn chiều dài.</p>
 <ul>
 <li><strong>Không trộn nút Classical CAN thuần vào bus có khung FD.</strong> Nút cũ thấy bit FDF là lỗi Form, phát cờ lỗi và phá mọi khung FD. Dùng transceiver/bộ điều khiển &quot;FD-tolerant&quot;, tách bus, hoặc chỉ gửi khung Classical.</li>
 <li><strong>ISO CAN FD và non-ISO CAN FD</strong> (bản Bosch đầu tiên, không có stuff count) không tương thích; chọn ISO.</li>
-<li><strong>CAN XL</strong> (ISO 11898-1:2024) tăng dữ liệu tới 2048 byte, tách &quot;ưu tiên&quot; 11 bit khỏi trường chấp nhận 32 bit, dùng transceiver SIC XL ở pha dữ liệu; hướng tới thay một phần Ethernet 10BASE-T1S trong xe.</li>
+<li><strong>CAN XL</strong> (ISO 11898-1:2024) tăng dữ liệu tới 2048 byte, tách &quot;ưu tiên&quot; 11 bit khỏi trường chấp nhận 32 bit; muốn đạt 20 Mbit/s phải dùng transceiver CAN SIC XL.</li>
 </ul>
 <h2 id="8-tải-bus-và-thời-gian-đáp-ứng">8. Tải bus và thời gian đáp ứng</h2>
 <div class="math block">
@@ -871,14 +899,18 @@ math[display="block"] { margin: .7em 0; }
 </table>
 <p><strong>Bộ lọc mask:</strong> khung được nhận khi <code>(ID &amp; mask) == (filter_id &amp; mask)</code>. Ví dụ filter 0x120, mask 0x7F0 nhận 0x120–0x12F.</p>
 <pre><code><span class="cm">/* STM32G4 FDCAN: 500 kbit/s nominal, 2 Mbit/s data, kernel clock 80 MHz */</span>
+<span class="cm">/* Chưa biên dịch hay chạy trên board; tên hàm và hằng số đã đối chiếu với stm32g4xx_hal_fdcan.h */</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">ClockDivider</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">FDCAN_CLOCK_DIV1</span><span class="p">;</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">FrameFormat</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">FDCAN_FRAME_FD_BRS</span><span class="p">;</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Mode</span><span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">FDCAN_MODE_NORMAL</span><span class="p">;</span><span class="w">     </span><span class="cm">/* thử một board: FDCAN_MODE_EXTERNAL_LOOPBACK */</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">AutoRetransmission</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">ENABLE</span><span class="p">;</span>
-<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalPrescaler</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">  </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalTimeSeg1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">69</span><span class="p">;</span>
-<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalTimeSeg2</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalSyncJumpWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">TransmitPause</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">DISABLE</span><span class="p">;</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">ProtocolException</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">DISABLE</span><span class="p">;</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalPrescaler</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">  </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalTimeSeg1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">63</span><span class="p">;</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalTimeSeg2</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">NominalSyncJumpWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">DataPrescaler</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">  </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">DataTimeSeg1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">DataTimeSeg2</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">  </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">DataSyncJumpWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">StdFiltersNbr</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">StdFiltersNbr</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">ExtFiltersNbr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="n">hfdcan1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">TxFifoQueueMode</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">FDCAN_TX_QUEUE_OPERATION</span><span class="p">;</span><span class="w"> </span><span class="cm">/* phát theo ID, tránh đảo ưu tiên */</span>
 <span class="n">HAL_FDCAN_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hfdcan1</span><span class="p">);</span>
 
@@ -889,6 +921,7 @@ math[display="block"] { margin: .7em 0; }
 <span class="cm">/* Không để mặc định "nhận tất cả": từ chối khung không khớp và remote frame */</span>
 <span class="n">HAL_FDCAN_ConfigGlobalFilter</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hfdcan1</span><span class="p">,</span><span class="w"> </span><span class="n">FDCAN_REJECT</span><span class="p">,</span><span class="w"> </span><span class="n">FDCAN_REJECT</span><span class="p">,</span>
 <span class="w">                             </span><span class="n">FDCAN_REJECT_REMOTE</span><span class="p">,</span><span class="w"> </span><span class="n">FDCAN_REJECT_REMOTE</span><span class="p">);</span>
+<span class="cm">/* Phải gọi trước HAL_FDCAN_Start, nếu không HAL trả HAL_ERROR */</span>
 <span class="n">HAL_FDCAN_ConfigTxDelayCompensation</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hfdcan1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="n">HAL_FDCAN_EnableTxDelayCompensation</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hfdcan1</span><span class="p">);</span>
 <span class="n">HAL_FDCAN_ActivateNotification</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hfdcan1</span><span class="p">,</span><span class="w"> </span><span class="n">FDCAN_IT_RX_FIFO0_NEW_MESSAGE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">FDCAN_IT_BUS_OFF</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
@@ -926,7 +959,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>First Frame</td>
 <td><code>1L LL</code></td>
-<td>Độ dài 12 bit (≤ 4095 byte), 6 byte dữ liệu đầu</td>
+<td>Độ dài 12 bit (≤ 4095 byte), 6 byte dữ liệu đầu. Từ bản 2016: <code>10 00</code> + độ dài 32 bit cho thông điệp dài hơn</td>
 </tr>
 <tr>
 <td>Consecutive Frame</td>
@@ -1022,7 +1055,7 @@ math[display="block"] { margin: .7em 0; }
 <tr>
 <td>Trường</td>
 <td>Ưu tiên</td>
-<td>EDP</td>
+<td>EDP (dự trữ)</td>
 <td>DP</td>
 <td>PF</td>
 <td>PS</td>
@@ -1130,7 +1163,7 @@ VAL_ 256 Gear 0 "P" 1 "R" 2 "N" 3 "D" ;
 <p><strong>Bit bắt đầu</strong> của Intel là bit thấp nhất (LSB) của tín hiệu; của Motorola trong DBC là bit cao nhất (MSB), đánh số theo kiểu &quot;răng cưa&quot; (bit 7 của byte 0 là bit 7, bit 0 của byte 1 là bit 8). Đây là nguồn lỗi phổ biến nhất khi viết bộ giải mã tay: dùng thư viện (cantools) thay vì tự tính.</p>
 <h2 id="12-công-cụ-và-quy-trình-gỡ-lỗi">12. Công cụ và quy trình gỡ lỗi</h2>
 <pre><code><span class="c1"># Linux SocketCAN</span>
-sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">500000</span><span class="w"> </span>sample-point<span class="w"> </span><span class="m">0</span>.875<span class="w"> </span>restart-ms<span class="w"> </span><span class="m">100</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">500000</span><span class="w"> </span>sample-point<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span>restart-ms<span class="w"> </span><span class="m">100</span>
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>can<span class="w"> </span>bitrate<span class="w"> </span><span class="m">500000</span><span class="w"> </span>dbitrate<span class="w"> </span><span class="m">2000000</span><span class="w"> </span>fd<span class="w"> </span>on<span class="w">     </span><span class="c1"># CAN FD</span>
 sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>can0<span class="w"> </span>up
 ip<span class="w"> </span>-details<span class="w"> </span>-statistics<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>can0<span class="w">    </span><span class="c1"># trạng thái ERROR-ACTIVE/PASSIVE/BUS-OFF, berr-counter tx/rx</span>
@@ -1250,19 +1283,25 @@ candump<span class="w"> </span>-l<span class="w"> </span>can0<span class="w"> </
 <li><strong>Cắm nút Classical vào bus có khung FD.</strong> Phá mọi khung FD.</li>
 </ul>
 <h2 id="nguồn">Nguồn</h2>
+<p><strong>Đã mở và đối chiếu</strong> (tháng 12/2026):</p>
 <ol>
-<li>ISO 11898-1:2015 <em>Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical signalling</em> (Classical CAN và CAN FD); ISO 11898-1:2024 (thêm CAN XL).</li>
-<li>ISO 11898-2:2016 <em>Part 2: High-speed medium access unit</em> (transceiver, mức điện áp, dải đồng pha).</li>
-<li>Robert Bosch GmbH, <em>CAN Specification Version 2.0</em>, 1991; <em>CAN with Flexible Data-Rate Specification Version 1.0</em>, 2012.</li>
-<li>CAN in Automation, <em>CiA 601-3: CAN FD system design — bit-timing</em>, và <em>CiA 301: CANopen application layer and communication profile</em>, <em>CiA 402: Drives and motion control</em>: <a href="https://www.can-cia.org/">https://www.can-cia.org/</a>.</li>
-<li>R. I. Davis, A. Burns, R. J. Bril, J. J. Lukkien, &quot;Controller Area Network (CAN) Schedulability Analysis: Refuted, Revisited and Revised&quot;, <em>Real-Time Systems</em>, 2007: <a href="https://doi.org/10.1007/s11241-007-9012-7">https://doi.org/10.1007/s11241-007-9012-7</a>. Mục 4, 8.</li>
-<li>Texas Instruments, <em>SLLA270: Controller Area Network Physical Layer Requirements</em>, 2008: <a href="https://www.ti.com/lit/an/slla270/slla270.pdf">https://www.ti.com/lit/an/slla270/slla270.pdf</a>; NXP, <em>AN10373: CAN bit timing / TJA1051 application hints</em>. Mục 2, 5.</li>
-<li>STMicroelectronics, <em>RM0440 Reference Manual STM32G4</em> (FDCAN) và <em>AN5348: Introduction to FDCAN peripherals for STM32 product classes</em>: <a href="https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-product-classes-stmicroelectronics.pdf">https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-product-classes-stmicroelectronics.pdf</a>; <em>RM0390</em> (bxCAN STM32F446).</li>
-<li>ISO 15765-2 (ISO-TP), ISO 14229-1 (UDS), SAE J1979 (OBD-II), SAE J1939-21 và J1939-71.</li>
-<li>AUTOSAR, <em>Specification of SW-C End-to-End Communication Protection Library</em> và <em>Specification of Secure Onboard Communication (SecOC)</em>: <a href="https://www.autosar.org/">https://www.autosar.org/</a>.</li>
-<li>Linux kernel documentation, <em>SocketCAN — Controller Area Network</em>: <a href="https://docs.kernel.org/networking/can.html">https://docs.kernel.org/networking/can.html</a>; can-utils: <a href="https://github.com/linux-can/can-utils">https://github.com/linux-can/can-utils</a>; cantools: <a href="https://cantools.readthedocs.io/">https://cantools.readthedocs.io/</a>.</li>
-<li>Inside Embedded (Polezero), <em>Everything About CAN Bus | CAN Protocol Explained: Arbitration, Frames, CAN FD, STM32 &amp; DBC</em> (video, khoảng 1 giờ 10 phút): <a href="https://www.youtube.com/watch?v=aAR7xyTaXIo">https://www.youtube.com/watch?v=aAR7xyTaXIo</a>. Dùng làm khung nội dung; các con số đã đối chiếu lại với chuẩn và tài liệu nhà sản xuất ở trên.</li>
+<li>Robert Bosch GmbH, <em>CAN Specification Version 2.0</em>, 1991: <a href="https://customdesignspros.github.io/wp-content/uploads/CAN-specification.pdf">https://customdesignspros.github.io/wp-content/uploads/CAN-specification.pdf</a>. CRC-15, luật TEC/REC, ngoại lệ ACK, phục hồi Bus Off, yêu cầu thạch anh (mục 3, 4, 5, 6).</li>
+<li>Texas Instruments, <em>SLLA270: Controller Area Network Physical Layer Requirements</em>, 2008: <a href="https://www.ti.com/lit/an/slla270/slla270.pdf">https://www.ti.com/lit/an/slla270/slla270.pdf</a>. Chiều dài bus, nhánh rẽ, đầu cuối, dải đồng pha, trễ (mục 2, 5).</li>
+<li>H. Zeltwanger, &quot;Recommendation for the CAN FD bit-timing&quot;, <em>CAN Newsletter</em> 1/2018 (tóm tắt CiA 601-3): <a href="https://www.can-cia.org/fileadmin/cia/documents/publications/cnlm/march_2018/18-1_p28_recommendation_for_the_canfd_bit-timing_holger_zeltwanger_cia.pdf">https://www.can-cia.org/fileadmin/cia/documents/publications/cnlm/march_2018/18-1_p28_recommendation_for_the_canfd_bit-timing_holger_zeltwanger_cia.pdf</a>. Điểm lấy mẫu, prescaler, SJW, TDC (mục 5, 7).</li>
+<li>CAN in Automation, <em>CAN FD – The basic idea</em>: <a href="https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea">https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea</a>; <em>CAN XL</em>: <a href="https://www.can-cia.org/can-knowledge/can-xl">https://www.can-cia.org/can-knowledge/can-xl</a>. Mục 7.</li>
+<li>STMicroelectronics, <em>AN5348: Introduction to FDCAN peripherals for STM32 MCUs</em>: <a href="https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-product-classes-stmicroelectronics.pdf">https://www.st.com/resource/en/application_note/an5348-introduction-to-fdcan-peripherals-for-stm32-product-classes-stmicroelectronics.pdf</a>; <em>STM32G4 FDCAN</em> (tài liệu đào tạo): <a href="https://www.st.com/resource/en/product_training/STM32G4-Peripheral-Flexible_Datarate_Controller_Area_Network_FDCAN.pdf">https://www.st.com/resource/en/product_training/STM32G4-Peripheral-Flexible_Datarate_Controller_Area_Network_FDCAN.pdf</a>. Mục 7, 9.</li>
+<li>STMicroelectronics, mã nguồn HAL STM32G4 FDCAN: <a href="https://github.com/STMicroelectronics/stm32g4xx-hal-driver">https://github.com/STMicroelectronics/stm32g4xx-hal-driver</a>; <em>How to recover from Bus-Off state with FDCAN on STM32 MCUs</em>: <a href="https://community.st.com/stm32-mcus-60/how-to-recover-from-bus-off-state-with-fdcan-on-stm32-mcus-158678">https://community.st.com/stm32-mcus-60/how-to-recover-from-bus-off-state-with-fdcan-on-stm32-mcus-158678</a>. Mục 9.</li>
+<li>Transceiver: NXP TJA1051 (datasheet Rev. 9): <a href="https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf">https://www.nxp.com/docs/en/data-sheet/TJA1051.pdf</a>; TI TCAN1044V: <a href="https://www.ti.com/product/TCAN1044V">https://www.ti.com/product/TCAN1044V</a>; TI SN65HVD230: <a href="https://www.ti.com/product/SN65HVD230">https://www.ti.com/product/SN65HVD230</a>; TI ISO1042: <a href="https://www.ti.com/product/ISO1042">https://www.ti.com/product/ISO1042</a>. Mục 2.</li>
+<li>Nguồn thứ cấp cho tầng trên: CSS Electronics, <em>J1939 Explained</em>: <a href="https://www.csselectronics.com/pages/j1939-explained-simple-intro-tutorial">https://www.csselectronics.com/pages/j1939-explained-simple-intro-tutorial</a> và <em>CANopen Explained</em>: <a href="https://www.csselectronics.com/pages/canopen-tutorial-simple-intro">https://www.csselectronics.com/pages/canopen-tutorial-simple-intro</a>; Wikipedia, các bài <em>CANopen</em>, <em>ISO 15765-2</em>, <em>Unified Diagnostic Services</em>, <em>OBD-II PIDs</em>, <em>CAN FD</em>. Mục 7, 10.</li>
+<li>Linux kernel documentation, <em>SocketCAN</em>: <a href="https://docs.kernel.org/networking/can.html">https://docs.kernel.org/networking/can.html</a>. Mục 12.</li>
 </ol>
+<p><strong>Tài liệu gốc để tra thêm, chưa mở được nội dung</strong> (trả phí hoặc không tải được), nên đừng coi là đã đối chiếu:</p>
+<ol start="10">
+<li>ISO 11898-1 và 11898-2; CiA 301, 402, 601-3; ISO 15765-2; ISO 14229-1; SAE J1939, J1979, J2284; AUTOSAR E2E và SecOC (toàn bộ mục 13).</li>
+<li>STMicroelectronics, <em>RM0440</em> (STM32G4) và <em>RM0390</em> (STM32F446). Mặc định &quot;nhận khung không khớp vào FIFO0&quot; hiện chỉ dựa vào diễn đàn ST.</li>
+<li>R. I. Davis, A. Burns, R. J. Bril, J. J. Lukkien, &quot;Controller Area Network (CAN) schedulability analysis: Refuted, revisited and revised&quot;, <em>Real-Time Systems</em> 35(3), 2007: <a href="https://doi.org/10.1007/s11241-007-9012-7">https://doi.org/10.1007/s11241-007-9012-7</a>. Mới xác nhận thông tin thư mục; công thức ở mục 4 và 8 chưa so với bản gốc.</li>
+</ol>
+<p><strong>Khung nội dung:</strong> Inside Embedded (Polezero), <em>Everything About CAN Bus | CAN Protocol Explained</em> (video, khoảng 1 giờ 10 phút): <a href="https://www.youtube.com/watch?v=aAR7xyTaXIo">https://www.youtube.com/watch?v=aAR7xyTaXIo</a>, dùng qua bản tóm tắt có mốc thời gian.</p>
 
 </body>
 </html>

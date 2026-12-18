@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Ma trận JᵀJ của bundle adjustment: 4 camera, 10 điểm</title>
+<rect width="700" height="300" fill="#fff"/>
+<rect x="30.0" y="35.0" width="216.0" height="216.0" rx="0" fill="#fff" stroke="#b5b5b5" stroke-width="1"/>
+<rect x="30.0" y="35.0" width="23.4" height="23.4" rx="0" fill="#257de0" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="59.0" width="23.4" height="23.4" rx="0" fill="#257de0" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="83.0" width="23.4" height="23.4" rx="0" fill="#257de0" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="107.0" width="23.4" height="23.4" rx="0" fill="#257de0" stroke="none" stroke-width="1.2"/>
+<rect x="126.0" y="131.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="126.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="131.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="126.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="131.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="126.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="131.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="138.0" y="143.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="138.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="143.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="138.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="143.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="150.0" y="155.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="150.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="155.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="150.0" y="107.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="155.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="162.0" y="167.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="162.0" y="107.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="167.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="162.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="167.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="162.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="167.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="174.0" y="179.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="174.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="179.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="174.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="179.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="186.0" y="191.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="186.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="191.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="186.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="191.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="198.0" y="203.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="198.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="203.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="198.0" y="107.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="203.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="198.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="203.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="210.0" y="215.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="210.0" y="107.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="215.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="210.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="215.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="222.0" y="227.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="222.0" y="35.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="30.0" y="227.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="222.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="227.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="234.0" y="239.0" width="11.4" height="11.4" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<rect x="234.0" y="59.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="54.0" y="239.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="234.0" y="83.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="78.0" y="239.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="234.0" y="107.0" width="11.4" height="23.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<rect x="102.0" y="239.0" width="23.4" height="11.4" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<path d="M126.0 35.0 L126.0 251.0" fill="none" stroke="#191919" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30.0 131.0 L246.0 131.0" fill="none" stroke="#191919" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78.0" y="27.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>camera</tspan></text>
+<text x="186.0" y="27.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>điểm</tspan></text>
+<rect x="290.0" y="60.0" width="13.0" height="13.0" rx="0" fill="#257de0" stroke="none" stroke-width="1.2"/>
+<text x="310.0" y="71.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>U: khối camera (6 × 6), chéo khối</tspan></text>
+<rect x="290.0" y="86.0" width="13.0" height="13.0" rx="0" fill="#00b894" stroke="none" stroke-width="1.2"/>
+<text x="310.0" y="97.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V: khối điểm (3 × 3), chéo khối</tspan></text>
+<rect x="290.0" y="112.0" width="13.0" height="13.0" rx="0" fill="#f47230" stroke="none" stroke-width="1.2"/>
+<text x="310.0" y="123.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>W: camera i nhìn thấy điểm j</tspan></text>
+<text x="290.0" y="160.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Phần bù Schur khử điểm:</tspan></text>
+<text x="290.0" y="182.0" font-size="12" fill="#191919" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>(U − W V</tspan><tspan font-size="0.74em" dy="-0.568em">−1</tspan><tspan dy="0.420em"> W</tspan><tspan font-size="0.74em" dy="-0.568em">T</tspan><tspan dy="0.420em">) δc = r</tspan><tspan font-size="0.74em" dy="0.378em">c</tspan><tspan dy="-0.280em"> − W V</tspan><tspan font-size="0.74em" dy="-0.568em">−1</tspan><tspan dy="0.420em"> r</tspan><tspan font-size="0.74em" dy="0.378em">p</tspan></text>
+<text x="290.0" y="204.0" font-size="12" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>V</tspan><tspan font-size="0.74em" dy="-0.568em">−1</tspan><tspan dy="0.420em"> rẻ vì chỉ là các khối 3 × 3 rời nhau.</tspan></text>
+<text x="290.0" y="222.0" font-size="12" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Hệ còn lại chỉ có kích thước 6 × số camera;</tspan></text>
+<text x="290.0" y="240.0" font-size="12" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>sau đó thế ngược để lấy δp của từng điểm.</tspan></text>
+</svg>

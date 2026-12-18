@@ -1497,6 +1497,260 @@ def ip_morphology():
     return f
 
 
+# ---------------------------------------------------------------- 08 (mở rộng): độ sâu và bundle adjustment
+
+def line_hit(p1, a1, p2, a2):
+    """Giao của hai tia: từ p1 theo góc a1, từ p2 theo góc a2."""
+    d1, d2 = (math.cos(a1), math.sin(a1)), (math.cos(a2), math.sin(a2))
+    den = d1[0] * d2[1] - d1[1] * d2[0]
+    t = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / den
+    return p1[0] + t * d1[0], p1[1] + t * d1[1]
+
+
+@figure
+def ge_triangulation():
+    f = Fig(720, 300, "Vùng bất định khi tam giác hóa theo góc thị sai")
+    X, dl = (0.0, 4.0), math.radians(.5)
+    for k, (b, name) in enumerate(((3.0, "baseline rộng"), (.6, "baseline hẹp"))):
+        ox = 40 + 350 * k
+        sc = 45
+        P = lambda x, y: (ox + 140 + sc * x, 262 - sc * y)
+        c1, c2 = (-b / 2, 0.0), (b / 2, 0.0)
+        a1, a2 = math.atan2(X[1] - c1[1], X[0] - c1[0]), math.atan2(X[1] - c2[1], X[0] - c2[0])
+        par = math.degrees(abs(a1 - a2))
+        poly = [line_hit(c1, a1 + s1 * dl, c2, a2 + s2 * dl) for s1, s2 in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
+        for c, a in ((c1, a1), (c2, a2)):
+            for s_ in (-1, 1):
+                end = line_hit(c, a + s_ * dl, (0, 4.75), 0.0)
+                f.path([P(*c), P(*end)], AXIS, 1, "4 3")
+            f.path([P(*c), P(*line_hit(c, a, (0, 4.75), 0.0))], BLUE, 1.6)
+            f.rect(P(*c)[0] - 9, P(*c)[1] - 2, 18, 12, INK)
+        f.path([P(*q) for q in poly], ORANGE, 1.6, fill=ORANGE_L, close=True)
+        depth = max(q[1] for q in poly) - min(q[1] for q in poly)
+        ix, iy, z = ox + 250, 145, 3 * sc
+        f.rect(ix - 40, iy - 85, 80, 170, "#fff", AXIS, 1, 4)
+        f.path([(ix + z * (q[0] - X[0]), iy - z * (q[1] - X[1])) for q in poly], ORANGE, 1.6, fill=ORANGE_L, close=True)
+        f.circle(ix, iy, 2.5, INK, INK)
+        f.text(ix, iy + 100, "phóng to × 3", 11, MUTED, "middle")
+        f.path([P(*X), (ix - 40, iy)], AXIS, 1, "2 3")
+        f.text(ox + 140, 20, f"{name}: thị sai {vi(par, 1)}°", 13, anchor="middle", bold=True)
+        f.text(ox + 140, 284, f"bất định theo chiều sâu ≈ {vi(depth, 2)} m (điểm ở 4 m, sai số tia ±0,5°)", 11.5, MUTED, "middle")
+    return f
+
+
+@figure
+def ge_stereo():
+    f = Fig(700, 280, "Sai số độ sâu stereo, f = 700 px, σ_d = 0,25 px")
+    a = f.axes(60, 25, 430, 205, (0, 10), (0, .6), "", "khoảng cách Z (m)", "σ_{Z} (m)", range(0, 11, 2), (0, .1, .2, .3, .4, .5, .6), yfmt=vi)
+    for B, c in ((.06, ORANGE), (.12, BLUE), (.24, AQUA)):
+        a.fn(lambda z, B=B: z * z / (700 * B) * .25, c)
+    a.dots([5], [25 / 84 * .25], INK)
+    a.text(5, 25 / 84 * .25, f"5 m: {vi(25 / 84 * .25 * 100, 1)} cm", dx=-8, dy=-8, anchor="end")
+    f.legend(510, 60, [(ORANGE, "B = 6 cm"), (BLUE, "B = 12 cm"), (AQUA, "B = 24 cm")], 24)
+    f.text(510, 150, "σ_{Z} = Z² σ_{d} / (f B)", 12, MUTED)
+    f.text(510, 175, "Gấp đôi khoảng cách: sai số × 4.", 12, MUTED)
+    f.text(510, 193, "Gấp đôi baseline: sai số ÷ 2.", 12, MUTED)
+    return f
+
+
+@figure
+def ge_ba_sparsity():
+    f = Fig(700, 300, "Ma trận JᵀJ của bundle adjustment: 4 camera, 10 điểm")
+    seen = {j: [(j % 4), ((j + 1) % 4)] + ([(j + 2) % 4] if j % 3 == 0 else []) for j in range(10)}
+    nc, npt, c = 4, 10, 4
+    dims = [6] * nc + [3] * npt
+    off = [sum(dims[:i]) for i in range(len(dims))]
+    n = sum(dims)
+    x0, y0 = 30, 35
+    f.rect(x0, y0, n * c, n * c, "#fff", AXIS, 1)
+    def blk(i, j, col):
+        f.rect(x0 + off[j] * c, y0 + off[i] * c, dims[j] * c - .6, dims[i] * c - .6, col)
+    for i in range(nc):
+        blk(i, i, BLUE)
+    for j in range(npt):
+        blk(nc + j, nc + j, AQUA)
+        for i in seen[j]:
+            blk(i, nc + j, ORANGE)
+            blk(nc + j, i, ORANGE)
+    f.path([(x0 + 24 * c, y0), (x0 + 24 * c, y0 + n * c)], INK, 1)
+    f.path([(x0, y0 + 24 * c), (x0 + n * c, y0 + 24 * c)], INK, 1)
+    f.text(x0 + 12 * c, y0 - 8, "camera", 12, anchor="middle")
+    f.text(x0 + (24 + 15) * c, y0 - 8, "điểm", 12, anchor="middle")
+    tx = 290
+    f.rect(tx, 60, 13, 13, BLUE)
+    f.text(tx + 20, 71, "U: khối camera (6 × 6), chéo khối", 12)
+    f.rect(tx, 86, 13, 13, AQUA)
+    f.text(tx + 20, 97, "V: khối điểm (3 × 3), chéo khối", 12)
+    f.rect(tx, 112, 13, 13, ORANGE)
+    f.text(tx + 20, 123, "W: camera i nhìn thấy điểm j", 12)
+    f.text(tx, 160, "Phần bù Schur khử điểm:", 12, bold=True)
+    f.text(tx, 182, "(U − W V^{−1} W^{T}) δc = r_{c} − W V^{−1} r_{p}", 12)
+    f.text(tx, 204, "V^{−1} rẻ vì chỉ là các khối 3 × 3 rời nhau.", 12, MUTED)
+    f.text(tx, 222, "Hệ còn lại chỉ có kích thước 6 × số camera;", 12, MUTED)
+    f.text(tx, 240, "sau đó thế ngược để lấy δp của từng điểm.", 12, MUTED)
+    return f
+
+
+# ---------------------------------------------------------------- 09 (mở rộng): UKF và IMU
+
+def ellipse_pts(m, P, k=2.0, n=80):
+    a, b, d = P[0][0], P[0][1], P[1][1]
+    tr, det = a + d, a * d - b * b
+    l1 = tr / 2 + math.sqrt(max(tr * tr / 4 - det, 0))
+    l2 = tr / 2 - math.sqrt(max(tr * tr / 4 - det, 0))
+    th = .5 * math.atan2(2 * b, a - d)
+    out = []
+    for t in linspace(0, 2 * PI, n):
+        x, y = k * math.sqrt(l1) * math.cos(t), k * math.sqrt(max(l2, 0)) * math.sin(t)
+        out.append((m[0] + x * math.cos(th) - y * math.sin(th), m[1] + x * math.sin(th) + y * math.cos(th)))
+    return out
+
+
+def mean_cov(pts, w=None, wc=None):
+    n = len(pts)
+    w = w or [1 / n] * n
+    wc = wc or w
+    m = (sum(wi * p[0] for wi, p in zip(w, pts)), sum(wi * p[1] for wi, p in zip(w, pts)))
+    P = [[sum(wi * (p[i] - m[i]) * (p[j] - m[j]) for wi, p in zip(wc, pts)) for j in range(2)] for i in range(2)]
+    return m, P
+
+
+@figure
+def es_unscented():
+    f = Fig(700, 300, "Đổi tọa độ cực sang Descartes: EKF, UKF và Monte Carlo")
+    rm, sr, bm, sb = 1.0, .02, PI / 2, math.radians(15)
+    g = lambda r, b: (r * math.cos(b), r * math.sin(b))
+    rnd = random.Random(7)
+    mc = [g(rnd.gauss(rm, sr), rnd.gauss(bm, sb)) for _ in range(700)]
+    m_mc, P_mc = mean_cov(mc)
+    J = [[math.cos(bm), -rm * math.sin(bm)], [math.sin(bm), rm * math.cos(bm)]]
+    S = [[sr * sr, 0], [0, sb * sb]]
+    P_ekf = [[sum(J[i][k] * S[k][k] * J[j][k] for k in range(2)) for j in range(2)] for i in range(2)]
+    nn, kap = 2, 1.0
+    lam = nn + kap - nn
+    sq = math.sqrt(nn + lam)
+    sig = [(rm, bm), (rm + sq * sr, bm), (rm - sq * sr, bm), (rm, bm + sq * sb), (rm, bm - sq * sb)]
+    w = [lam / (nn + lam)] + [1 / (2 * (nn + lam))] * 4
+    ys = [g(*s_) for s_ in sig]
+    m_ut, P_ut = mean_cov(ys, w)
+    a = f.axes(50, 25, 420, 230, (-.75, .75), (.7, 1.08), "", "x", "y", (-.6, -.3, 0, .3, .6), (.7, .8, .9, 1), xfmt=vi, yfmt=vi)
+    for x, y in mc:
+        if not (-.75 < x < .75 and .7 < y < 1.08):
+            continue
+        f.circle(*a.p(x, y), 1.3, "#b9bec6", "none", 0)
+    a.line(*zip(*ellipse_pts(m_mc, P_mc)), MUTED, 1.8, "5 4")
+    a.line(*zip(*ellipse_pts((0, rm), P_ekf)), ORANGE, 2)
+    a.line(*zip(*ellipse_pts(m_ut, P_ut)), BLUE, 2)
+    a.dots([0], [rm], ORANGE, 4.5)
+    a.dots([m_ut[0]], [m_ut[1]], BLUE, 4.5)
+    a.dots([p[0] for p in ys], [p[1] for p in ys], AQUA, 3.5)
+    f.legend(490, 60, [(MUTED, "Monte Carlo (700 mẫu)"), (ORANGE, "EKF: tuyến tính hóa"), (BLUE, "UKF: 5 điểm sigma")], 24)
+    f.text(490, 150, f"Trung bình y: MC {vi(m_mc[1], 3)}, UKF {vi(m_ut[1], 3)},", 12, MUTED)
+    f.text(490, 168, "EKF 1,000.", 12, MUTED)
+    f.text(490, 195, "r ~ N(1; 0,02²), β ~ N(90°; 15°²)", 12, MUTED)
+    f.text(490, 213, "Elip 2σ.", 12, MUTED)
+    return f
+
+
+@figure
+def es_allan():
+    f = Fig(720, 300, "Đường lệch Allan (mô hình) của một con quay MEMS")
+    N, B, K = .005, .0014, 2e-5
+    flat = math.sqrt(2 * math.log(2) / PI) * B
+    sig = lambda t: math.sqrt(N * N / t + flat * flat + K * K * t / 3)
+    lg = math.log10
+    sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+    a = f.axes(70, 25, 430, 220, (.01, 1e4), (-3.3, -1.1), "", "τ (s)", "σ(τ) (°/s)", (.01, .1, 1, 10, 100, 1000, 10000), (-3, -2),
+               logx=True, xfmt=lambda v: f"{v:g}".replace(".", ","), yfmt=lambda v: "10" + str(int(v)).translate(sup))
+    a.fn(lambda t: lg(N / math.sqrt(t)), AXIS, 300, 1.3, "5 4")
+    a.fn(lambda t: lg(K * math.sqrt(t / 3)), AXIS, 300, 1.3, "5 4")
+    a.fn(lambda t: lg(flat), AXIS, 300, 1.3, "5 4")
+    a.fn(lambda t: lg(sig(t)), BLUE, 400, 2.4)
+    a.dots([1, 3], [lg(N), lg(K)], INK)
+    a.text(1, lg(N), "N tại τ = 1 s", dx=8, dy=-6)
+    a.text(3, lg(K), "K tại τ = 3 s", dx=8, dy=14)
+    tmin = min(logspace(-2, 4, 600), key=sig)
+    a.dots([tmin], [lg(sig(tmin))], ORANGE)
+    a.text(tmin, lg(sig(tmin)), "đáy ≈ 0,664 B", anchor="middle", dy=-12)
+    a.text(.02, lg(N / math.sqrt(.02)), "dốc −½", dx=8, dy=16)
+    a.text(9000, lg(sig(9000)), "dốc +½", anchor="end", dx=-4, dy=-14)
+    f.text(520, 60, f"N = {vi(N)} °/s/√Hz", 12)
+    f.text(520, 78, "(ARW 0,3 °/√h)", 12, MUTED)
+    f.text(520, 103, f"B = {vi(B)} °/s (≈ 5 °/h)", 12)
+    f.text(520, 128, "K = 2·10⁻⁵ °/s/√s", 12)
+    f.text(520, 165, "N → nhiễu trắng σ_{g} trong Q", 12, MUTED)
+    f.text(520, 183, "K → bước ngẫu nhiên σ_{bg} của bias", 12, MUTED)
+    f.text(520, 201, "B → độ ổn định bias, để so sánh", 12, MUTED)
+    f.text(520, 219, "giữa các IMU", 12, MUTED)
+    return f
+
+
+# ---------------------------------------------------------------- 10 (mở rộng): huấn luyện và phát hiện
+
+@figure
+def ml_lr_schedule():
+    f = Fig(700, 270, "Lịch learning rate trong 100 nghìn bước")
+    peak, wu, T = 1.0, 5, 100
+    cos = lambda t: peak * t / wu if t < wu else peak * .5 * (1 + math.cos(PI * (t - wu) / (T - wu)))
+    step = lambda t: peak if t < 60 else peak * .1 if t < 85 else peak * .01
+    a = f.axes(70, 25, 420, 200, (0, 100), (0, 1.1), "", "bước (nghìn)", "LR / LR đỉnh", range(0, 101, 20), (0, .25, .5, .75, 1), yfmt=vi)
+    a.fn(cos, BLUE, 500)
+    xs = linspace(0, 100, 1001)
+    a.line(xs, [step(t) for t in xs], ORANGE, 2)
+    a.vline(wu, MUTED)
+    a.text(wu, 1.02, "hết warmup", 11, MUTED, dx=6)
+    f.legend(510, 60, [(BLUE, "warmup + cosine"), (ORANGE, "giảm theo bậc (×0,1)")], 24)
+    f.text(510, 125, "Warmup tuyến tính 5k bước,", 12, MUTED)
+    f.text(510, 143, "rồi LR = ½ LR_{đỉnh}(1 + cos(πt'/T')).", 12, MUTED)
+    f.text(510, 170, "Bậc: giảm 10 lần ở 60k và 85k.", 12, MUTED)
+    return f
+
+
+def iou(a, b):
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    inter = ix * iy
+    area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+    return inter / (area(a) + area(b) - inter)
+
+
+@figure
+def ml_nms():
+    f = Fig(720, 260, "NMS với ngưỡng IoU 0,5")
+    boxes = [((40, 30, 130, 160), .92), ((52, 42, 140, 168), .81), ((32, 20, 118, 150), .60), ((122, 35, 212, 165), .88), ((132, 47, 218, 172), .55)]
+    order = sorted(range(len(boxes)), key=lambda i: -boxes[i][1])
+    keep, drop = [], {}
+    while order:
+        i = order.pop(0)
+        keep.append(i)
+        rest = []
+        for j in order:
+            v = iou(boxes[i][0], boxes[j][0])
+            if v > .5:
+                drop[j] = (i, v)
+            else:
+                rest.append(j)
+        order = rest
+    cols = [BLUE, BLUE, BLUE, ORANGE, ORANGE]
+    for k, title in enumerate(("Trước NMS: 5 hộp", f"Sau NMS: giữ {len(keep)} hộp")):
+        ox = 20 + 360 * k
+        f.text(ox + 125, 22, title, 13, anchor="middle", bold=True)
+        f.rect(ox, 10 + 20, 250, 190, GRAY_L, "none", 0, 4)
+        spots = ["tl", "br", "above", "tr", "below"]
+        for i, (b, sc) in enumerate(boxes):
+            if k == 1 and i not in keep:
+                continue
+            x1, y1, x2, y2 = ox + b[0] - 20, b[1] + 15, ox + b[2] - 20, b[3] + 15
+            f.rect(x1, y1, x2 - x1, y2 - y1, "none", cols[i], 2 if k else 1.4)
+            pos = {"tl": (x1 + 4, y1 + 14, "start"), "br": (x2 - 4, y2 - 5, "end"), "above": (x1, y1 - 4, "start"),
+                   "tr": (x2 - 4, y1 + 14, "end"), "below": (x2, y2 + 13, "end")}[spots[i] if k == 0 else "tl"]
+            f.text(pos[0], pos[1], vi(sc, 2), 11, cols[i], pos[2], bold=True)
+    y = 240
+    txt = "; ".join(f"{vi(boxes[j][1], 2)} bị bỏ (IoU {vi(v, 2)} với {vi(boxes[i][1], 2)})" for j, (i, v) in sorted(drop.items()))
+    f.text(360, y, txt, 11.5, MUTED, "middle")
+    return f
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for func in FIGURES:

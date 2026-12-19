@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Bình phương tối thiểu phi tuyến và sai số tái chiếu trong SLAM</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="358" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Sai số tái chiếu rᵢ(x) trong Visual SLAM</text>
+<rect x="388" y="14" width="358" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Vòng lặp tối ưu phi tuyến (Ceres / g2o)</text>
+<circle cx="318" cy="92" r="7" fill="#7c3aed"/>
+<text x="308.0" y="80.0" font-size="11" fill="#7c3aed" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Điểm 3D Pᵢ</text>
+<circle cx="62" cy="232" r="5" fill="#1e293b"/>
+<text x="66.0" y="252.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="600">Tâm Camera (x)</text>
+<polygon points="145,118 228,150 228,262 145,230" fill="#dbeafe" stroke="#257de0" stroke-width="2" opacity="0.75"/>
+<text x="186.0" y="128.0" font-size="10.5" fill="#257de0" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Mặt phẳng ảnh</text>
+<line x1="318" y1="92" x2="62" y2="232" stroke="#257de0" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="182" cy="167" r="5" fill="#257de0"/>
+<text x="172.0" y="159.0" font-size="10" fill="#257de0" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">π(T·Pᵢ) dự đoán</text>
+<circle cx="205" cy="198" r="5" fill="#1f9d55"/>
+<text x="215.0" y="204.0" font-size="10" fill="#1f9d55" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">uᵢ đo trên ảnh</text>
+<line x1="182" y1="167" x2="203" y2="195" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-red)"/>
+<text x="206.0" y="174.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">rᵢ (pixel)</text>
+<rect x="30" y="264" width="326" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="280.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">min Σ ρ(‖uᵢ − π(T·Pᵢ)‖Σ)</text>
+<text x="193.0" y="295.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Xoay/dịch camera T sao cho điểm dự đoán trùng khít điểm ảnh</text>
+<rect x="410" y="52" width="314" height="44" rx="7" fill="#dbeafe" stroke="#257de0" stroke-width="1.6"/>
+<text x="567.0" y="70.0" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">1. Tính phần dư r &amp; Jacobian J</text>
+<text x="567.0" y="86.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Tại tư thế x hiện tại (sai số pixel, đạo hàm theo pose)</text>
+<line x1="567" y1="96" x2="567" y2="108" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="410" y="110" width="314" height="44" rx="7" fill="#ffedd5" stroke="#f47230" stroke-width="1.6"/>
+<text x="567.0" y="128.0" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">2. Tính trọng số bền vững W</text>
+<text x="567.0" y="144.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Huber / Cauchy dìm các cặp điểm ghép sai (outlier)</text>
+<line x1="567" y1="154" x2="567" y2="166" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="410" y="168" width="314" height="44" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="567.0" y="186.0" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">3. Giải hệ tuyến tính thưa</text>
+<text x="567.0" y="202.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">(JᵀWJ + λD)δ = −JᵀWr bằng Cholesky thưa / Schur</text>
+<line x1="567" y1="212" x2="567" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="410" y="226" width="314" height="44" rx="7" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.6"/>
+<text x="567.0" y="244.0" font-size="11.2" fill="#1e293b" text-anchor="middle" font-weight="600">4. Cập nhật trên đa tạp</text>
+<text x="567.0" y="260.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">x ← x ⊕ δ (giữ ma trận quay R ∈ SO(3) chuẩn xác)</text>
+<path d="M 410 248 L 398 248 L 398 74 L 408 74" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-muted)"/>
+<rect x="410" y="282" width="314" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="298.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="600">Khi hội tụ: độ bất định nghiệm Σₓ ≈ (JᵀWJ)⁻¹</text>
+</svg>

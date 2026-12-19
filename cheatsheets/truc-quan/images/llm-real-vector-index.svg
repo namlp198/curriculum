@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Không gian vector Cosine và Chỉ mục đồ thị đa tầng HNSW</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Embedding chuẩn hóa: Cosine và L2 cùng thứ hạng</text>
+<path d="M 104 106 A 132 132 0 0 1 236 238" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+<line x1="104" y1="238" x2="258" y2="238" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<line x1="104" y1="238" x2="104" y2="86" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<line x1="104" y1="238" x2="153.4" y2="115.6" stroke="#257de0" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<line x1="104" y1="238" x2="192.3" y2="139.9" stroke="#1f9d55" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<line x1="104" y1="238" x2="234.0" y2="215.1" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<line x1="153.4" y1="115.6" x2="192.3" y2="139.9" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3,2"/>
+<text x="159.4" y="109.6" font-size="10" fill="#257de0" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Query: "Quá nhiệt motor"</text>
+<text x="200.3" y="137.9" font-size="10" fill="#1f9d55" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Doc 1: "Motor thermal fault"</text>
+<text x="200.3" y="151.9" font-size="9.5" fill="#1f9d55" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">cos θ = 0,94 (rất gần!)</text>
+<text x="238.0" y="205.1" font-size="9.5" fill="#dc2626" text-anchor="end" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Doc 2: "Đổi mật khẩu Wi-Fi"</text>
+<text x="238.0" y="218.1" font-size="9.2" fill="#dc2626" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">cos θ = 0,12 (xa)</text>
+<text x="193.0" y="272.0" font-size="10" fill="#7c3aed" text-anchor="middle" font-weight="700">Với vector đơn vị:  ‖a - b‖² = 2 - 2·cos(θ)</text>
+<text x="193.0" y="290.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="600">1 triệu đoạn (d=1024): fp32 = 4,1 GB | int8 ≈ 1 GB</text>
+<rect x="388" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">HNSW: Nhảy đường cao tốc rồi rẽ vào ngõ — O(log N)</text>
+<rect x="406.0" y="70.0" width="322.0" height="42.0" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="414.0" y="83.0" font-size="9.2" fill="#7c3aed" text-anchor="start" font-weight="700">Tầng 2 (Cao tốc)</text>
+<line x1="455" y1="86" x2="685" y2="86" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+<circle cx="455" cy="86" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="685" cy="86" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="406.0" y="138.0" width="322.0" height="42.0" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.2"/>
+<text x="414.0" y="151.0" font-size="9.2" fill="#257de0" text-anchor="start" font-weight="700">Tầng 1 (Đường chính)</text>
+<line x1="455" y1="154" x2="565" y2="154" stroke="#257de0" stroke-width="1.5" opacity="0.6"/>
+<line x1="565" y1="154" x2="685" y2="154" stroke="#257de0" stroke-width="1.5" opacity="0.6"/>
+<circle cx="455" cy="154" r="5.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="565" cy="154" r="5.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="685" cy="154" r="5.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<rect x="406.0" y="206.0" width="322.0" height="42.0" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.2"/>
+<text x="414.0" y="219.0" font-size="9.2" fill="#1f9d55" text-anchor="start" font-weight="700">Tầng 0 (Mọi vector)</text>
+<line x1="430" y1="222" x2="485" y2="222" stroke="#1f9d55" stroke-width="1.5" opacity="0.6"/>
+<line x1="485" y1="222" x2="545" y2="222" stroke="#1f9d55" stroke-width="1.5" opacity="0.6"/>
+<line x1="545" y1="222" x2="605" y2="222" stroke="#1f9d55" stroke-width="1.5" opacity="0.6"/>
+<line x1="605" y1="222" x2="655" y2="222" stroke="#1f9d55" stroke-width="1.5" opacity="0.6"/>
+<line x1="655" y1="222" x2="710" y2="222" stroke="#1f9d55" stroke-width="1.5" opacity="0.6"/>
+<circle cx="430" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="485" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="545" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="605" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="655" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="710" cy="222" r="5.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<line x1="455" y1="86" x2="677" y2="86" stroke="#f47230" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+<line x1="685" y1="92" x2="685" y2="146" stroke="#f47230" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arr-orange)"/>
+<line x1="685" y1="160" x2="658" y2="215" stroke="#f47230" stroke-width="2" stroke-dasharray="3,2" marker-end="url(#arr-orange)"/>
+<circle cx="655" cy="222" r="6.5" fill="#f47230"/>
+<text x="655.0" y="241.0" font-size="9.5" fill="#f47230" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Đích gần nhất!</text>
+<text x="567.0" y="272.0" font-size="9.6" fill="#475569" text-anchor="middle" font-weight="600">Flat vét cạn: O(Nd) — chính xác 100%, chậm khi &gt;10⁵</text>
+<text x="567.0" y="290.0" font-size="9.6" fill="#257de0" text-anchor="middle" font-weight="700">HNSW: O(log N) — cực nhanh, đổi lấy thêm RAM cho cạnh</text>
+</svg>

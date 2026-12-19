@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Jacobian của robot hai bánh và phép chiếu camera</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Jacobian robot 2 bánh: Sai 1° → lệch ngang 0.17 m</text>
+<line x1="56" y1="212" x2="306" y2="212" stroke="#257de0" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<text x="181.0" y="230.0" font-size="10" fill="#257de0" text-anchor="middle" font-weight="600">Quỹ đạo dự kiến: d = 10 m, θ = 0°</text>
+<line x1="56" y1="212" x2="298.6" y2="151.5" stroke="#f47230" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arr-orange)"/>
+<line x1="298.6" y1="151.5" x2="298.6" y2="212" stroke="#dc2626" stroke-width="2.4" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+<path d="M 104 212 A 48 48 0 0 0 102.6 200.4" fill="none" stroke="#f47230" stroke-width="1.6"/>
+<text x="112.0" y="200.0" font-size="10.5" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Δθ = 1°</text>
+<g transform="translate(56,212)"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/><circle cx="8" cy="0" r="2.5" fill="#257de0"/></g>
+<text x="304.6" y="177.8" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Δy ≈ d·Δθ</text>
+<text x="304.6" y="192.8" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">= 0.17 m</text>
+<rect x="34" y="54" width="218" height="66" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="143.0" y="72.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="600">Cột 3 của Jacobian ∂f/∂θ:</text>
+<text x="143.0" y="91.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="600">[ -d·sinθ,  d·cosθ,  1 ]ᵀ</text>
+<text x="143.0" y="108.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">Sai góc nhân d → càng đi xa càng lệch!</text>
+<text x="194.0" y="286.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">1° = 0.01745 rad → 10 m × 0.01745 = 0.1745 m</text>
+<text x="194.0" y="302.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Vì sao trong SLAM phải ước lượng góc θ cực chính xác!</text>
+<rect x="386" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="566.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Jacobian chiếu Camera u = f·x/z (độ nhạy pixel)</text>
+<line x1="422" y1="165" x2="725" y2="165" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="482" y1="74" x2="482" y2="256" stroke="#257de0" stroke-width="3"/>
+<text x="482.0" y="64.0" font-size="10" fill="#257de0" text-anchor="middle" font-weight="600">Mặt ảnh (f)</text>
+<circle cx="422" cy="165" r="5" fill="#1e293b"/>
+<text x="422.0" y="183.0" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="600">Camera O</text>
+<line x1="422" y1="165" x2="562" y2="113" stroke="#1f9d55" stroke-width="1.8"/>
+<line x1="562" y1="165" x2="562" y2="113" stroke="#1f9d55" stroke-width="3.2"/>
+<line x1="482" y1="165" x2="482" y2="142.7" stroke="#1f9d55" stroke-width="4.5"/>
+<text x="562.0" y="105.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Vật gần (z = 2 m)</text>
+<text x="568.0" y="139.0" font-size="10" fill="#1f9d55" text-anchor="start" font-weight="600">Δx</text>
+<line x1="422" y1="165" x2="692" y2="217" stroke="#f47230" stroke-width="1.8"/>
+<line x1="692" y1="165" x2="692" y2="217" stroke="#f47230" stroke-width="3.2"/>
+<line x1="482" y1="165" x2="482" y2="176.6" stroke="#f47230" stroke-width="4.5"/>
+<text x="680.0" y="233.0" font-size="10" fill="#f47230" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Vật xa (z = 10 m)</text>
+<text x="698.0" y="195.0" font-size="10" fill="#f47230" text-anchor="start" font-weight="600">Δx</text>
+<text x="494.0" y="155.9" font-size="9.8" fill="#1f9d55" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Δu lớn</text>
+<text x="494.0" y="186.6" font-size="9.8" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Δu nhỏ</text>
+<text x="566.0" y="276.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="600">∂u/∂x = f/z · ∂u/∂z = −fx/z²</text>
+<text x="566.0" y="296.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Càng xa (z lớn), Jacobian càng nhỏ → khó ước lượng độ sâu!</text>
+</svg>

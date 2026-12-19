@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Nghịch lý Ngày sinh (Va chạm băm 32-bit) &amp; Số học Mô-đun (RSA)</text>
+
+  <!-- Left Panel: Birthday Paradox -->
+  <rect x="16" y="42" width="366" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="199" y="64" text-anchor="middle" class="subtitle">1. Băm 32-bit (4,29 tỉ giá trị): Khi nào trùng?</text>
+  <text x="199" y="80" text-anchor="middle" class="tiny">50% va chạm tại k ≈ 1,177 · √N ≈ 77.163 phần tử (không phải 2 tỉ!)</text>
+
+  <!-- Axes -->
+  <line x1="56" y1="224" x2="350" y2="224" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <line x1="56" y1="224" x2="56" y2="92" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+  <text x="48" y="106" text-anchor="end" class="tiny">100%</text>
+  <text x="48" y="167.0" text-anchor="end" class="tiny" fill="#dc2626">50%</text>
+  <text x="48" y="228" text-anchor="end" class="tiny">0%</text>
+  <text x="56" y="239" text-anchor="middle" class="tiny">0</text>
+  <text x="166.3" y="239" text-anchor="middle" class="tiny" fill="#dc2626">77k</text>
+  <text x="342.0" y="239" text-anchor="end" class="tiny">200.000 mẫu</text>
+
+  <!-- Curve -->
+  <polyline points="56.0,224.0 63.1,223.6 70.3,222.6 77.5,220.8 84.6,218.4 91.8,215.4 98.9,211.9 106.0,207.8 113.2,203.3 120.4,198.4 127.5,193.2 134.7,187.8 141.8,182.2 148.9,176.6 156.1,171.0 163.2,165.4 170.4,159.9 177.6,154.6 184.7,149.5 191.8,144.7 199.0,140.1 206.2,135.8 213.3,131.8 220.4,128.2 227.6,124.8 234.8,121.8 241.9,119.1 249.1,116.6 256.2,114.5 263.4,112.6 270.5,110.9 277.6,109.4 284.8,108.2 291.9,107.1 299.1,106.2 306.2,105.5 313.4,104.8 320.6,104.3 327.7,103.8 334.8,103.5 342.0,103.2" fill="none" stroke="#257de0" stroke-width="2.5"/>
+  <!-- 50% guides -->
+  <line x1="56" y1="163.0" x2="166.3" y2="163.0" stroke="#dc2626" stroke-dasharray="3 2" stroke-width="1.4"/>
+  <line x1="166.3" y1="163.0" x2="166.3" y2="224" stroke="#dc2626" stroke-dasharray="3 2" stroke-width="1.4"/>
+  <circle cx="166.3" cy="163.0" r="4.5" fill="#dc2626"/>
+  <text x="176.3" y="159.0" class="label" fill="#dc2626">77.163 → 50% trùng!</text>
+
+  <rect x="28" y="248" width="342" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="199" y="266" text-anchor="middle" class="tiny">• Không dùng CRC32 / băm 32-bit làm ID duy nhất cho hàng trăm nghìn bản ghi.</text>
+  <text x="199" y="283" text-anchor="middle" class="tiny">• Dùng <tspan font-weight="700" fill="#1f9d55">SHA-256</tspan> (va chạm ở ~2¹²⁸) hoặc <tspan font-weight="700" fill="#1f9d55">UUIDv4</tspan> (122 bit ngẫu nhiên).</text>
+
+  <!-- Right Panel: RSA Modular Arithmetic -->
+  <rect x="394" y="42" width="350" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="569" y="64" text-anchor="middle" class="subtitle">2. RSA thu nhỏ qua nghịch đảo mô-đun</text>
+  <text x="569" y="80" text-anchor="middle" class="tiny">p=3, q=11 → n=33, φ(n)=20; chọn e=3 → d=7 vì 3·7 ≡ 1 (mod 20)</text>
+
+  <!-- Plaintext -->
+  <rect x="410" y="106" width="78" height="54" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.6"/>
+  <text x="449" y="128" text-anchor="middle" class="label" fill="#1f9d55">Bản rõ</text>
+  <text x="449" y="148" text-anchor="middle" class="mono">m = 4</text>
+
+  <!-- Encrypt arrow -->
+  <line x1="488" y1="133" x2="532" y2="133" stroke="#257de0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="510" y="122" text-anchor="middle" class="tiny" fill="#257de0">Khóa công</text>
+  <text x="510" y="148" text-anchor="middle" class="mono-sm">4³ mod 33</text>
+
+  <!-- Ciphertext -->
+  <rect x="534" y="106" width="80" height="54" rx="6" fill="#ffedd5" stroke="#f47230" stroke-width="1.6"/>
+  <text x="574" y="128" text-anchor="middle" class="label" fill="#f47230">Bản mã</text>
+  <text x="574" y="148" text-anchor="middle" class="mono">c = 31</text>
+
+  <!-- Decrypt arrow -->
+  <line x1="614" y1="133" x2="656" y2="133" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="635" y="122" text-anchor="middle" class="tiny" fill="#7c3aed">Khóa bí mật</text>
+  <text x="635" y="148" text-anchor="middle" class="mono-sm">31⁷ mod 33</text>
+
+  <!-- Recovered -->
+  <rect x="658" y="106" width="74" height="54" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.6"/>
+  <text x="695" y="128" text-anchor="middle" class="label" fill="#1f9d55">Giải mã</text>
+  <text x="695" y="148" text-anchor="middle" class="mono">m = 4</text>
+
+  <!-- Math essence box -->
+  <rect x="408" y="176" width="322" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="418" y="196" class="label" fill="#257de0">Vì sao quay lại đúng m = 4?</text>
+  <text x="418" y="213" class="tiny">• Nhờ định lý Euler–Fermat: (mᵉ)ᵈ = mᵉᵈ = m^(1 + k·φ(n)) ≡ m (mod n).</text>
+  <text x="418" y="231" class="tiny">• Tìm d từ e cần biết φ(n)=(p-1)(q-1) → phải phân tích n = p·q.</text>
+  <text x="418" y="249" class="tiny">• Với n dài <tspan font-weight="700">2048–4096 bit</tspan>, phân tích thừa số tốn hàng tỉ năm.</text>
+  <text x="418" y="269" class="tiny" fill="#dc2626">Cảnh báo: Không tự viết mật mã! Thực tế bắt buộc thêm đệm OAEP</text>
+  <text x="418" y="283" class="tiny" fill="#dc2626">và dùng thư viện chuẩn (OpenSSL, libsodium, mbedTLS).</text>
+
+</svg>

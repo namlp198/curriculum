@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Chia subnet VLSM cho mạng nhà máy Robot từ dải 192.168.10.0/24</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="732" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="380.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">VLSM thực chiến: Chia 192.168.10.0/24 (256 IP) từ lớn tới nhỏ</text>
+<rect x="36.0" y="62.0" width="344.0" height="62.0" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+<text x="208.0" y="84.0" font-size="10.5" fill="#257de0" text-anchor="middle" font-weight="700">AGV Robots (/25)</text>
+<text x="208.0" y="101.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="600">.0–.127</text>
+<text x="208.0" y="115.0" font-size="9" fill="#475569" text-anchor="middle" font-weight="500">126 host</text>
+<rect x="380.0" y="62.0" width="172.0" height="62.0" rx="4" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="466.0" y="84.0" font-size="10.5" fill="#1f9d55" text-anchor="middle" font-weight="700">Cameras (/26)</text>
+<text x="466.0" y="101.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="600">.128–.191</text>
+<text x="466.0" y="115.0" font-size="9" fill="#475569" text-anchor="middle" font-weight="500">62 host</text>
+<rect x="552.0" y="62.0" width="86.0" height="62.0" rx="4" fill="#ffedd5" stroke="#f47230" stroke-width="1.5"/>
+<text x="595.0" y="84.0" font-size="10.5" fill="#f47230" text-anchor="middle" font-weight="700">PLCs (/27)</text>
+<text x="595.0" y="101.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="600">.192–.223</text>
+<text x="595.0" y="115.0" font-size="9" fill="#475569" text-anchor="middle" font-weight="500">30 host</text>
+<rect x="638.0" y="62.0" width="21.5" height="62.0" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<rect x="659.5" y="62.0" width="5.4" height="62.0" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="664.9" y="62.0" width="59.1" height="62.0" rx="4" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="694.4" y="88.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="700">Trống</text>
+<text x="694.4" y="106.0" font-size="9" fill="#475569" text-anchor="middle" font-weight="600">22 IP</text>
+<line x1="648.8" y1="124" x2="623.8" y2="146" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="620.8" y="158.0" font-size="9.5" fill="#7c3aed" text-anchor="end" font-weight="700">/29: 6 Server (.224–.231)</text>
+<line x1="662.2" y1="124" x2="662.2" y2="168" stroke="#dc2626" stroke-width="1.4"/>
+<text x="662.2" y="181.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="700">/31: Router P2P (.232–.233)</text>
+<rect x="36.0" y="194.0" width="688.0" height="96.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="52.0" y="214.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700">Phép AND tìm địa chỉ mạng cho Robot có IP 192.168.10.205/27 (mask 255.255.255.224):</text>
+<text x="52.0" y="236.0" font-size="11" fill="#257de0" text-anchor="start" font-weight="600">IP octet cuối (205):      1 1 0 | 0 1 1 0 1</text>
+<text x="52.0" y="254.0" font-size="11" fill="#f47230" text-anchor="start" font-weight="600">Mask /27 (224):           1 1 1 | 0 0 0 0 0   (3 bit mạng, 5 bit host -&gt; bước nhảy = 256 - 224 = 32)</text>
+<text x="52.0" y="274.0" font-size="11" fill="#1f9d55" text-anchor="start" font-weight="700">AND -&gt; Mạng (192):        1 1 0 | 0 0 0 0 0   ⇒ Thuộc subnet PLC: 192.168.10.192/27 (Broadcast .223)</text>
+</svg>

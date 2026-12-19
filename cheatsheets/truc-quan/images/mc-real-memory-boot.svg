@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="330" fill="#ffffff" rx="8"/>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Bản đồ Bộ nhớ Flash / SRAM, Trình tự Khởi động &amp; Stack MSP/PSP</text>
+
+  <!-- Left: Flash -->
+  <rect x="18" y="42" width="206" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="121" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#257de0">FLASH (0x0800_0000)</text>
+
+  <rect x="34" y="74" width="174" height="44" rx="4" fill="#eff6ff" stroke="#257de0"/>
+  <text x="121" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#257de0">.isr_vector</text>
+  <text x="121" y="108" text-anchor="middle" font-size="9.2" fill="#475569">[0]: MSP đầu | [1]: Reset_Handler</text>
+
+  <rect x="34" y="124" width="174" height="58" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="121" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">.text (Mã máy Firmware)</text>
+  <text x="121" y="164" text-anchor="middle" font-size="9.2" fill="#475569">Hàm PID, FreeRTOS, ISR...</text>
+
+  <rect x="34" y="188" width="174" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="121" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">.rodata (Hằng số const)</text>
+  <text x="121" y="220" text-anchor="middle" font-size="9.2" fill="#475569">Bảng chân BSP, chuỗi log</text>
+
+  <rect x="34" y="234" width="174" height="44" rx="4" fill="#fff7ed" stroke="#f47230"/>
+  <text x="121" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f47230">.data (Giá trị khởi tạo)</text>
+  <text x="121" y="268" text-anchor="middle" font-size="9.2" fill="#475569">Lưu bản gốc khi mất điện</text>
+
+  <text x="121" y="298" text-anchor="middle" font-size="9.5" fill="#475569">Không mất khi tắt nguồn</text>
+
+  <!-- Center: Boot sequence arrows -->
+  <rect x="242" y="42" width="186" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="335" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">Trình tự Reset_Handler</text>
+
+  <rect x="254" y="76" width="162" height="36" rx="5" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="335" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">1. Phần cứng nạp MSP</text>
+  <text x="335" y="105" text-anchor="middle" font-size="9" fill="#475569">từ word 0 bảng vector</text>
+
+  <line x1="335" y1="112" x2="335" y2="128" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <rect x="254" y="130" width="162" height="40" rx="5" fill="#fff7ed" stroke="#f47230"/>
+  <text x="335" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="#f47230">2. Chép .data → SRAM</text>
+  <text x="335" y="161" text-anchor="middle" font-size="9" fill="#475569">Biến toàn cục có giá trị đầu</text>
+
+  <line x1="335" y1="170" x2="335" y2="186" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <rect x="254" y="188" width="162" height="38" rx="5" fill="#f0fdf4" stroke="#1f9d55"/>
+  <text x="335" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">3. Xóa .bss về 0</text>
+  <text x="335" y="218" text-anchor="middle" font-size="9" fill="#475569">Biến toàn cục chưa gán</text>
+
+  <line x1="335" y1="226" x2="335" y2="242" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <rect x="254" y="244" width="162" height="52" rx="5" fill="#eff6ff" stroke="#257de0"/>
+  <text x="335" y="261" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">4. SystemInit() → main()</text>
+  <text x="335" y="275" text-anchor="middle" font-size="9" fill="#475569">Bật PLL clock, board_init(),</text>
+  <text x="335" y="288" text-anchor="middle" font-size="9" fill="#475569">chạy vTaskStartScheduler()</text>
+
+  <!-- Right: SRAM -->
+  <rect x="446" y="42" width="298" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="595" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#1f9d55">SRAM (0x2000_0000 → Địa chỉ cao)</text>
+
+  <!-- Bottom addresses: .data, .bss, Heap -->
+  <rect x="462" y="260" width="132" height="38" rx="4" fill="#fff7ed" stroke="#f47230"/>
+  <text x="528" y="278" text-anchor="middle" font-size="10" font-weight="700" fill="#f47230">.data</text>
+  <text x="528" y="291" text-anchor="middle" font-size="8.8" fill="#475569">Địa chỉ thấp</text>
+
+  <rect x="462" y="216" width="132" height="38" rx="4" fill="#f0fdf4" stroke="#1f9d55"/>
+  <text x="528" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">.bss (toàn số 0)</text>
+  <text x="528" y="247" text-anchor="middle" font-size="8.8" fill="#475569">Buffer DMA, biến static</text>
+
+  <rect x="462" y="156" width="132" height="54" rx="4" fill="#eff6ff" stroke="#257de0"/>
+  <text x="528" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">Heap (FreeRTOS)</text>
+  <text x="528" y="191" text-anchor="middle" font-size="9" fill="#475569">Mọc lên ↑</text>
+  <text x="528" y="203" text-anchor="middle" font-size="8.8" fill="#257de0">Chứa PSP Stack các Task</text>
+
+  <!-- MSP Stack growing down -->
+  <rect x="462" y="74" width="132" height="58" rx="4" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="528" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">MSP Stack (ISR)</text>
+  <text x="528" y="106" text-anchor="middle" font-size="9" fill="#475569">Mọc xuống ↓</text>
+  <text x="528" y="119" text-anchor="middle" font-size="8.8" fill="#475569">Địa chỉ cao nhất</text>
+
+  <!-- Danger collision arrow -->
+  <text x="528" y="147" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">↕ Vùng trống (tránh đụng!)</text>
+
+  <!-- Task PSP Stack Watermark Detail -->
+  <rect x="606" y="74" width="124" height="224" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="668" y="92" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e293b">PSP Stack 1 Task</text>
+  <rect x="618" y="102" width="100" height="84" fill="#dbeafe" stroke="#257de0"/>
+  <text x="668" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#257de0">Đã dùng</text>
+  <text x="668" y="152" text-anchor="middle" font-size="8.8" fill="#475569">(call depth + biến)</text>
+
+  <line x1="612" y1="186" x2="724" y2="186" stroke="#f47230" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="668" y="202" text-anchor="middle" font-size="9" font-weight="700" fill="#f47230">High-Water Mark</text>
+
+  <rect x="618" y="210" width="100" height="44" fill="#f0fdf4" stroke="#1f9d55"/>
+  <text x="668" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#1f9d55">Biên an toàn</text>
+  <text x="668" y="242" text-anchor="middle" font-size="8.8" fill="#475569">25–50% dư</text>
+
+  <rect x="618" y="258" width="100" height="30" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="668" y="276" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">Tràn → ghi đè!</text>
+
+</svg>

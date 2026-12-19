@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+  <title>So sánh SDO và PDO trong CANopen</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="758" height="338" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="28" font-size="15" fill="#1e293b" font-weight="bold" text-anchor="middle">SDO (Hỏi–Đáp cấu hình) vs PDO (Đường cao tốc thời gian thực) trên Servo Node 5</text>
+    <rect x="16" y="46" width="356" height="278" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+    <text x="28" y="66" font-size="11.5" fill="#257de0" font-weight="bold" text-anchor="start">1. SDO: Chậm nhưng chắc — có địa chỉ &amp; xác nhận</text>
+    <text x="28" y="83" font-size="9.8" fill="#475569" font-weight="normal" text-anchor="start">Ví dụ: Master đặt Heartbeat Node 5 = 500 ms (0x01F4)</text>
+    <rect x="28" y="96" width="332" height="46" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="5"/>
+    <text x="38" y="113" font-size="9.8" fill="#257de0" font-weight="bold" text-anchor="start">Client → Server (COB-ID 0x605):</text>
+    <text x="38" y="130" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="start">2B  17 10  00  F4 01 00 00   (Ghi 2B vào 0x1017:00)</text>
+    <line x1="194" y1="144" x2="194" y2="166" stroke="#257de0" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <rect x="28" y="170" width="332" height="46" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="5"/>
+    <text x="38" y="187" font-size="9.8" fill="#1f9d55" font-weight="bold" text-anchor="start">Server → Client (COB-ID 0x585):</text>
+    <text x="38" y="204" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="start">60  17 10  00  00 00 00 00   (OK! Hoặc 80 = Abort)</text>
+    <rect x="28" y="228" width="332" height="84" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="5"/>
+    <text x="38" y="246" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="start">Đặc tính SDO (500 kbit/s):</text>
+    <text x="38" y="263" font-size="9.5" fill="#1e293b" font-weight="normal" text-anchor="start">• Expedited (≤ 4 byte): 2 khung (nhanh gọn cho tham số).</text>
+    <text x="38" y="279" font-size="9.5" fill="#1e293b" font-weight="normal" text-anchor="start">• Segmented (&gt; 4 byte): mỗi đoạn 7 B + ACK → ~15,8 kB/s.</text>
+    <text x="38" y="295" font-size="9.5" fill="#257de0" font-weight="bold" text-anchor="start">• Block (firmware): 1 ACK cho cả block → ~31,3 kB/s.</text>
+    <rect x="386" y="46" width="358" height="278" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+    <text x="398" y="66" font-size="11.5" fill="#1f9d55" font-weight="bold" text-anchor="start">2. PDO: 100% dữ liệu thuần — KHÔNG header, KHÔNG ACK</text>
+    <text x="398" y="83" font-size="9.8" fill="#475569" font-weight="normal" text-anchor="start">Ví dụ: TPDO1 của Servo Node 5 (COB-ID 0x185, 6 byte)</text>
+    <rect x="398" y="96" width="128" height="48" fill="#fff7ed" stroke="#f47230" stroke-width="1.4" rx="5"/>
+    <text x="462" y="114" font-size="9.5" fill="#f47230" font-weight="bold" text-anchor="middle">Byte 0 – 1 (16 bit)</text>
+    <text x="462" y="131" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">Statusword 0x6041</text>
+    <rect x="532" y="96" width="200" height="48" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.4" rx="5"/>
+    <text x="632" y="114" font-size="9.5" fill="#1f9d55" font-weight="bold" text-anchor="middle">Byte 2 – 5 (32 bit)</text>
+    <text x="632" y="131" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">Vị trí thực 0x6064 (Encoder)</text>
+    <text x="565" y="160" font-size="9.5" fill="#7c3aed" font-weight="bold" text-anchor="middle">Mapping 0x1A00: [0x60410010, 0x60640020]</text>
+    <rect x="398" y="174" width="334" height="138" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" rx="6"/>
+    <text x="408" y="193" font-size="10" fill="#7c3aed" font-weight="bold" text-anchor="start">5 bước đổi Mapping PDO an toàn (ở Pre-operational):</text>
+    <text x="412" y="212" font-size="9.4" fill="#1e293b" font-weight="normal" text-anchor="start">1. Tắt PDO: đặt bit 31 của COB-ID = 1 (tránh gửi dở dang)</text>
+    <text x="412" y="230" font-size="9.4" fill="#1e293b" font-weight="normal" text-anchor="start">2. Xóa bảng cũ: ghi mapping subindex 0 = 0</text>
+    <text x="412" y="248" font-size="9.4" fill="#1e293b" font-weight="normal" text-anchor="start">3. Ghi từng mục 32-bit: (index&lt;&lt;16 | sub&lt;&lt;8 | bits)</text>
+    <text x="412" y="266" font-size="9.4" fill="#1e293b" font-weight="normal" text-anchor="start">4. Cập nhật số mục: ghi mapping subindex 0 = N</text>
+    <text x="412" y="284" font-size="9.4" fill="#1e293b" font-weight="normal" text-anchor="start">5. Bật lại PDO: xóa bit 31 của COB-ID = 0</text>
+    <text x="408" y="304" font-size="9" fill="#dc2626" font-weight="bold" text-anchor="start">Nếu tổng &gt; 64 bit (8 byte) → Server từ chối: Abort 0x06040042</text>
+  </g>
+</svg>

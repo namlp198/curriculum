@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="330" fill="#ffffff" rx="8"/>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Điều khiển động cơ Robot: Cầu H Dead-Time &amp; Encoder x4</text>
+
+  <!-- Left Panel: Half-bridge & Dead-time -->
+  <rect x="14" y="38" width="440" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="234" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#257de0">1. Dead-Time trên nửa cầu H (PWM 20 kHz, STM32 Timer)</text>
+
+  <!-- Half-bridge schematic -->
+  <line x1="64" y1="74" x2="108" y2="74" stroke="#dc2626" stroke-width="2"/>
+  <text x="86" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">+24V Pin</text>
+  <line x1="86" y1="74" x2="86" y2="96" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- Q1 High-side -->
+  <rect x="52" y="96" width="68" height="36" rx="5" fill="#eff6ff" stroke="#257de0" stroke-width="1.6"/>
+  <text x="86" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#257de0">Q1 (High)</text>
+  <text x="86" y="125" text-anchor="middle" font-size="9.5" fill="#475569">CH1 PWM</text>
+
+  <!-- Midpoint to Motor -->
+  <line x1="86" y1="132" x2="86" y2="174" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="86" cy="153" r="3.5" fill="#f47230"/>
+  <line x1="86" y1="153" x2="132" y2="153" stroke="#f47230" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <circle cx="152" cy="153" r="16" fill="#fff7ed" stroke="#f47230" stroke-width="1.8"/>
+  <text x="152" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#f47230">M</text>
+  <text x="152" y="182" text-anchor="middle" font-size="9.5" fill="#475569">Động cơ bánh</text>
+
+  <!-- Q2 Low-side -->
+  <rect x="52" y="174" width="68" height="36" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="86" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">Q2 (Low)</text>
+  <text x="86" y="203" text-anchor="middle" font-size="9.5" fill="#475569">CH1N PWM</text>
+
+  <line x1="86" y1="210" x2="86" y2="232" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="72" y1="232" x2="100" y2="232" stroke="#1e293b" stroke-width="2"/>
+  <text x="86" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">GND</text>
+
+  <!-- Shoot-through warning box -->
+  <rect x="26" y="258" width="154" height="46" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="103" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Không có Dead-Time:</text>
+  <text x="103" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Q1 &amp; Q2 cùng dẫn → ngắn mạch</text>
+  <text x="103" y="300" text-anchor="middle" font-size="9.5" fill="#dc2626">+24V thẳng xuống GND (cháy FET!)</text>
+
+  <!-- Waveforms on right side of left panel -->
+  <text x="200" y="84" font-size="10.5" font-weight="700" fill="#257de0">Q1 (CH1)</text>
+  <polyline points="200,118 228,118 228,92 310,92 310,118 438,118" fill="none" stroke="#257de0" stroke-width="2.2"/>
+
+  <text x="200" y="150" font-size="10.5" font-weight="700" fill="#7c3aed">Q2 (CH1N)</text>
+  <polyline points="200,160 212,160 212,186 326,186 326,160 438,160" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+
+  <!-- Dead-time shaded zones -->
+  <rect x="212" y="88" width="16" height="104" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <rect x="310" y="88" width="16" height="104" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <text x="220" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">td</text>
+  <text x="318" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">td</text>
+  <text x="270" y="222" text-anchor="middle" font-size="10" fill="#1f9d55" font-weight="600">Dead-time ≈ 500 ns (cả 2 cùng tắt)</text>
+
+  <!-- Preload note -->
+  <rect x="196" y="238" width="244" height="66" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="318" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Preload (ARPE, OCxPE)</text>
+  <text x="318" y="271" text-anchor="middle" font-size="9.8" fill="#475569">Ghi CCR mới vào thanh ghi đệm (shadow);</text>
+  <text x="318" y="285" text-anchor="middle" font-size="9.8" fill="#475569">chỉ nạp thật ở Update Event cuối chu kỳ</text>
+  <text x="318" y="298" text-anchor="middle" font-size="9.8" fill="#257de0" font-weight="600">→ Không sinh xung PWM méo / gai dòng</text>
+
+  <!-- Right Panel: Encoder x4 -->
+  <rect x="466" y="38" width="280" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="606" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f9d55">2. Encoder chế độ x4 (1000 PPR)</text>
+
+  <!-- Channel A -->
+  <text x="480" y="86" font-size="10.5" font-weight="700" fill="#257de0">Kênh A</text>
+  <polyline points="480,118 510,118 510,92 570,92 570,118 630,118 630,92 690,92 690,118 730,118" fill="none" stroke="#257de0" stroke-width="2.2"/>
+
+  <!-- Channel B (90 deg shifted) -->
+  <text x="480" y="148" font-size="10.5" font-weight="700" fill="#f47230">Kênh B (lệch 90°)</text>
+  <polyline points="480,180 540,180 540,154 600,154 600,180 660,180 660,154 720,154 720,180 730,180" fill="none" stroke="#f47230" stroke-width="2.2"/>
+
+  <!-- Vertical dashed count lines -->
+  <line x1="510" y1="88" x2="510" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="540" y1="88" x2="540" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="570" y1="88" x2="570" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="600" y1="88" x2="600" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="630" y1="88" x2="630" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="660" y1="88" x2="660" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+  <line x1="690" y1="88" x2="690" y2="206" stroke="#1f9d55" stroke-dasharray="3,2"/>
+
+  <text x="510" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+1</text>
+  <text x="540" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+2</text>
+  <text x="570" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+3</text>
+  <text x="600" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+4</text>
+  <text x="630" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+5</text>
+  <text x="660" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+6</text>
+  <text x="690" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">+7</text>
+
+  <!-- Summary box -->
+  <rect x="480" y="232" width="252" height="72" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="606" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Đếm cả 4 cạnh lên/xuống của A &amp; B</text>
+  <text x="606" y="265" text-anchor="middle" font-size="9.8" fill="#475569">• 1000 PPR → 4000 xung/vòng (tăng 4×)</text>
+  <text x="606" y="280" text-anchor="middle" font-size="9.8" fill="#475569">• A dẫn trước B → quay thuận (+CNT)</text>
+  <text x="606" y="295" text-anchor="middle" font-size="9.8" fill="#f47230" font-weight="600">• Tốc độ chậm: đo chu kỳ (Input Capture)</text>
+
+</svg>

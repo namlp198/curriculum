@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Hình thái học &amp; Vùng liên thông trong Thị giác công nghiệp (PCB &amp; Băng chuyền)</text>
+
+    <!-- Left panel: Top-Hat -->
+    <rect x="20" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="196" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Top-Hat: A − (A ∘ B) trích vết xước sáng trên nền cong</text>
+
+    <!-- Upper plot: Original A and Opening A o B -->
+    <rect x="34" y="72" width="324" height="108" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="88" font-size="9.5" font-weight="700" fill="#1e293b">Ảnh gốc A (nền ánh sáng lồi + 2 vết xước sáng nhỏ)</text>
+    <polyline points="42.0,150.0 47.1,148.2 52.1,146.4 57.2,144.6 62.3,142.8 67.3,141.1 72.4,139.3 77.5,137.6 82.5,135.9 87.6,134.3 92.7,132.7 97.7,131.2 102.8,129.7 107.9,128.3 112.9,126.9 118.0,105.4 123.1,104.2 128.1,103.0 133.2,101.9 138.3,121.0 143.3,120.1 148.4,119.2 153.5,118.4 158.5,117.7 163.6,117.1 168.7,116.6 173.7,116.2 178.8,115.9 183.9,115.6 188.9,115.5 194.0,115.4 199.1,115.5 204.1,115.6 209.2,115.9 214.3,116.2 219.3,116.6 224.4,117.1 229.5,117.7 234.5,118.4 239.6,119.2 244.7,120.1 249.7,121.0 254.8,101.9 259.9,103.0 264.9,104.2 270.0,105.4 275.1,126.9 280.1,128.3 285.2,129.7 290.3,131.2 295.3,132.7 300.4,134.3 305.5,135.9 310.5,137.6 315.6,139.3 320.7,141.1 325.7,142.8 330.8,144.6 335.9,146.4 340.9,148.2 346.0,150.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
+    <polyline points="42.0,150.0 47.1,148.2 52.1,146.4 57.2,144.6 62.3,142.8 67.3,141.1 72.4,139.3 77.5,137.6 82.5,135.9 87.6,134.3 92.7,132.7 97.7,131.2 102.8,129.7 107.9,128.3 112.9,126.9 118.0,125.6 123.1,124.3 128.1,123.1 133.2,122.0 138.3,121.0 143.3,120.1 148.4,119.2 153.5,118.4 158.5,117.7 163.6,117.1 168.7,116.6 173.7,116.2 178.8,115.9 183.9,115.6 188.9,115.5 194.0,115.4 199.1,115.5 204.1,115.6 209.2,115.9 214.3,116.2 219.3,116.6 224.4,117.1 229.5,117.7 234.5,118.4 239.6,119.2 244.7,120.1 249.7,121.0 254.8,122.0 259.9,123.1 264.9,124.3 270.0,125.6 275.1,126.9 280.1,128.3 285.2,129.7 290.3,131.2 295.3,132.7 300.4,134.3 305.5,135.9 310.5,137.6 315.6,139.3 320.7,141.1 325.7,142.8 330.8,144.6 335.9,146.4 340.9,148.2 346.0,150.0" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="200" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="#f47230">Phép Mở (A ∘ B): xóa gai sáng, giữ lại đúng mặt nền cong</text>
+
+    <!-- Arrow down -->
+    <line x1="196" y1="182" x2="196" y2="202" stroke="#1f9d55" stroke-width="2" marker-end="url(#arr-green)"/>
+    <text x="206" y="196" font-size="9" font-weight="700" fill="#1f9d55">Trừ nền: A − (A ∘ B)</text>
+
+    <!-- Lower plot: Flat background with sharp defects -->
+    <rect x="34" y="206" width="324" height="94" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="222" font-size="9.5" font-weight="700" fill="#1f9d55">Kết quả Top-Hat: Nền phẳng về 0, 2 vết xước nổi bật đều nhau!</text>
+    <polyline points="42.0,276.0 47.1,276.0 52.1,276.0 57.2,276.0 62.3,276.0 67.3,276.0 72.4,276.0 77.5,276.0 82.5,276.0 87.6,276.0 92.7,276.0 97.7,276.0 102.8,276.0 107.9,276.0 112.9,276.0 118.0,242.4 123.1,242.4 128.1,242.4 133.2,242.4 138.3,276.0 143.3,276.0 148.4,276.0 153.5,276.0 158.5,276.0 163.6,276.0 168.7,276.0 173.7,276.0 178.8,276.0 183.9,276.0 188.9,276.0 194.0,276.0 199.1,276.0 204.1,276.0 209.2,276.0 214.3,276.0 219.3,276.0 224.4,276.0 229.5,276.0 234.5,276.0 239.6,276.0 244.7,276.0 249.7,276.0 254.8,242.4 259.9,242.4 264.9,242.4 270.0,242.4 275.1,276.0 280.1,276.0 285.2,276.0 290.3,276.0 295.3,276.0 300.4,276.0 305.5,276.0 310.5,276.0 315.6,276.0 320.7,276.0 325.7,276.0 330.8,276.0 335.9,276.0 340.9,276.0 346.0,276.0" fill="none" stroke="#1f9d55" stroke-width="2.4"/>
+    <text x="196" y="292" text-anchor="middle" font-size="8.8" fill="#475569">Dùng phân ngưỡng cố định lúc này dễ dàng bắt 100% lỗi bề mặt kim loại</text>
+
+    <!-- Right panel: Connected Components & Moments -->
+    <rect x="388" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="564" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Vùng liên thông (kề 4 vs kề 8) &amp; Trọng tâm Moment</text>
+
+    <!-- 4-conn vs 8-conn mini grid -->
+    <rect x="404" y="72" width="320" height="94" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="414" y="88" font-size="9.8" font-weight="700" fill="#7c3aed">1. Hai pixel chéo nhau: Kề 4 hay Kề 8?</text>
+    <!-- 2x2 pixels -->
+    <rect x="424" y="100" width="24" height="24" fill="#257de0" stroke="#1e293b"/>
+    <rect x="448" y="100" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="424" y="124" width="24" height="24" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="448" y="124" width="24" height="24" fill="#257de0" stroke="#1e293b"/>
+
+    <text x="488" y="114" font-size="9.5" fill="#1e293b">• <tspan font-weight="700" fill="#dc2626">Kề 4:</tspan> Đếm là <tspan font-weight="700">2 vật rời</tspan> (không chung cạnh).</text>
+    <text x="488" y="132" font-size="9.5" fill="#1e293b">• <tspan font-weight="700" fill="#1f9d55">Kề 8:</tspan> Đếm là <tspan font-weight="700">1 vật liền</tspan> (chung đỉnh chéo).</text>
+    <text x="488" y="150" font-size="8.8" fill="#475569">Quy tắc: Vật dùng kề 8 thì Nền phải dùng kề 4!</text>
+
+    <!-- Centroid & Bounding box for Delta Robot pick-and-place -->
+    <rect x="404" y="176" width="320" height="124" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="414" y="193" font-size="9.8" font-weight="700" fill="#257de0">2. Robot tay gắp đọc diện tích &amp; trọng tâm từ Moment</text>
+
+    <!-- Part blob with bounding box -->
+    <rect x="430" y="206" width="96" height="68" fill="none" stroke="#f47230" stroke-width="1.6" stroke-dasharray="4,2"/>
+    <polygon points="444,258 462,214 514,224 504,264" fill="#dbeafe" stroke="#257de0" stroke-width="2"/>
+    <!-- Centroid crosshair -->
+    <circle cx="481" cy="240" r="4.5" fill="#dc2626"/>
+    <line x1="471" y1="240" x2="491" y2="240" stroke="#dc2626" stroke-width="1.4"/>
+    <line x1="481" y1="230" x2="481" y2="250" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="478" y="288" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f47230">Khung bao (BBox)</text>
+
+    <!-- Formulas -->
+    <text x="542" y="218" font-size="9.5" font-weight="700" fill="#1e293b">• Diện tích: m₀₀ = Σ I(x, y)</text>
+    <text x="542" y="236" font-size="9.5" font-weight="700" fill="#dc2626">• Trọng tâm (điểm hút chân không):</text>
+    <text x="550" y="253" font-size="10" font-weight="700" fill="#dc2626">c_x = m₁₀ / m₀₀ ,  c_y = m₀₁ / m₀₀</text>
+    <text x="542" y="272" font-size="9" fill="#475569">Lọc diện tích m₀₀ loại bụi vụn,</text>
+    <text x="542" y="286" font-size="9" fill="#475569">gửi (c_x, c_y) sang tay máy gắp!</text>
+
+  </g>
+</svg>

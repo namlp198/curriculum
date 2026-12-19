@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Vùng Fresnel và Quỹ công suất vô tuyến giữa Trạm điều khiển và Drone</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="732" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="380.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Liên kết vô tuyến 2,4 GHz (d = 500 m): Vùng Fresnel &amp; Quỹ công suất</text>
+<line x1="36" y1="224" x2="724" y2="224" stroke="#cbd5e1" stroke-width="2"/>
+<line x1="92" y1="224" x2="92" y2="138" stroke="#1e293b" stroke-width="3"/>
+<circle cx="92" cy="138" r="6" fill="#257de0"/>
+<text x="92.0" y="240.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">Trạm mặt đất</text>
+<text x="92.0" y="254.0" font-size="9.5" fill="#257de0" text-anchor="middle" font-weight="600">P_tx = +20 dBm</text>
+<text x="92.0" y="268.0" font-size="9.5" fill="#1f9d55" text-anchor="middle" font-weight="600">G_tx = +5 dBi</text>
+<rect x="644.0" y="128.0" width="48.0" height="20.0" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/>
+<line x1="636" y1="124" x2="658" y2="124" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="678" y1="124" x2="700" y2="124" stroke="#1e293b" stroke-width="2.5"/>
+<text x="668.0" y="142.0" font-size="10" fill="#257de0" text-anchor="middle" font-weight="700">Drone</text>
+<text x="668.0" y="240.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">Bộ thu Drone</text>
+<text x="668.0" y="254.0" font-size="9.5" fill="#1f9d55" text-anchor="middle" font-weight="700">P_rx = -67 dBm</text>
+<text x="668.0" y="268.0" font-size="9.5" fill="#7c3aed" text-anchor="middle" font-weight="700">SNR = 27 dB</text>
+<ellipse cx="380.0" cy="138" rx="288.0" ry="58" fill="#dbeafe" fill-opacity="0.35" stroke="#257de0" stroke-width="1.6" stroke-dasharray="6,4"/>
+<ellipse cx="380.0" cy="138" rx="288.0" ry="35" fill="#dcfce7" fill-opacity="0.45" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="98" y1="138" x2="644" y2="138" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="3,3"/>
+<rect x="355.0" y="166.0" width="46.0" height="58.0" rx="4" fill="#ffedd5" stroke="#f47230" stroke-width="1.8"/>
+<text x="378.0" y="198.0" font-size="9.5" fill="#f47230" text-anchor="middle" font-weight="700">Kệ kho</text>
+<text x="378.0" y="211.0" font-size="9.5" fill="#f47230" text-anchor="middle" font-weight="700">/ Cẩu</text>
+<line x1="255" y1="138" x2="255" y2="86" stroke="#257de0" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+<text x="263.0" y="94.0" font-size="10" fill="#257de0" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">r1 = 8,66·√(0,5/2,4) ≈ 3,95 m</text>
+<text x="478.0" y="118.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Vùng thông thoáng ≥ 60% (2,37 m)</text>
+<text x="378.0" y="131.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Đường tầm nhìn thẳng (LOS)</text>
+<text x="495.0" y="196.0" font-size="9.5" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Vật cản lấn vùng Fresnel -&gt; suy hao nhiễu xạ!</text>
+<rect x="36.0" y="278.0" width="688.0" height="28.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="380.0" y="296.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Quỹ công suất:  +20 dBm (TX)  +  5 dBi (G_tx)  -  94 dB (FSPL 500 m)  +  2 dBi (G_rx)  =  -67 dBm   |   Nền nhiễu: -94 dBm  ⇒  SNR = 27 dB</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Thang đo Decibel (dBm) và quy tắc cộng dB trong vô tuyến</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="410" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="219.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Thang công suất vô tuyến: nén 12 bậc độ lớn vào 1 thước</text>
+<line x1="108" y1="54" x2="108" y2="288" stroke="#cbd5e1" stroke-width="3"/>
+<circle cx="108" cy="66" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="70.0" font-size="11" fill="#dc2626" text-anchor="end" font-weight="700">+30 dBm</text>
+<rect x="122.0" y="52.0" width="92.0" height="26.0" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="168.0" y="69.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">1 W</text>
+<text x="224.0" y="69.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Drone TX tầm xa</text>
+<circle cx="108" cy="107" r="5.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="111.0" font-size="11" fill="#f47230" text-anchor="end" font-weight="700">+20 dBm</text>
+<rect x="122.0" y="93.0" width="92.0" height="26.0" rx="5" fill="#ffedd5" stroke="#f47230" stroke-width="1.2"/>
+<text x="168.0" y="110.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">100 mW</text>
+<text x="224.0" y="110.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Wi-Fi AP chuẩn</text>
+<circle cx="108" cy="148" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="152.0" font-size="11" fill="#257de0" text-anchor="end" font-weight="700">0 dBm</text>
+<rect x="122.0" y="134.0" width="92.0" height="26.0" rx="5" fill="#dbeafe" stroke="#257de0" stroke-width="1.2"/>
+<text x="168.0" y="151.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">1 mW</text>
+<text x="224.0" y="151.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Mốc tham chiếu</text>
+<circle cx="108" cy="189" r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="193.0" font-size="11" fill="#7c3aed" text-anchor="end" font-weight="700">-30 dBm</text>
+<rect x="122.0" y="175.0" width="92.0" height="26.0" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="168.0" y="192.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">1 µW</text>
+<text x="224.0" y="192.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Gần sát anten</text>
+<circle cx="108" cy="230" r="5.5" fill="#1f9d55" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="234.0" font-size="11" fill="#1f9d55" text-anchor="end" font-weight="700">-67 dBm</text>
+<rect x="122.0" y="216.0" width="92.0" height="26.0" rx="5" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.2"/>
+<text x="168.0" y="233.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">0,2 nW</text>
+<text x="224.0" y="233.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Wi-Fi Robot ổn định</text>
+<circle cx="108" cy="271" r="5.5" fill="#475569" stroke="#ffffff" stroke-width="1.5"/>
+<text x="96.0" y="275.0" font-size="11" fill="#475569" text-anchor="end" font-weight="700">-94 dBm</text>
+<rect x="122.0" y="257.0" width="92.0" height="26.0" rx="5" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="168.0" y="274.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">0,4 fW</text>
+<text x="224.0" y="274.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="500">Nền nhiễu 20 MHz</text>
+<rect x="440" y="14" width="306" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="593.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Quy tắc cộng dB và cái bẫy dBm + dBm</text>
+<rect x="456.0" y="52.0" width="274.0" height="102.0" rx="7" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="593.0" y="72.0" font-size="11" fill="#1f9d55" text-anchor="middle" font-weight="700">ĐÚNG: Cộng dBm với dB (khuếch đại)</text>
+<text x="593.0" y="96.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">20 dBm  +  3 dB  =  23 dBm</text>
+<text x="593.0" y="118.0" font-size="11" fill="#475569" text-anchor="middle" font-weight="600">100 mW  ×  2 lần  =  200 mW</text>
+<text x="593.0" y="138.0" font-size="9.5" fill="#1f9d55" text-anchor="middle" font-weight="500">(Anten tăng ích +3 dBi giúp nhân đôi công suất)</text>
+<rect x="456.0" y="172.0" width="274.0" height="118.0" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="593.0" y="192.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="700">CẨN THẬN: Hai nguồn phát cùng bật</text>
+<text x="593.0" y="216.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">20 dBm + 20 dBm = 23 dBm</text>
+<text x="593.0" y="236.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">(KHÔNG PHẢI 40 dBm = 10 Watt!)</text>
+<text x="593.0" y="258.0" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="600">100 mW + 100 mW = 200 mW (+3 dB)</text>
+<text x="593.0" y="276.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="600">Muốn cộng 2 dBm: đổi ra mW rồi cộng!</text>
+</svg>

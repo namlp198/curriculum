@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="360" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1e293b">1. Hiệu chuẩn nội tham số (Zhang / ChArUco)</text>
+  <rect x="26" y="44" width="156" height="114" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="104" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">KÉM: Chỉ chụp giữa ảnh</text>
+  <rect x="78" y="84" width="40" height="28" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+  <line x1="78" y1="98" x2="118" y2="98" stroke="#475569" stroke-width="0.8"/>
+  <line x1="98" y1="84" x2="98" y2="112" stroke="#475569" stroke-width="0.8"/>
+  <rect x="88" y="94" width="40" height="28" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+  <line x1="88" y1="108" x2="128" y2="108" stroke="#475569" stroke-width="0.8"/>
+  <line x1="108" y1="94" x2="108" y2="122" stroke="#475569" stroke-width="0.8"/>
+  <rect x="84" y="88" width="40" height="28" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+  <line x1="84" y1="102" x2="124" y2="102" stroke="#475569" stroke-width="0.8"/>
+  <line x1="104" y1="88" x2="104" y2="116" stroke="#475569" stroke-width="0.8"/>
+  <text x="104" y="148" text-anchor="middle" font-size="9.5" fill="#dc2626">Mép ảnh trống → k₁, k₂ sai!</text>
+  <rect x="198" y="44" width="160" height="114" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="278" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f9d55">TỐT: Phủ đủ 4 góc + nghiêng</text>
+  <g transform="translate(226,86) rotate(-18)">
+    <rect x="-15" y="-10" width="30" height="20" fill="#ffffff" stroke="#1f9d55" stroke-width="1"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#1f9d55" stroke-width="0.7"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#1f9d55" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(328,86) rotate(16)">
+    <rect x="-15" y="-10" width="30" height="20" fill="#ffffff" stroke="#1f9d55" stroke-width="1"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#1f9d55" stroke-width="0.7"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#1f9d55" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(228,126) rotate(14)">
+    <rect x="-15" y="-10" width="30" height="20" fill="#ffffff" stroke="#1f9d55" stroke-width="1"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#1f9d55" stroke-width="0.7"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#1f9d55" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(326,126) rotate(-15)">
+    <rect x="-15" y="-10" width="30" height="20" fill="#ffffff" stroke="#1f9d55" stroke-width="1"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#1f9d55" stroke-width="0.7"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#1f9d55" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(278,106) rotate(4)">
+    <rect x="-15" y="-10" width="30" height="20" fill="#ffffff" stroke="#1f9d55" stroke-width="1"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#1f9d55" stroke-width="0.7"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke="#1f9d55" stroke-width="0.7"/>
+  </g>
+  <text x="278" y="150" text-anchor="middle" font-size="9.5" fill="#1f9d55">15–30 ảnh, RMS &lt; 0,3–0,5 px</text>
+  <rect x="26" y="172" width="332" height="124" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="192" font-size="11.5" font-weight="700" fill="#1e293b">Kiểm chứng thực chiến sau khi hiệu chuẩn:</text>
+  <text x="38" y="212" font-size="10.5" fill="#475569">1. RMS thấp chưa đủ! Chụp 1 ảnh mới có đường</text>
+  <text x="38" y="227" font-size="10.5" fill="#475569">   thẳng dài (cạnh tường, cửa) sát mép ảnh rồi</text>
+  <text x="38" y="242" font-size="10.5" fill="#475569">   nắn méo (undistort) xem có thẳng tắp không.</text>
+  <text x="38" y="264" font-size="10.5" font-weight="700" fill="#257de0">2. Ngoại tham số (Cam–IMU / Cam–LiDAR):</text>
+  <text x="38" y="280" font-size="10.5" fill="#475569">   Phải xoay đủ 3 trục &amp; ước lượng độ lệch giờ Δt.</text>
+  <rect x="384" y="12" width="364" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="396" y="34" font-size="13" font-weight="700" fill="#1e293b">2. Sai số chiếu lại e_ij &amp; Hàm mất mát bền trong BA</text>
+  <rect x="400" y="46" width="332" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="412" y="64" font-size="11" font-weight="700" fill="#1e293b">Trên mặt phẳng ảnh camera i (pixel):</text>
+  <circle cx="485" cy="112" r="5.5" fill="#257de0"/>
+  <text x="430" y="102" font-size="10.5" font-weight="700" fill="#257de0">Đo thật x_ij</text>
+  <circle cx="568" cy="126" r="5.5" fill="none" stroke="#f47230" stroke-width="2.2"/>
+  <text x="536" y="152" font-size="10.5" font-weight="700" fill="#f47230">Chiếu π(K, T·X_j)</text>
+  <line x1="562" y1="125" x2="493" y2="113" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="514" y="108" font-size="11.5" font-weight="700" fill="#dc2626">e_ij</text>
+  <circle cx="678" cy="86" r="5" fill="#dc2626"/>
+  <line x1="678" y1="86" x2="628" y2="146" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="642" y="74" font-size="10" font-weight="700" fill="#dc2626">Khớp sai (outlier)</text>
+  <text x="636" y="164" font-size="10" fill="#7c3aed">Huber giảm trọng số!</text>
+  <rect x="400" y="190" width="332" height="106" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="412" y="210" font-size="11.5" font-weight="700" fill="#257de0">Bí quyết để Bundle Adjustment chạy thực tế:</text>
+  <text x="412" y="230" font-size="10.5" fill="#1e293b">• Tối ưu đồng thời 6 biến/camera &amp; 3 biến/điểm 3D.</text>
+  <text x="412" y="248" font-size="10.5" fill="#1e293b">• Phần bù Schur: 100 cam + 10.000 điểm = 30.600 ẩn</text>
+  <text x="412" y="264" font-size="10.5" fill="#1f9d55">  → rút gọn chỉ còn giải hệ 600 × 600!</text>
+  <text x="412" y="282" font-size="10.5" fill="#1e293b">• Cố định Gauge (khóa pose đầu + tỉ lệ nếu 1 cam).</text>
+</svg>

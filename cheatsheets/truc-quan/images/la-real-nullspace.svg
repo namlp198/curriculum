@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Không gian không N(A) trong hành lang LiDAR và Đổi cơ sở</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="340" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="396" height="312" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="212.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Không gian không N(A): Robot mất định vị dọc hành lang</text>
+<rect x="36" y="64" width="352" height="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="36" y="216" width="352" height="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+<text x="212.0" y="56.0" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="normal">Tường hành lang phẳng (không có cửa hay cột mốc)</text>
+<line x1="155" y1="148" x2="155" y2="80" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="155" cy="80" r="2.8" fill="#f47230"/>
+<line x1="155" y1="148" x2="155" y2="216" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="155" cy="216" r="2.8" fill="#f47230"/>
+<line x1="155" y1="148" x2="205" y2="80" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="205" cy="80" r="2.8" fill="#f47230"/>
+<line x1="155" y1="148" x2="105" y2="80" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="105" cy="80" r="2.8" fill="#f47230"/>
+<line x1="155" y1="148" x2="205" y2="216" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="205" cy="216" r="2.8" fill="#f47230"/>
+<line x1="155" y1="148" x2="105" y2="216" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8"/>
+<circle cx="105" cy="216" r="2.8" fill="#f47230"/>
+<rect x="257" y="135" width="36" height="26" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3"/>
+<line x1="275" y1="148" x2="275" y2="80" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<line x1="275" y1="148" x2="275" y2="216" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<line x1="275" y1="148" x2="325" y2="80" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<line x1="275" y1="148" x2="225" y2="80" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<line x1="275" y1="148" x2="325" y2="216" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<line x1="275" y1="148" x2="225" y2="216" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3" opacity="0.5"/>
+<rect x="137" y="135" width="36" height="26" rx="5" fill="#dbeafe" stroke="#257de0" stroke-width="2"/>
+<circle cx="155" cy="148" r="5" fill="#257de0"/>
+<line x1="177" y1="148" x2="253" y2="148" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+<text x="215.0" y="138.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Hướng N(A)</text>
+<text x="215.0" y="172.0" font-size="10.5" fill="#7c3aed" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Trượt dọc Δx → LiDAR y hệt!</text>
+<line x1="72" y1="148" x2="72" y2="100" stroke="#1f9d55" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<line x1="72" y1="148" x2="72" y2="196" stroke="#1f9d55" stroke-width="2.6" marker-end="url(#arr-green)"/>
+<text x="72.0" y="250.0" font-size="11" fill="#1f9d55" text-anchor="start" font-weight="600">Hướng C(Aᵀ): Quan sát rõ</text>
+<text x="72.0" y="266.0" font-size="10" fill="#475569" text-anchor="start" font-weight="normal">(dịch ngang làm đổi khoảng cách tường)</text>
+<text x="36.0" y="294.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="600">⇒ A·Δx = 0 (Δx ∈ N(A)): Cảm biến mù dọc hành lang!</text>
+<text x="36.0" y="310.0" font-size="10" fill="#475569" text-anchor="start" font-weight="normal">Cần thêm Odometry / IMU / Camera để khử không gian không.</text>
+<rect x="424" y="14" width="322" height="312" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="585.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Đổi cơ sở: Cùng 1 vật, 2 hệ tọa độ</text>
+<line x1="468" y1="250" x2="578" y2="250" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+<line x1="468" y1="250" x2="468" y2="140" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-dark)"/>
+<text x="584.0" y="254.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">X_map</text>
+<text x="462.0" y="134.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Y_map</text>
+<text x="468.0" y="268.0" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Hệ Bản đồ (Cũ)</text>
+<line x1="575" y1="195" x2="648.6" y2="152.5" stroke="#257de0" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<line x1="575" y1="195" x2="532.5" y2="121.4" stroke="#257de0" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<circle cx="575" cy="195" r="6" fill="#dbeafe" stroke="#257de0" stroke-width="2"/>
+<text x="651.2" y="163.0" font-size="10.5" fill="#257de0" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">X_robot</text>
+<text x="523.0" y="118.8" font-size="10.5" fill="#257de0" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Y_robot</text>
+<circle cx="655" cy="92" r="7" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="665.0" y="90.0" font-size="11.5" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Cọc tiêu P</text>
+<line x1="468" y1="250" x2="651" y2="96" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+<line x1="575" y1="195" x2="652" y2="97" stroke="#257de0" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="585.0" y="292.0" font-size="12" fill="#257de0" text-anchor="middle" font-weight="700">x_robot = P⁻¹ x_map</text>
+<text x="585.0" y="310.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="normal">Cột của P là các trục của Robot viết theo Bản đồ</text>
+</svg>

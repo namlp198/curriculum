@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Chuỗi Taylor, xấp xỉ góc nhỏ và tuyến tính hóa phép quay trong Robot</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Xấp xỉ góc nhỏ: Xe tự hành đi đoạn d = 10 m</text>
+<line x1="52" y1="232" x2="335" y2="232" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="184.5" y="250.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="normal">Làn đường thẳng (d = 10 m)</text>
+<line x1="52" y1="232" x2="313.0" y2="186.0" stroke="#1f9d55" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<line x1="313.0" y1="186.0" x2="313.0" y2="232" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="307.0" y="176.0" font-size="10.5" fill="#1f9d55" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">θ = 10° (0.1745 rad)</text>
+<text x="307.0" y="200.0" font-size="9.8" fill="#1f9d55" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">sin θ ≈ θ (sai chỉ 0.5%)</text>
+<line x1="52" y1="232" x2="281.5" y2="99.5" stroke="#f47230" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+<line x1="281.5" y1="99.5" x2="281.5" y2="232" stroke="#f47230" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="271.5" y="87.5" font-size="10.5" fill="#f47230" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">θ = 30° (0.5236 rad)</text>
+<text x="271.5" y="102.5" font-size="9.6" fill="#dc2626" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">sin θ = 0.500 vs θ = 0.524 (sai 4.7%!)</text>
+<g transform="translate(52,232)"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/><circle cx="8" cy="0" r="2.5" fill="#257de0"/></g>
+<text x="194.0" y="286.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Lệch ngang ≈ d·θ · Hụt tiến ≈ d·θ²/2 (Taylor bậc 2)</text>
+<text x="194.0" y="302.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Nhớ dùng radian! Góc lớn hơn 15° phải tính sin/cos thật.</text>
+<rect x="386" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="566.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Tuyến tính hóa phép quay R(δθ) ≈ I + [δθ]ₓ</text>
+<path d="M 548.9 109.5 A 115 115 0 0 1 636.1 192.2" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="5,3"/>
+<line x1="525" y1="222" x2="595.8" y2="131.4" stroke="#257de0" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<line x1="525" y1="222" x2="624.6" y2="164.5" stroke="#1f9d55" stroke-width="2.2" marker-end="url(#arr-green)"/>
+<text x="517.0" y="238.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="normal">Tâm quay O</text>
+<line x1="595.8" y1="131.4" x2="646.3" y2="170.8" stroke="#f47230" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+<circle cx="595.8" cy="131.4" r="4" fill="#257de0"/>
+<circle cx="624.6" cy="164.5" r="4" fill="#1f9d55"/>
+<circle cx="646.3" cy="170.8" r="4" fill="#f47230"/>
+<line x1="624.6" y1="164.5" x2="646.3" y2="170.8" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="2,2"/>
+<text x="587.8" y="119.4" font-size="10.5" fill="#257de0" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Điểm LiDAR p</text>
+<text x="652.3" y="160.8" font-size="10.5" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Xấp xỉ tiếp tuyến</text>
+<text x="652.3" y="175.8" font-size="10" fill="#f47230" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">p + δθ × p</text>
+<text x="632.6" y="178.5" font-size="10" fill="#1f9d55" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Quay thật R(δθ)p</text>
+<text x="566.0" y="268.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Khớp bản đồ LiDAR (ICP / SLAM) lặp từng bước nhỏ δθ:</text>
+<text x="566.0" y="284.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">thay sin/cos phi tuyến bằng bài toán tuyến tính cực nhanh,</text>
+<text x="566.0" y="299.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">rồi chiếu lại lên vòng tròn quay chuẩn sau mỗi bước!</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Lập kế hoạch toàn cục: Độ dài dư trên lưới &amp; A* 2D vs Hybrid-A* (Ackermann)</text>
+
+    <!-- Left panel: Grid excess length -->
+    <rect x="20" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="196" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Độ dài dư của lưới 4 hướng &amp; 8 hướng</text>
+    <rect x="46" y="84" width="272" height="170" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="46" y1="84" x2="46" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="80" y1="84" x2="80" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="114" y1="84" x2="114" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="148" y1="84" x2="148" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="182" y1="84" x2="182" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="216" y1="84" x2="216" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="250" y1="84" x2="250" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="284" y1="84" x2="284" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="318" y1="84" x2="318" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="84" x2="318" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="118" x2="318" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="152" x2="318" y2="152" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="186" x2="318" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="220" x2="318" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="46" y1="254" x2="318" y2="254" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- 4-connected path (orange, Manhattan) -->
+    <polyline points="63.0,237.0 301.0,237.0 301.0,101.0" fill="none" stroke="#f47230" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <!-- 8-connected path (blue, 45 deg then straight) -->
+    <polyline points="63.0,237.0 199.0,101.0 301.0,101.0" fill="none" stroke="#257de0" stroke-width="2.5"/>
+    <!-- Euclidean direct path (green) -->
+    <line x1="63.0" y1="237.0" x2="301.0" y2="101.0" stroke="#1f9d55" stroke-width="2.5"/>
+
+    <!-- Start & Goal -->
+    <circle cx="63.0" cy="237.0" r="6" fill="#1e293b"/>
+    <text x="51.0" y="253.0" font-size="9.5" font-weight="700" fill="#1e293b">Start</text>
+    <circle cx="301.0" cy="101.0" r="6" fill="#dc2626"/>
+    <text x="291.0" y="91.0" font-size="9.5" font-weight="700" fill="#dc2626">Goal</text>
+
+    <!-- Labels -->
+    <text x="36" y="274" font-size="9.8" font-weight="700" fill="#f47230">— Lưới 4 hướng: dài hơn tới +41% (√2)</text>
+    <text x="36" y="290" font-size="9.8" font-weight="700" fill="#257de0">— Lưới 8 hướng: dài hơn tới +8,2% (góc 22,5°)</text>
+    <text x="36" y="305" font-size="9.8" font-weight="700" fill="#1f9d55">— Đường Euclid / Smoother: ngắn &amp; mượt nhất</text>
+
+    <!-- Right panel: A* 2D vs Hybrid-A* -->
+    <rect x="388" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="564" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">A* 2D (chỉ x, y) vs Hybrid-A* (x, y, θ &amp; bán kính quay)</text>
+
+    <!-- Warehouse racks (obstacles) -->
+    <rect x="412" y="84" width="124" height="62" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+    <text x="474" y="119" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Kệ hàng A</text>
+
+    <rect x="598" y="176" width="124" height="62" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+    <text x="660" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Kệ hàng B</text>
+
+    <!-- Start car at bottom-left -->
+    <rect x="424" y="206" width="34" height="20" rx="3" fill="#257de0" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="458" y1="216" x2="474" y2="216" stroke="#257de0" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="441" y="240" text-anchor="middle" font-size="9" font-weight="700" fill="#257de0">Xe nâng</text>
+
+    <!-- A* 2D sharp 90 deg path (red dashed) -->
+    <polyline points="458,216 566,216 566,112 680,112" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+    <text x="518" y="206" font-size="9.2" font-weight="700" fill="#dc2626">A* 2D: rẽ gắt 90°</text>
+    <text x="512" y="232" font-size="8.5" fill="#dc2626">(Xe Ackermann kẹt!)</text>
+
+    <!-- Hybrid-A* smooth Dubins curve (green) -->
+    <path d="M 458 216 C 530 216, 540 185, 558 150 C 576 115, 605 104, 680 104" fill="none" stroke="#1f9d55" stroke-width="2.8" marker-end="url(#arr-green)"/>
+    <text x="625" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">Hybrid-A* (cung R ≥ R_min)</text>
+
+    <!-- Goal -->
+    <circle cx="692" cy="108" r="6" fill="#1f9d55"/>
+
+    <!-- Summary box -->
+    <rect x="404" y="252" width="320" height="50" rx="6" fill="#eff6ff" stroke="#257de0" stroke-width="1.1"/>
+    <text x="414" y="269" font-size="9.5" font-weight="700" fill="#1e293b">Chọn planner nhanh:</text>
+    <text x="414" y="283" font-size="9.2" fill="#475569">• Robot vi sai tròn → NavFn / Smac 2D (A* + smoother)</text>
+    <text x="414" y="296" font-size="9.2" fill="#475569">• Xe Ackermann → Hybrid-A* | Tay máy 6-DoF → RRT* / PRM</text>
+
+  </g>
+</svg>

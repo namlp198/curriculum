@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">So sánh 4 bộ lọc không gian kinh điển trên đường cắt cạnh (1D Scanline)</text>
+    <rect x="24" y="46" width="346" height="136" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="34" y="62" font-size="10.2" font-weight="700" fill="#257de0">1. Lọc Gauss (G_σ): Khử nhiễu Gauss, nhưng làm NHÒE cạnh</text>
+    <line x1="34" y1="154" x2="360" y2="154" stroke="#e2e8f0" stroke-width="1"/>
+    <polyline points="34.0,134.3 44.9,138.4 55.7,135.1 66.6,133.5 77.5,137.6 88.3,88.4 99.2,136.8 110.1,134.3 120.9,138.4 131.8,135.1 142.7,137.6 153.5,133.5 164.4,135.1 175.3,137.6 186.1,134.3 197.0,89.2 207.9,92.5 218.7,88.4 229.6,90.9 240.5,88.4 251.3,91.7 262.2,89.2 273.1,87.6 283.9,91.7 294.8,135.1 305.7,88.4 316.5,90.9 327.4,87.6 338.3,91.7 349.1,89.2 360.0,90.0" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polyline points="34.0,135.9 44.9,135.6 55.7,134.2 66.6,130.3 77.5,124.1 88.3,120.6 99.2,123.5 110.1,129.1 120.9,132.1 131.8,132.2 142.7,130.7 153.5,128.2 164.4,124.8 175.3,120.5 186.1,115.6 197.0,110.4 207.9,105.5 218.7,101.2 229.6,97.8 240.5,95.3 251.3,93.8 262.2,93.7 273.1,96.3 283.9,101.2 294.8,103.8 305.7,100.6 316.5,95.1 327.4,91.6 338.3,90.4 349.1,90.1 360.0,90.1" fill="none" stroke="#257de0" stroke-width="2.4"/>
+    <text x="34" y="172" font-size="9" fill="#475569">Hạt muối tiêu bị nhòe thành bướu; tách được 1D×1D nên rất nhanh.</text>
+    <rect x="390" y="46" width="346" height="136" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="400" y="62" font-size="10.2" font-weight="700" fill="#1f9d55">2. Lọc Trung vị (Median): Diệt sạch nhiễu muối tiêu, GIỮ cạnh</text>
+    <line x1="400" y1="154" x2="726" y2="154" stroke="#e2e8f0" stroke-width="1"/>
+    <polyline points="400.0,134.3 410.9,138.4 421.7,135.1 432.6,133.5 443.5,137.6 454.3,88.4 465.2,136.8 476.1,134.3 486.9,138.4 497.8,135.1 508.7,137.6 519.5,133.5 530.4,135.1 541.3,137.6 552.1,134.3 563.0,89.2 573.9,92.5 584.7,88.4 595.6,90.9 606.5,88.4 617.3,91.7 628.2,89.2 639.1,87.6 649.9,91.7 660.8,135.1 671.7,88.4 682.5,90.9 693.4,87.6 704.3,91.7 715.1,89.2 726.0,90.0" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polyline points="400.0,136.0 410.9,134.9 421.7,135.0 432.6,136.2 443.5,137.1 454.3,136.8 465.2,135.6 476.1,134.7 486.9,135.2 497.8,136.5 508.7,137.2 519.5,136.5 530.4,135.2 541.3,134.7 552.1,135.6 563.0,90.9 573.9,91.2 584.7,90.2 595.6,89.0 606.5,88.9 617.3,90.1 628.2,91.1 639.1,91.0 649.9,89.8 660.8,88.9 671.7,89.2 682.5,90.4 693.4,91.3 704.3,90.8 715.1,89.5 726.0,88.8" fill="none" stroke="#1f9d55" stroke-width="2.4"/>
+    <text x="400" y="172" font-size="9" fill="#475569">Lấy giá trị giữa cửa sổ → nhiễu gai cực trị bị loại bỏ 100%!</text>
+    <rect x="24" y="182" width="346" height="136" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="34" y="198" font-size="10.2" font-weight="700" fill="#7c3aed">3. Lọc Song phương (Bilateral): Mịn vùng phẳng, GIỮ SẮC cạnh</text>
+    <line x1="34" y1="290" x2="360" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+    <polyline points="34.0,270.3 44.9,274.4 55.7,271.1 66.6,269.5 77.5,273.6 88.3,269.5 99.2,272.8 110.1,270.3 120.9,274.4 131.8,271.1 142.7,273.6 153.5,269.5 164.4,271.1 175.3,273.6 186.1,270.3 197.0,225.2 207.9,228.5 218.7,224.4 229.6,226.9 240.5,224.4 251.3,227.7 262.2,225.2 273.1,223.6 283.9,227.7 294.8,223.6 305.7,224.4 316.5,226.9 327.4,223.6 338.3,227.7 349.1,225.2 360.0,226.0" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polyline points="34.0,272.0 44.9,272.0 55.7,272.0 66.6,272.0 77.5,272.0 88.3,272.0 99.2,272.0 110.1,272.0 120.9,272.0 131.8,272.0 142.7,272.0 153.5,272.0 164.4,272.0 175.3,272.0 186.1,272.0 197.0,226.0 207.9,226.0 218.7,226.0 229.6,226.0 240.5,226.0 251.3,226.0 262.2,226.0 273.1,226.0 283.9,226.0 294.8,226.0 305.7,226.0 316.5,226.0 327.4,226.0 338.3,226.0 349.1,226.0 360.0,226.0" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+    <text x="34" y="308" font-size="9" fill="#475569">Trọng số khoảng cách (σ_s) × chênh lệch sáng (σ_r); chậm hơn Gauss.</text>
+    <rect x="390" y="182" width="346" height="136" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="400" y="198" font-size="10.2" font-weight="700" fill="#f47230">4. Làm nét (Unsharp Mask): I + α(I - G_σ * I)</text>
+    <line x1="400" y1="290" x2="726" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+    <polyline points="400.0,270.3 410.9,274.4 421.7,271.1 432.6,269.5 443.5,273.6 454.3,269.5 465.2,272.8 476.1,270.3 486.9,274.4 497.8,271.1 508.7,273.6 519.5,269.5 530.4,271.1 541.3,273.6 552.1,270.3 563.0,225.2 573.9,228.5 584.7,224.4 595.6,226.9 606.5,224.4 617.3,227.7 628.2,225.2 639.1,223.6 649.9,227.7 660.8,223.6 671.7,224.4 682.5,226.9 693.4,223.6 704.3,227.7 715.1,225.2 726.0,226.0" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+    <polyline points="400.0,272.0 410.9,272.0 421.7,272.0 432.6,272.0 443.5,272.0 454.3,272.0 465.2,272.0 476.1,272.0 486.9,272.0 497.8,272.0 508.7,272.0 519.5,272.0 530.4,272.6 541.3,276.6 552.1,281.0 563.0,217.0 573.9,221.4 584.7,225.4 595.6,226.0 606.5,226.0 617.3,226.0 628.2,226.0 639.1,226.0 649.9,226.0 660.8,226.0 671.7,226.0 682.5,226.0 693.4,226.0 704.3,226.0 715.1,226.0 726.0,226.0" fill="none" stroke="#f47230" stroke-width="2.4"/>
+    <text x="400" y="308" font-size="9" fill="#475569">Tăng vọt tương phản hai bên mép cạnh → đọc chữ khắc laser rõ hơn.</text>
+
+  </g>
+</svg>

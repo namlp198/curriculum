@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Đạo hàm, tích phân động học Robot và công thức Euler</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Đạo hàm &amp; Tích phân: Động học Robot</text>
+<rect x="42" y="62" width="175" height="52" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/>
+<text x="129.5" y="84.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Vị trí x(t) [m]</text>
+<text x="129.5" y="102.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Encoder bánh xe đo quãng đường</text>
+<rect x="42" y="142" width="175" height="52" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="129.5" y="164.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Vận tốc v(t) = dx/dt [m/s]</text>
+<text x="129.5" y="182.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Độ dốc tiếp tuyến của x(t)</text>
+<rect x="42" y="222" width="175" height="52" rx="6" fill="#ffedd5" stroke="#f47230" stroke-width="1.8"/>
+<text x="129.5" y="244.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Gia tốc a(t) = dv/dt [m/s²]</text>
+<text x="129.5" y="262.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Cảm biến IMU đo trực tiếp</text>
+<path d="M 38 88 C 22 105, 22 150, 38 168" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<path d="M 38 168 C 22 185, 22 230, 38 248" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="26.0" y="130.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">d/dt</text>
+<text x="26.0" y="210.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">d/dt</text>
+<path d="M 222 248 C 246 230, 246 185, 222 168" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+<path d="M 222 168 C 246 150, 246 105, 222 88" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+<text x="252.0" y="210.0" font-size="10.5" fill="#7c3aed" text-anchor="start" font-weight="600">∫ dt</text>
+<text x="252.0" y="130.0" font-size="10.5" fill="#7c3aed" text-anchor="start" font-weight="600">∫ dt</text>
+<rect x="248" y="64" width="114" height="54" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="305.0" y="81.0" font-size="10" fill="#7c3aed" text-anchor="middle" font-weight="600">Tích phân 2 lần</text>
+<text x="305.0" y="95.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">sai lệch bias b</text>
+<text x="305.0" y="109.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">→ trôi ½bt² !</text>
+<rect x="248" y="218" width="114" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="305.0" y="235.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="600">Đạo hàm số</text>
+<text x="305.0" y="249.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">khuếch đại nhiễu</text>
+<text x="305.0" y="263.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="600">cỡ ε/h (cần lọc)</text>
+<text x="194.0" y="302.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="normal">Ví dụ: IMU lệch 0.01 m/s² → sau 60s vị trí trôi 18 m!</text>
+<rect x="386" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="566.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Công thức Euler e^(iθ): Quay &amp; Vận tốc tiếp tuyến</text>
+<line x1="417" y1="168" x2="630" y2="168" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<line x1="515" y1="266" x2="515" y2="63" stroke="#cbd5e1" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+<text x="633.0" y="172.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="600">Re</text>
+<text x="521.0" y="68.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="600">Im</text>
+<circle cx="515" cy="168" r="76" fill="none" stroke="#257de0" stroke-width="1.8" stroke-dasharray="5,3" opacity="0.65"/>
+<line x1="574.9" y1="121.2" x2="574.9" y2="168" stroke="#1f9d55" stroke-width="1.5" stroke-dasharray="3,2"/>
+<line x1="515" y1="168" x2="574.9" y2="168" stroke="#1f9d55" stroke-width="2.6"/>
+<line x1="574.9" y1="168" x2="574.9" y2="121.2" stroke="#f47230" stroke-width="2.6"/>
+<line x1="515" y1="168" x2="574.9" y2="121.2" stroke="#257de0" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<path d="M 541.0 168.0 A 26 26 0 0 0 535.5 152.0" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+<text x="553.0" y="158.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">θ = ωt</text>
+<line x1="574.9" y1="121.2" x2="539.2" y2="75.5" stroke="#7c3aed" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+<polyline points="567.8,126.8 562.3,119.7 569.3,114.1" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+<circle cx="574.9" cy="121.2" r="4" fill="#257de0"/>
+<text x="582.9" y="117.2" font-size="11.5" fill="#257de0" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">e^(iθ)</text>
+<text x="533.2" y="69.5" font-size="10.5" fill="#7c3aed" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">d/dt = iω·e^(iωt)</text>
+<text x="533.2" y="83.5" font-size="9.5" fill="#475569" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">(vuông góc 90°)</text>
+<text x="544.9" y="184.0" font-size="10.5" fill="#1f9d55" text-anchor="middle" font-weight="600">cos θ</text>
+<text x="580.9" y="148.6" font-size="10.5" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">sin θ</text>
+<text x="566.0" y="286.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Nhân i = xoay 90° · Đạo hàm dao động thành phép nhân iω</text>
+<text x="566.0" y="302.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Nền tảng biến đổi Fourier &amp; điều khiển động cơ AC/FOC</text>
+</svg>

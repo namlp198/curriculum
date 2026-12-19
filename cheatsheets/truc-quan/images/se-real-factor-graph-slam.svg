@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="412" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1e293b">1. Factor Graph &amp; Sức mạnh của Khép vòng (Loop Closure)</text>
+  <polyline points="75,225 155,225 245,210 265,130 195,76 112,82 96,172" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="276" y="134" font-size="10" font-weight="700" fill="#f47230">Quỹ đạo trôi</text>
+  <text x="276" y="148" font-size="9.5" fill="#f47230">(chưa khép vòng)</text>
+  <polyline points="75,225 150,225 225,225 225,145 225,86 145,86 75,145 75,225" fill="none" stroke="#257de0" stroke-width="2.6"/>
+  <circle cx="75" cy="225" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="75" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₀</text>
+  <circle cx="150" cy="225" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="150" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₁</text>
+  <circle cx="225" cy="225" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="225" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₂</text>
+  <circle cx="225" cy="145" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="225" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₃</text>
+  <circle cx="225" cy="86" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="225" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₄</text>
+  <circle cx="145" cy="86" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="145" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₅</text>
+  <circle cx="75" cy="145" r="11" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+  <text x="75" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#257de0">x₆</text>
+  <rect x="34" y="218" width="14" height="14" rx="2" fill="#7c3aed"/>
+  <line x1="48" y1="225" x2="64" y2="225" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="40" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed">Prior</text>
+  <text x="40" y="262" text-anchor="middle" font-size="9" fill="#475569">(khóa gốc)</text>
+  <path d="M 96 172 Q 116 200 86 218" fill="none" stroke="#1f9d55" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="98" y="185" width="12" height="12" rx="2" fill="#1f9d55"/>
+  <text x="122" y="184" font-size="10.5" font-weight="700" fill="#1f9d55">Factor khép vòng!</text>
+  <text x="122" y="198" font-size="9.5" fill="#475569">Kéo lò xo phân bổ lại sai số</text>
+  <rect x="24" y="270" width="388" height="26" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="218" y="287" text-anchor="middle" font-size="10.5" font-weight="600" fill="#257de0">Mỗi cạnh đo như một lò xo có độ cứng Σᵢ⁻¹ → tối ưu tìm trạng thái cân bằng.</text>
+  <rect x="436" y="12" width="312" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="448" y="34" font-size="13" font-weight="700" fill="#1e293b">2. Biên hóa (Marginalization) &amp; Cửa sổ trượt</text>
+  <rect x="448" y="48" width="114" height="72" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-dasharray="4,2"/>
+  <text x="505" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Cũ (bỏ đi: x_b)</text>
+  <circle cx="480" cy="94" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="480" y="98" text-anchor="middle" font-size="10" fill="#dc2626">x₀</text>
+  <circle cx="530" cy="94" r="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="530" y="98" text-anchor="middle" font-size="10" fill="#dc2626">x₁</text>
+  <line x1="491" y1="94" x2="519" y2="94" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="578" y="48" width="158" height="72" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="657" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">Cửa sổ hoạt động (x_a)</text>
+  <circle cx="610" cy="94" r="11" fill="#ffffff" stroke="#1f9d55" stroke-width="1.8"/>
+  <text x="610" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">x₂</text>
+  <circle cx="658" cy="94" r="11" fill="#ffffff" stroke="#1f9d55" stroke-width="1.8"/>
+  <text x="658" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">x₃</text>
+  <circle cx="706" cy="94" r="11" fill="#ffffff" stroke="#1f9d55" stroke-width="1.8"/>
+  <text x="706" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">x₄</text>
+  <line x1="621" y1="94" x2="647" y2="94" stroke="#1f9d55" stroke-width="1.8"/>
+  <line x1="669" y1="94" x2="695" y2="94" stroke="#1f9d55" stroke-width="1.8"/>
+  <line x1="541" y1="94" x2="599" y2="94" stroke="#475569" stroke-width="1.6"/>
+  <rect x="448" y="136" width="288" height="158" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="460" y="156" font-size="11.5" font-weight="700" fill="#7c3aed">Phần bù Schur giữ thông tin cũ:</text>
+  <text x="460" y="178" font-size="12" font-weight="700" fill="#1e293b">Λ_mới = Λ_aa − Λ_ab · Λ_bb⁻¹ · Λ_ba</text>
+  <text x="460" y="200" font-size="10.5" fill="#475569">• Nếu chỉ xóa thẳng x₀, x₁: mất hết thông tin</text>
+  <text x="460" y="216" font-size="10.5" fill="#475569">  quá khứ → trôi bản đồ!</text>
+  <text x="460" y="236" font-size="10.5" fill="#475569">• Biên hóa nén thông tin x₀, x₁ thành một</text>
+  <text x="460" y="252" font-size="10.5" fill="#1e293b">  <tspan font-weight="700" fill="#257de0">Prior Factor</tspan> gắn lên x₂, x₃, x₄.</text>
+  <text x="460" y="274" font-size="10.5" font-weight="700" fill="#1f9d55">• iSAM2: Chỉ tính lại nhánh đồ thị thay đổi.</text>
+</svg>

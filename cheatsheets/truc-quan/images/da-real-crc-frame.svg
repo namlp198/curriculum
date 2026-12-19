@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">CRC: Phép chia đa thức XOR phát hiện nhiễu trên đường truyền CAN / UART</text>
+
+  <!-- Left Panel: XOR Division -->
+  <rect x="16" y="42" width="352" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="192" y="64" text-anchor="middle" class="subtitle">1. Tính CRC-3 bằng phép chia XOR (không nhớ)</text>
+  <text x="192" y="80" text-anchor="middle" class="tiny">Dữ liệu 1101 + thêm 3 bit 000 | Đa thức sinh G = 1011 (x³+x+1)</text>
+
+  <rect x="34" y="94" width="316" height="162" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <!-- Monospace aligned division -->
+  <text x="52" y="116" class="mono">  1 1 0 1 <tspan fill="#257de0">0 0 0</tspan>   ÷  <tspan fill="#7c3aed">1 0 1 1</tspan></text>
+  <text x="52" y="134" class="mono" fill="#f47230">⊕ 1 0 1 1</text>
+  <line x1="52" y1="140" x2="150" y2="140" stroke="#475569" stroke-width="1"/>
+  <text x="52" y="156" class="mono">    1 1 0 <tspan fill="#257de0">0</tspan></text>
+  <text x="52" y="174" class="mono" fill="#f47230">  ⊕ 1 0 1 1</text>
+  <line x1="72" y1="180" x2="170" y2="180" stroke="#475569" stroke-width="1"/>
+  <text x="52" y="196" class="mono">      1 1 1 <tspan fill="#257de0">0</tspan></text>
+  <text x="52" y="214" class="mono" fill="#f47230">    ⊕ 1 0 1 1</text>
+  <line x1="92" y1="220" x2="190" y2="220" stroke="#475569" stroke-width="1"/>
+  <text x="52" y="238" class="mono">        1 0 1 <tspan fill="#257de0">0</tspan>  ⊕ 1011 = <tspan fill="#1f9d55" font-weight="700">0 0 1</tspan></text>
+
+  <rect x="34" y="264" width="316" height="30" rx="5" fill="#dcfce7" stroke="#1f9d55"/>
+  <text x="192" y="283" text-anchor="middle" class="label" fill="#1f9d55">Khung gửi đi = 1101 + 001 = 1101001</text>
+
+  <!-- Right Panel: Transmission & Noise -->
+  <rect x="380" y="42" width="364" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="562" y="64" text-anchor="middle" class="subtitle">2. Bên nhận kiểm tra khung &amp; Giới hạn của CRC</text>
+  <text x="562" y="80" text-anchor="middle" class="tiny">Nhiễu từ động cơ PWM có thể lật cả chùm bit liên tiếp</text>
+
+  <!-- Frame visual -->
+  <rect x="404" y="98" width="110" height="34" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+  <text x="459" y="119" text-anchor="middle" class="mono" fill="#257de0">Data: 1101</text>
+  <rect x="514" y="98" width="76" height="34" rx="4" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+  <text x="552" y="119" text-anchor="middle" class="mono" fill="#1f9d55">CRC: 001</text>
+
+  <!-- Arrow to receiver -->
+  <line x1="592" y1="115" x2="640" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="616" y="106" text-anchor="middle" class="tiny" fill="#dc2626">Nhiễu EMI</text>
+
+  <!-- Receiver check -->
+  <rect x="644" y="94" width="84" height="42" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="686" y="112" text-anchor="middle" class="label" fill="#7c3aed">Chia 1011</text>
+  <text x="686" y="127" text-anchor="middle" class="tiny">Dư == 000?</text>
+
+  <!-- Two outcomes -->
+  <rect x="396" y="150" width="160" height="46" rx="6" fill="#dcfce7" stroke="#1f9d55"/>
+  <text x="476" y="168" text-anchor="middle" class="label" fill="#1f9d55">Dư = 000 → Hợp lệ</text>
+  <text x="476" y="184" text-anchor="middle" class="tiny">Chấp nhận gói tin</text>
+
+  <rect x="568" y="150" width="160" height="46" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="648" y="168" text-anchor="middle" class="label" fill="#dc2626">Dư ≠ 000 → LỖI!</text>
+  <text x="648" y="184" text-anchor="middle" class="tiny">Bỏ gói / yêu cầu gửi lại</text>
+
+  <!-- Capabilities & HMAC warning -->
+  <rect x="396" y="208" width="332" height="86" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="406" y="226" class="tiny">• CRC-16 / CRC-32 phát hiện <tspan font-weight="700" fill="#257de0">100% lỗi 1 bit</tspan> &amp; mọi lỗi chùm dài ≤ r bit.</text>
+  <text x="406" y="244" class="tiny">• Lỗi ngẫu nhiên lọt lưới: ~2⁻ʳ (CRC-32 ≈ 1 phần 4,3 tỉ).</text>
+  <text x="406" y="262" class="tiny">• Phải khớp đủ 5 tham số: đa thức, init, reflect in/out, xor-out.</text>
+  <text x="406" y="280" class="tiny" fill="#dc2626"><tspan font-weight="700">Không chống giả mạo:</tspan> Kẻ tấn công tính lại CRC dễ dàng → dùng <tspan font-weight="700">HMAC</tspan>.</text>
+
+</svg>

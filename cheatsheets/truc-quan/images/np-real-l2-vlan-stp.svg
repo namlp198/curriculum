@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="330" fill="#ffffff" rx="8"/>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Chuyển mạch Tầng 2 Nhà kho Robot: VLAN Trunk, RSTP &amp; LACP</text>
+
+  <!-- Left: VLAN + RSTP Topology -->
+  <rect x="14" y="38" width="466" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="247" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#257de0">1. VLAN 802.1Q Trunk &amp; RSTP chống bão Broadcast</text>
+
+  <!-- Root Switch -->
+  <rect x="166" y="70" width="162" height="44" rx="6" fill="#eff6ff" stroke="#257de0" stroke-width="1.8"/>
+  <text x="247" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#257de0">Core Switch (Root)</text>
+  <text x="247" y="103" text-anchor="middle" font-size="9.2" fill="#475569">Bridge Priority = 4096</text>
+
+  <!-- Access Switch A -->
+  <rect x="32" y="164" width="144" height="44" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="104" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Switch Khu A</text>
+  <text x="104" y="197" text-anchor="middle" font-size="9.2" fill="#475569">Priority = 32768</text>
+
+  <!-- Access Switch B -->
+  <rect x="318" y="164" width="144" height="44" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="390" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Switch Khu B</text>
+  <text x="390" y="197" text-anchor="middle" font-size="9.2" fill="#475569">Priority = 32768</text>
+
+  <!-- Trunk links -->
+  <line x1="186" y1="114" x2="112" y2="164" stroke="#1f9d55" stroke-width="2.4"/>
+  <text x="108" y="136" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f9d55">Trunk (1G, Cost 20000)</text>
+  <text x="108" y="148" text-anchor="middle" font-size="8.8" fill="#475569">Tag VLAN 10, 20</text>
+
+  <line x1="308" y1="114" x2="382" y2="164" stroke="#1f9d55" stroke-width="2.4"/>
+  <text x="392" y="136" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f9d55">Trunk (1G, Cost 20000)</text>
+  <text x="392" y="148" text-anchor="middle" font-size="8.8" fill="#475569">Tag VLAN 10, 20</text>
+
+  <!-- Blocked redundant link -->
+  <line x1="176" y1="186" x2="318" y2="186" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="208" y="173" width="78" height="24" rx="4" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="247" y="189" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">RSTP BLOCK</text>
+  <text x="247" y="212" text-anchor="middle" font-size="9" fill="#475569">Dự phòng: mở trong &lt; 1–2 s khi đứt cáp</text>
+
+  <!-- Access Ports -->
+  <line x1="68" y1="208" x2="68" y2="246" stroke="#257de0" stroke-width="1.8"/>
+  <rect x="26" y="246" width="88" height="46" rx="5" fill="#eff6ff" stroke="#257de0"/>
+  <text x="70" y="264" text-anchor="middle" font-size="9.8" font-weight="700" fill="#257de0">Robot AP</text>
+  <text x="70" y="278" text-anchor="middle" font-size="8.8" fill="#475569">Access VLAN 10</text>
+  <text x="70" y="289" text-anchor="middle" font-size="8.5" fill="#475569">(không gắn thẻ)</text>
+
+  <line x1="142" y1="208" x2="142" y2="246" stroke="#f47230" stroke-width="1.8"/>
+  <rect x="122" y="246" width="90" height="46" rx="5" fill="#fff7ed" stroke="#f47230"/>
+  <text x="167" y="264" text-anchor="middle" font-size="9.8" font-weight="700" fill="#f47230">Camera Kho</text>
+  <text x="167" y="278" text-anchor="middle" font-size="8.8" fill="#475569">Access VLAN 20</text>
+  <text x="167" y="289" text-anchor="middle" font-size="8.5" fill="#475569">(cô lập broadcast)</text>
+
+  <line x1="390" y1="208" x2="390" y2="246" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="316" y="246" width="148" height="46" rx="5" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="390" y="264" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c3aed">Trạm sạc &amp; PLC</text>
+  <text x="390" y="278" text-anchor="middle" font-size="8.8" fill="#475569">Access VLAN 10 (MAC 300 s)</text>
+  <text x="390" y="289" text-anchor="middle" font-size="8.5" fill="#475569">Hỏi ARP broadcast → unicast</text>
+
+  <!-- Right: LACP Flow Hashing -->
+  <rect x="492" y="38" width="254" height="278" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="619" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#f47230">2. LACP (2 × 1 Gbit/s): Băm theo luồng</text>
+
+  <rect x="514" y="74" width="210" height="36" rx="6" fill="#ffffff" stroke="#1e293b"/>
+  <text x="619" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Switch Core (Hash IP/Port)</text>
+
+  <!-- 2 links -->
+  <line x1="564" y1="110" x2="564" y2="196" stroke="#257de0" stroke-width="3"/>
+  <text x="530" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#257de0">Cáp 1</text>
+  <text x="530" y="162" text-anchor="middle" font-size="9" fill="#257de0">1 Gbit/s</text>
+
+  <line x1="674" y1="110" x2="674" y2="196" stroke="#f47230" stroke-width="3"/>
+  <text x="710" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f47230">Cáp 2</text>
+  <text x="710" y="162" text-anchor="middle" font-size="9" fill="#f47230">1 Gbit/s</text>
+
+  <!-- Flow labels -->
+  <rect x="538" y="128" width="52" height="22" rx="4" fill="#dbeafe" stroke="#257de0"/>
+  <text x="564" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#257de0">Luồng A</text>
+
+  <rect x="648" y="128" width="52" height="22" rx="4" fill="#ffedd5" stroke="#f47230"/>
+  <text x="674" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="#f47230">Luồng B</text>
+
+  <rect x="514" y="196" width="210" height="36" rx="6" fill="#ffffff" stroke="#1e293b"/>
+  <text x="619" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Server Bản đồ / ROS 2</text>
+
+  <!-- Explanation box -->
+  <rect x="506" y="242" width="226" height="64" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="619" y="258" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">Hiểu nhầm phổ biến về LACP:</text>
+  <text x="619" y="273" text-anchor="middle" font-size="9.2" fill="#1e293b">1 luồng TCP tải file chỉ tối đa 1 Gbit/s!</text>
+  <text x="619" y="287" text-anchor="middle" font-size="9.2" fill="#1e293b">Chỉ đạt 2 Gbit/s khi có ≥ 2 luồng khác nhau</text>
+  <text x="619" y="300" text-anchor="middle" font-size="9" fill="#475569">(Băm theo luồng để không bị đảo thứ tự gói)</text>
+
+</svg>

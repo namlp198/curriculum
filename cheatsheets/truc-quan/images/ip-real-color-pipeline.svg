@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Ảnh số trong thực chiến: Lỗi BGR/RGB, Tách sáng HSV &amp; Mã hóa Gamma sRGB</text>
+
+    <!-- Left panel: BGR vs RGB & HSV -->
+    <rect x="20" y="42" width="348" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="194" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Thứ tự kênh BGR/RGB &amp; Tách màu HSV</text>
+
+    <!-- BGR vs RGB bug box -->
+    <rect x="34" y="72" width="320" height="104" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="89" font-size="10.2" font-weight="700" fill="#dc2626">Bẫy kinh điển: OpenCV đọc BGR, PyTorch/Matplotlib cần RGB</text>
+    <!-- Red sign -->
+    <circle cx="88" cy="126" r="22" fill="#dc2626" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="88" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">STOP</text>
+    <text x="88" y="160" text-anchor="middle" font-size="8.8" fill="#1e293b">RGB = (220, 38, 38)</text>
+
+    <line x1="122" y1="126" x2="184" y2="126" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <text x="153" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">Quên đổi kênh</text>
+    <text x="153" y="140" text-anchor="middle" font-size="8.2" fill="#475569">BGR→RGB</text>
+
+    <!-- Blue sign -->
+    <circle cx="222" cy="126" r="22" fill="#257de0" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="222" y="130" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">STOP</text>
+    <text x="222" y="160" text-anchor="middle" font-size="8.8" fill="#257de0">Biến thành xanh!</text>
+    <text x="302" y="122" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">AI tụt</text>
+    <text x="302" y="135" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">mAP im lặng</text>
+
+    <!-- HSV separation box -->
+    <rect x="34" y="186" width="320" height="114" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.2"/>
+    <text x="44" y="204" font-size="10.2" font-weight="700" fill="#1f9d55">Tại sao dùng HSV để bắt màu vật thể dưới đèn nhà xưởng?</text>
+    <text x="44" y="222" font-size="9.5" fill="#1e293b">• RGB: Khi đèn tối đi 50%, cả 3 số (R, G, B) đều giảm → khó đặt ngưỡng.</text>
+    <text x="44" y="238" font-size="9.5" fill="#1e293b">• HSV: Tách riêng Hue (màu 0–179 ở OpenCV 8-bit) khỏi Value (độ sáng).</text>
+    <text x="44" y="254" font-size="9.5" fill="#1e293b">• Bắt cọc tiêu cam: chỉ cần lọc H ∈ [8, 22], S &gt; 100 dù bóng râm hay nắng!</text>
+    <rect x="44" y="264" width="300" height="26" rx="4" fill="#eff6ff" stroke="#257de0"/>
+    <text x="194" y="281" text-anchor="middle" font-size="9.2" font-weight="700" fill="#257de0">Băng thông: 1920×1080×3 byte = 6,2 MB/khung × 30 fps = 187 MB/s!</text>
+
+    <!-- Right panel: sRGB Gamma 2.2 -->
+    <rect x="384" y="42" width="356" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="562" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Mã hóa Gamma sRGB (γ ≈ 2,2) &amp; Lỗi trộn màu</text>
+
+    <!-- Plot axes -->
+    <rect x="404" y="74" width="316" height="148" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="432" y1="198" x2="692" y2="198" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <line x1="432" y1="198" x2="432" y2="78" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <text x="557.0" y="214" text-anchor="middle" font-size="9" fill="#475569">Ánh sáng vật lý tuyến tính (0 → 1,0)</text>
+    <text x="416" y="142" text-anchor="middle" font-size="9" fill="#475569" transform="rotate(-90 416 142)">Giá trị lưu sRGB (0–255)</text>
+
+    <!-- Linear & sRGB curves -->
+    <polyline points="432.0,198.0 442.0,193.6 452.0,189.2 462.0,184.8 472.0,180.4 482.0,176.0 492.0,171.6 502.0,167.2 512.0,162.8 522.0,158.4 532.0,154.0 542.0,149.6 552.0,145.2 562.0,140.8 572.0,136.4 582.0,132.0 592.0,127.6 602.0,123.2 612.0,118.8 622.0,114.4 632.0,110.0 642.0,105.6 652.0,101.2 662.0,96.8 672.0,92.4 682.0,88.0" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <polyline points="432.0,198.0 442.0,172.5 452.0,163.1 462.0,156.0 472.0,150.2 482.0,145.1 492.0,140.5 502.0,136.3 512.0,132.5 522.0,128.9 532.0,125.5 542.0,122.3 552.0,119.2 562.0,116.3 572.0,113.5 582.0,110.8 592.0,108.2 602.0,105.7 612.0,103.3 622.0,100.9 632.0,98.6 642.0,96.4 652.0,94.2 662.0,92.1 672.0,90.0 682.0,88.0" fill="none" stroke="#257de0" stroke-width="2.6"/>
+
+    <!-- Midpoint 0.5 highlight -->
+    <line x1="557.0" y1="198" x2="557.0" y2="117.72859418752046" stroke="#f47230" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <line x1="432" y1="117.72859418752046" x2="557.0" y2="117.72859418752046" stroke="#f47230" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <circle cx="557.0" cy="117.72859418752046" r="4.5" fill="#f47230"/>
+    <text x="565.0" y="121.72859418752046" font-size="9.2" font-weight="700" fill="#f47230">50% ánh sáng → 186 (không phải 128!)</text>
+
+    <circle cx="557.0" cy="143.0" r="3.5" fill="#94a3b8"/>
+    <text x="565.0" y="153.0" font-size="8.8" fill="#64748b">Tuyến tính (128)</text>
+
+    <!-- Bottom explanation -->
+    <rect x="404" y="232" width="316" height="68" rx="6" fill="#fff7ed" stroke="#f47230" stroke-width="1.2"/>
+    <text x="416" y="249" font-size="9.8" font-weight="700" fill="#f47230">Tại sao phải đổi về tuyến tính khi làm mờ / thu nhỏ?</text>
+    <text x="416" y="265" font-size="9.2" fill="#1e293b">• Mắt người nhạy với vùng tối → sRGB dành nhiều bit cho vùng tối.</text>
+    <text x="416" y="280" font-size="9.2" fill="#1e293b">• Cộng/trộn trực tiếp trên sRGB làm ảnh tối sẫm đi sai vật lý;</text>
+    <text x="416" y="293" font-size="9.2" fill="#1e293b">  ảnh xám chuẩn: Y = 0,299R + 0,587G + 0,114B (mắt nhạy màu lục).</text>
+
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Biến đổi Z: Bản đồ Cực–Zero trên Vòng đơn vị &amp; Bộ lọc Notch triệt nhiễu</text>
+
+    <!-- Left panel: Z-plane -->
+    <rect x="16" y="42" width="358" height="272" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="195" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Mặt phẳng Z (|z| &lt; 1: Ổn định)</text>
+
+    <!-- Stable region shading -->
+    <circle cx="185" cy="178" r="80" fill="#dcfce7" opacity="0.45" stroke="#257de0" stroke-width="2"/>
+    <line x1="73" y1="178" x2="299" y2="178" stroke="#475569" stroke-width="1.2"/>
+    <line x1="185" y1="80" x2="185" y2="276" stroke="#475569" stroke-width="1.2"/>
+
+    <text x="273" y="173" font-size="10" font-weight="600" fill="#257de0">ω=0 (DC)</text>
+    <text x="101" y="173" text-anchor="end" font-size="10" font-weight="600" fill="#257de0">ω=π (fs/2)</text>
+    <text x="190" y="92" font-size="10" fill="#475569">Im(z)</text>
+    <text x="279" y="192" font-size="10" fill="#475569">Re(z)</text>
+
+    <!-- Zeros on unit circle (conjugate pair) -->
+    <circle cx="218.8" cy="105.5" r="5" fill="#fff" stroke="#1f9d55" stroke-width="2.4"/>
+    <circle cx="218.8" cy="250.5" r="5" fill="#fff" stroke="#1f9d55" stroke-width="2.4"/>
+    <text x="227.8" y="101.5" font-size="10" font-weight="700" fill="#1f9d55">Zero (triệt 0)</text>
+
+    <!-- Poles inside unit circle -->
+    <text x="202.0" y="125.0" text-anchor="middle" font-size="14" font-weight="700" fill="#257de0">×</text>
+    <text x="202.0" y="241.0" text-anchor="middle" font-size="14" font-weight="700" fill="#257de0">×</text>
+    <text x="196.0" y="140.0" text-anchor="end" font-size="9.5" font-weight="600" fill="#257de0">Cực (r=0,8)</text>
+
+    <!-- Unstable pole outside -->
+    <text x="109.6" y="130.2" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">×</text>
+    <text x="103.6" y="116.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">|z|&gt;1: Nổ!</text>
+
+    <text x="195" y="294" text-anchor="middle" font-size="10.2" fill="#475569">Đi dọc vòng tròn z = e^(jω) từ 0 đến π → chính là đáp ứng tần số!</text>
+
+    <!-- Right panel: Magnitude response -->
+    <rect x="386" y="42" width="358" height="272" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="565" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f9d55">Đáp ứng tần số |H(e^(jω))| của lọc Notch</text>
+    <text x="565" y="81" text-anchor="middle" font-size="11" fill="#475569">Ví dụ: Triệt nhiễu 50 Hz điện lưới hoặc rung 90 Hz trên IMU</text>
+
+    <line x1="412" y1="236" x2="726" y2="236" stroke="#475569" stroke-width="1.2"/>
+    <line x1="412" y1="102" x2="412" y2="236" stroke="#475569" stroke-width="1.2"/>
+    <line x1="412" y1="172.0" x2="726" y2="172.0" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+    <text x="408" y="176.0" text-anchor="end" font-size="9.5" fill="#475569">1,0</text>
+    <text x="408" y="236" text-anchor="end" font-size="9.5" fill="#475569">0</text>
+
+    <polyline points="412.0,159.3 414.1,159.3 416.2,159.3 418.3,159.3 420.4,159.4 422.5,159.4 424.6,159.4 426.8,159.5 428.9,159.5 431.0,159.6 433.1,159.6 435.2,159.7 437.3,159.8 439.4,159.9 441.5,160.0 443.6,160.1 445.7,160.2 447.8,160.3 449.9,160.4 452.0,160.6 454.1,160.8 456.3,161.0 458.4,161.2 460.5,161.4 462.6,161.6 464.7,161.9 466.8,162.2 468.9,162.6 471.0,162.9 473.1,163.3 475.2,163.8 477.3,164.3 479.4,164.9 481.5,165.5 483.7,166.3 485.8,167.1 487.9,168.0 490.0,169.1 492.1,170.3 494.2,171.6 496.3,173.2 498.4,175.0 500.5,177.1 502.6,179.4 504.7,182.2 506.8,185.4 508.9,189.0 511.0,193.2 513.2,197.9 515.3,203.3 517.4,209.2 519.5,215.7 521.6,222.7 523.7,230.0 525.8,234.5 527.9,227.1 530.0,219.9 532.1,213.1 534.2,206.8 536.3,201.1 538.4,196.0 540.6,191.4 542.7,187.5 544.8,184.0 546.9,181.0 549.0,178.4 551.1,176.1 553.2,174.1 555.3,172.4 557.4,170.9 559.5,169.6 561.6,168.5 563.7,167.4 565.8,166.5 567.9,165.7 570.1,165.0 572.2,164.4 574.3,163.8 576.4,163.3 578.5,162.9 580.6,162.5 582.7,162.1 584.8,161.7 586.9,161.4 589.0,161.1 591.1,160.9 593.2,160.6 595.3,160.4 597.4,160.2 599.6,160.0 601.7,159.9 603.8,159.7 605.9,159.5 608.0,159.4 610.1,159.3 612.2,159.2 614.3,159.1 616.4,158.9 618.5,158.8 620.6,158.8 622.7,158.7 624.8,158.6 627.0,158.5 629.1,158.4 631.2,158.4 633.3,158.3 635.4,158.3 637.5,158.2 639.6,158.2 641.7,158.1 643.8,158.1 645.9,158.0 648.0,158.0 650.1,157.9 652.2,157.9 654.3,157.9 656.5,157.8 658.6,157.8 660.7,157.8 662.8,157.7 664.9,157.7 667.0,157.7 669.1,157.7 671.2,157.6 673.3,157.6 675.4,157.6 677.5,157.6 679.6,157.6 681.7,157.5 683.9,157.5 686.0,157.5 688.1,157.5 690.2,157.5 692.3,157.5 694.4,157.5 696.5,157.4 698.6,157.4 700.7,157.4 702.8,157.4 704.9,157.4 707.0,157.4 709.1,157.4 711.2,157.4 713.4,157.4 715.5,157.4 717.6,157.4 719.7,157.4 721.8,157.4 723.9,157.4 726.0,157.4" fill="none" stroke="#257de0" stroke-width="2.5"/>
+    <circle cx="525.4" cy="236" r="4.5" fill="#1f9d55"/>
+    <text x="525.4" y="251" text-anchor="middle" font-size="10" font-weight="700" fill="#1f9d55">ω_notch (Zero đặt tại đây)</text>
+    <text x="726" y="251" text-anchor="end" font-size="9.5" fill="#475569">ω = π</text>
+
+    <!-- Intuition box -->
+    <rect x="404" y="260" width="322" height="44" rx="4" fill="#eff6ff"/>
+    <text x="565" y="277" text-anchor="middle" font-size="10.5" font-weight="700" fill="#257de0">Trực giác "Mặt bạt đàn hồi":</text>
+    <text x="565" y="294" text-anchor="middle" font-size="10.2" fill="#1e293b">Zero ghim mặt bạt xuống 0 | Cực đẩy mặt bạt nhô cao giữ dải thông phẳng</text>
+
+  </g>
+</svg>

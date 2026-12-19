@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="330" fill="#ffffff" rx="8"/>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Ngắt từng byte (CPU quá tải) vs DMA Circular Ping-Pong</text>
+
+  <!-- Top Panel: Byte-by-byte ISR -->
+  <rect x="14" y="38" width="732" height="108" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="28" y="58" font-size="12" font-weight="700" fill="#dc2626">Cách 1: Ngắt UART mỗi byte ở 1 Mbaud (100.000 ngắt/s × 2 µs = 20% CPU bị ngốn!)</text>
+
+  <!-- Timeline CPU -->
+  <text x="28" y="88" font-size="10.5" font-weight="700" fill="#1e293b">CPU:</text>
+  <rect x="74" y="72" width="656" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <!-- Many narrow ISR bars -->
+  <rect x="84" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="130" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="176" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="222" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="268" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="314" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="360" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="406" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="452" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="498" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="544" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="590" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="636" y="72" width="14" height="24" fill="#dc2626"/>
+  <rect x="682" y="72" width="14" height="24" fill="#dc2626"/>
+
+  <text x="74" y="114" font-size="10" fill="#dc2626" font-weight="600">■ Mỗi cột đỏ = 1 lần vào/ra ISR (lưu 8–26 word lên stack, 12 chu kỳ latency)</text>
+  <text x="74" y="132" font-size="10" fill="#475569">Vòng điều khiển PID của Robot bị ngắt quãng liên tục (jitter lớn), dễ tràn bộ đệm RX nếu ISR chậm.</text>
+
+  <!-- Bottom Panel: DMA Circular Ping-Pong -->
+  <rect x="14" y="158" width="732" height="158" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="178" font-size="12" font-weight="700" fill="#1f9d55">Cách 2: DMA Circular (Nửa/Đầy bộ đệm — 512 mẫu @ 10 kHz → chỉ 1 ngắt mỗi 25,6 ms!)</text>
+
+  <!-- Peripheral -> DMA -> RAM -->
+  <rect x="28" y="198" width="108" height="44" rx="6" fill="#eff6ff" stroke="#257de0" stroke-width="1.5"/>
+  <text x="82" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#257de0">ADC / UART</text>
+  <text x="82" y="232" text-anchor="middle" font-size="9.5" fill="#475569">Cảm biến / LiDAR</text>
+
+  <line x1="136" y1="220" x2="174" y2="220" stroke="#257de0" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="176" y="198" width="82" height="44" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.6"/>
+  <text x="217" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1f9d55">DMA</text>
+  <text x="217" y="232" text-anchor="middle" font-size="9.5" fill="#475569">Tự chép RAM</text>
+
+  <line x1="258" y1="220" x2="296" y2="220" stroke="#1f9d55" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Ping-Pong Buffer -->
+  <rect x="298" y="194" width="160" height="52" rx="5" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.6"/>
+  <text x="378" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#1f9d55">Nửa A (0..255)</text>
+  <text x="378" y="231" text-anchor="middle" font-size="9.8" fill="#1e293b">CPU đang lọc &amp; tính PID</text>
+
+  <rect x="458" y="194" width="160" height="52" rx="5" fill="#fff7ed" stroke="#f47230" stroke-width="1.6"/>
+  <text x="538" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#f47230">Nửa B (256..511)</text>
+  <text x="538" y="231" text-anchor="middle" font-size="9.8" fill="#1e293b">DMA đang ghi mẫu mới</text>
+
+  <!-- HT and TC flags -->
+  <line x1="458" y1="246" x2="458" y2="266" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="458" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">Ngắt HT (Half-Transfer)</text>
+
+  <line x1="618" y1="246" x2="618" y2="266" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="618" y="280" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">Ngắt TC (Full) → quay lại A</text>
+
+  <!-- Cortex-M7 Cache box -->
+  <rect x="634" y="190" width="102" height="60" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="685" y="207" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">Cortex-M7/H7</text>
+  <text x="685" y="221" text-anchor="middle" font-size="9" fill="#1e293b">Invalidate D-Cache</text>
+  <text x="685" y="233" text-anchor="middle" font-size="9" fill="#1e293b">sau khi DMA ghi!</text>
+  <text x="685" y="245" text-anchor="middle" font-size="8.8" fill="#475569">(Căn lề 32 byte)</text>
+
+  <text x="28" y="302" font-size="10" fill="#475569">• Thời gian CPU rảnh xử lý 1 nửa: N / (2·fs) = 512 / (2·10000) = 25,6 ms. Với gói UART độ dài thay đổi: kết hợp DMA Circular + ngắt IDLE line.</text>
+
+</svg>

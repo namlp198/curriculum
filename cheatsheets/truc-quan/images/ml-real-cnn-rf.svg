@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Tích chập (CNN): Kích thước, Chi phí MAC &amp; Trường nhìn (Receptive Field)</text>
+
+  <!-- Left Panel: Stem Conv example -->
+  <rect x="16" y="42" width="356" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="194" y="64" text-anchor="middle" class="subtitle">1. Tầng đầu ResNet: 224×224×3 → 112×112×64</text>
+  <text x="194" y="80" text-anchor="middle" class="tiny">Kernel k=7, bước s=2, đệm p=3 (padding nét đứt)</text>
+
+  <!-- Input image block -->
+  <rect x="34" y="98" width="96" height="96" rx="4" fill="#ffffff" stroke="#475569" stroke-dasharray="4 2"/>
+  <rect x="42" y="106" width="80" height="80" rx="2" fill="#dbeafe" stroke="#257de0" stroke-width="1.6"/>
+  <!-- 7x7 kernel window -->
+  <rect x="48" y="112" width="24" height="24" fill="#f47230" fill-opacity="0.35" stroke="#f47230" stroke-width="1.8"/>
+  <text x="82" y="156" text-anchor="middle" class="label" fill="#257de0">224×224</text>
+  <text x="82" y="170" text-anchor="middle" class="tiny">3 kênh RGB</text>
+  <text x="82" y="208" text-anchor="middle" class="tiny">k=7×7 trượt s=2</text>
+
+  <!-- Arrow -->
+  <line x1="138" y1="146" x2="196" y2="146" stroke="#f47230" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="167" y="138" text-anchor="middle" class="mono-sm" fill="#f47230">64 bộ lọc</text>
+
+  <!-- Output feature map stack -->
+  <rect x="218" y="108" width="66" height="66" rx="3" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <rect x="210" y="116" width="66" height="66" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <rect x="202" y="124" width="66" height="66" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="209" y="131" width="12" height="12" fill="#f47230" fill-opacity="0.6" stroke="#f47230"/>
+  <text x="235" y="160" text-anchor="middle" class="label" fill="#7c3aed">112×112</text>
+  <text x="235" y="174" text-anchor="middle" class="tiny">64 kênh</text>
+  <text x="296" y="148" class="tiny">⌊(224+6-7)/2⌋+1</text>
+  <text x="296" y="162" class="label" fill="#7c3aed">= 112 px</text>
+
+  <!-- Metrics box -->
+  <rect x="28" y="220" width="332" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="239" class="tiny"><tspan font-weight="700" fill="#1e293b">Tham số:</tspan> (7² × 3 + 1) × 64 = <tspan font-weight="700" fill="#257de0">9.472</tspan> (rất nhẹ!)</text>
+  <text x="38" y="257" class="tiny"><tspan font-weight="700" fill="#1e293b">Phép tính MAC:</tspan> 7² × 3 × 64 × 112² ≈ <tspan font-weight="700" fill="#f47230">118 triệu MAC</tspan></text>
+  <text x="38" y="275" class="tiny" fill="#475569">→ Ảnh lớn ở tầng đầu tốn nhiều tính toán nhất dù ít tham số.</text>
+
+  <!-- Right Panel: Receptive Field -->
+  <rect x="384" y="42" width="360" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="564" y="64" text-anchor="middle" class="subtitle">2. Trường nhìn r_l mở rộng qua các tầng 3×3</text>
+  <text x="564" y="80" text-anchor="middle" class="tiny">r_l = r_(l-1) + (k_l - 1) · Π s_i  (nhìn từ cạnh nhỏ → cả vật thể)</text>
+
+  <!-- 1D pyramid representation of receptive field -->
+  <!-- Layer 3 (top, 1 neuron) -->
+  <rect x="546" y="96" width="36" height="22" rx="4" fill="#7c3aed" stroke="#7c3aed"/>
+  <text x="564" y="111" text-anchor="middle" class="tiny" fill="#ffffff">Tầng 3</text>
+  <text x="682" y="111" text-anchor="middle" class="label" fill="#7c3aed">RF = 7×7 px</text>
+
+  <!-- Layer 2 (3 neurons) -->
+  <rect x="506" y="142" width="116" height="22" rx="4" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+  <text x="564" y="157" text-anchor="middle" class="tiny" fill="#257de0">Tầng 2 (3×3 → gộp 5×5)</text>
+  <text x="682" y="157" text-anchor="middle" class="label" fill="#257de0">RF = 5×5 px</text>
+
+  <!-- Layer 1 (5 neurons) -->
+  <rect x="466" y="188" width="196" height="22" rx="4" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+  <text x="564" y="203" text-anchor="middle" class="tiny" fill="#1f9d55">Tầng 1 (3×3 → cạnh / góc)</text>
+  <text x="682" y="203" text-anchor="middle" class="label" fill="#1f9d55">RF = 3×3 px</text>
+
+  <!-- Input pixels (7 pixels) -->
+  <rect x="426" y="234" width="276" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="564" y="249" text-anchor="middle" class="tiny">Ảnh đầu vào (7 pixel trải rộng trên biển báo / bánh xe)</text>
+
+  <!-- Connecting cone lines -->
+  <line x1="546" y1="118" x2="506" y2="142" stroke="#7c3aed" stroke-width="1.4"/>
+  <line x1="582" y1="118" x2="622" y2="142" stroke="#7c3aed" stroke-width="1.4"/>
+  <line x1="506" y1="164" x2="466" y2="188" stroke="#257de0" stroke-width="1.4"/>
+  <line x1="622" y1="164" x2="662" y2="188" stroke="#257de0" stroke-width="1.4"/>
+  <line x1="466" y1="210" x2="426" y2="234" stroke="#1f9d55" stroke-width="1.4"/>
+  <line x1="662" y1="210" x2="702" y2="234" stroke="#1f9d55" stroke-width="1.4"/>
+
+  <rect x="398" y="266" width="332" height="30" rx="5" fill="#ffffff" stroke="#f47230"/>
+  <text x="564" y="285" text-anchor="middle" class="tiny"><tspan font-weight="700" fill="#f47230">Mẹo thực chiến:</tspan> 3 tầng 3×3 = RF 7×7 nhưng ít tham số hơn 1 tầng 7×7 (27 vs 49)!</text>
+
+</svg>

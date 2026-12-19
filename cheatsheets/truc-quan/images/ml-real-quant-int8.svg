@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Lượng tử hóa INT8 (Edge AI / TensorRT): Nhanh 2–4× &amp; Nhỏ 4×</text>
+
+  <!-- Left Panel: Affine mapping -->
+  <rect x="16" y="42" width="368" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="200" y="64" text-anchor="middle" class="subtitle">1. Ánh xạ Affine: FP32 → INT8 [-128, 127]</text>
+  <text x="200" y="80" text-anchor="middle" class="mono-sm">q = clamp(round(x/s) + z, -128, 127)</text>
+
+  <!-- FP32 Axis -->
+  <text x="32" y="114" class="label" fill="#f47230">FP32 (32 bit)</text>
+  <line x1="46" y1="126" x2="350" y2="126" stroke="#f47230" stroke-width="3"/>
+  <circle cx="46" cy="126" r="4" fill="#f47230"/>
+  <text x="46" y="144" text-anchor="middle" class="tiny">x_min = -1,2</text>
+  <circle cx="148" cy="126" r="4" fill="#1e293b"/>
+  <text x="148" y="144" text-anchor="middle" class="tiny">0,0</text>
+  <circle cx="350" cy="126" r="4" fill="#f47230"/>
+  <text x="350" y="144" text-anchor="middle" class="tiny">x_max = +2,4</text>
+
+  <!-- Mapping arrows -->
+  <line x1="46" y1="150" x2="46" y2="178" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-dark)"/>
+  <line x1="148" y1="150" x2="148" y2="178" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+  <line x1="350" y1="150" x2="350" y2="178" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-dark)"/>
+  <text x="248" y="169" text-anchor="middle" class="tiny" fill="#7c3aed">Bước lượng tử s = 3,6 / 255 ≈ 0,0141</text>
+
+  <!-- INT8 Axis -->
+  <text x="32" y="218" class="label" fill="#257de0">INT8 (8 bit)</text>
+  <line x1="46" y1="190" x2="350" y2="190" stroke="#257de0" stroke-width="3"/>
+  <line x1="46" y1="184" x2="46" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="84" y1="184" x2="84" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="122" y1="184" x2="122" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="160" y1="184" x2="160" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="198" y1="184" x2="198" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="236" y1="184" x2="236" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="274" y1="184" x2="274" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="312" y1="184" x2="312" y2="196" stroke="#257de0" stroke-width="1.4"/><line x1="350" y1="184" x2="350" y2="196" stroke="#257de0" stroke-width="1.4"/>
+  <text x="46" y="210" text-anchor="middle" class="mono-sm">-128</text>
+  <text x="148" y="210" text-anchor="middle" class="mono-sm" fill="#7c3aed">z = -43</text>
+  <text x="350" y="210" text-anchor="middle" class="mono-sm">+127</text>
+
+  <!-- Summary box -->
+  <rect x="30" y="232" width="340" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="40" y="250" class="tiny">• Dung lượng mô hình giảm <tspan font-weight="700" fill="#1f9d55">4 lần</tspan> (ví dụ YOLOv8: 44 MB → 11 MB).</text>
+  <text x="40" y="267" class="tiny">• <tspan font-weight="700" fill="#257de0">PTQ:</tspan> hiệu chuẩn trên ~500 ảnh thật (không cần train lại).</text>
+  <text x="40" y="284" class="tiny">• <tspan font-weight="700" fill="#f47230">QAT:</tspan> giả lập lượng tử hóa lúc train khi PTQ rớt mAP quá 1–2%.</text>
+
+  <!-- Right Panel: Per-Tensor vs Per-Channel -->
+  <rect x="396" y="42" width="348" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="570" y="64" text-anchor="middle" class="subtitle">2. Tại sao bắt buộc Per-Channel cho CNN?</text>
+  <text x="570" y="80" text-anchor="middle" class="tiny">3 kênh trọng số có dải biên độ chênh nhau 20 lần</text>
+
+  <!-- Per-Tensor bad -->
+  <rect x="410" y="94" width="320" height="86" rx="6" fill="#ffffff" stroke="#dc2626"/>
+  <text x="422" y="112" class="label" fill="#dc2626">Per-Tensor (1 hệ số s chung = lớn)</text>
+  <!-- Channel 0: wide -->
+  <text x="422" y="132" class="tiny">Kênh 0 [-10, 10]:</text>
+  <rect x="524" y="122" width="190" height="12" rx="2" fill="#257de0" fill-opacity="0.7"/>
+  <!-- Channel 1: medium -->
+  <text x="422" y="150" class="tiny">Kênh 1 [-2, 2]:</text>
+  <rect x="598" y="140" width="40" height="12" rx="2" fill="#257de0" fill-opacity="0.5"/>
+  <!-- Channel 2: tiny -> crushed! -->
+  <text x="422" y="168" class="tiny">Kênh 2 [-0,5, 0,5]:</text>
+  <rect x="615" y="158" width="8" height="12" rx="1" fill="#dc2626"/>
+  <text x="630" y="168" class="tiny" fill="#dc2626">Chỉ còn ~6 mức → MẤT HẾT!</text>
+
+  <!-- Per-Channel good -->
+  <rect x="410" y="192" width="320" height="100" rx="6" fill="#ffffff" stroke="#1f9d55"/>
+  <text x="422" y="210" class="label" fill="#1f9d55">Per-Channel (mỗi kênh 1 hệ số s_c riêng)</text>
+  <text x="422" y="230" class="tiny">Kênh 0 (s₀=0,078):</text>
+  <rect x="530" y="220" width="184" height="12" rx="2" fill="#1f9d55" fill-opacity="0.75"/>
+  <text x="422" y="249" class="tiny">Kênh 1 (s₁=0,016):</text>
+  <rect x="530" y="239" width="184" height="12" rx="2" fill="#1f9d55" fill-opacity="0.75"/>
+  <text x="422" y="268" class="tiny">Kênh 2 (s₂=0,004):</text>
+  <rect x="530" y="258" width="184" height="12" rx="2" fill="#1f9d55" fill-opacity="0.75"/>
+  <text x="570" y="285" text-anchor="middle" class="tiny" fill="#1f9d55">Cả 3 kênh đều tận dụng đủ 256 mức nguyên!</text>
+
+</svg>

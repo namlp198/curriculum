@@ -5,4 +5,6 @@
 !/README.md
 !/tools/
 !/cheatsheets/
+!/decisions/
+!/handoff/
 __pycache__/

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Giải phương trình f(x)=0: Chia đôi vs Newton</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Phương pháp Newton: Tiếp tuyến lao vào nghiệm</text>
+<rect x="388" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Tốc độ hội tụ tính √2 (Số chữ số đúng)</text>
+<line x1="40" y1="225.0" x2="352" y2="225.0" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<text x="348.0" y="241.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">x</text>
+<polyline points="55.0,290.3 59.9,288.4 64.8,286.5 69.7,284.6 74.7,282.6 79.6,280.5 84.5,278.4 89.4,276.2 94.3,274.0 99.2,271.7 104.2,269.4 109.1,267.0 114.0,264.5 118.9,262.0 123.8,259.5 128.7,256.9 133.6,254.2 138.6,251.5 143.5,248.7 148.4,245.9 153.3,243.0 158.2,240.1 163.1,237.1 168.1,234.1 173.0,231.0 177.9,227.8 182.8,224.6 187.7,221.4 192.6,218.1 197.5,214.7 202.5,211.3 207.4,207.8 212.3,204.3 217.2,200.7 222.1,197.1 227.0,193.4 231.9,189.6 236.9,185.9 241.8,182.0 246.7,178.1 251.6,174.1 256.5,170.1 261.4,166.1 266.4,161.9 271.3,157.8 276.2,153.5 281.1,149.3 286.0,144.9 290.9,140.5 295.8,136.1 300.8,131.6 305.7,127.0 310.6,122.4 315.5,117.8 320.4,113.1 325.3,108.3 330.3,103.5 335.2,98.6 340.1,93.7 345.0,88.7" fill="none" stroke="#257de0" stroke-width="2.6"/>
+<text x="313.9" y="109.8" font-size="10.5" fill="#257de0" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">f(x) = x² − 2</text>
+<line x1="303.6" y1="225.0" x2="303.6" y2="129.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="303.6" cy="129.0" r="4.5" fill="#f47230"/>
+<text x="303.6" y="241.0" font-size="10" fill="#f47230" text-anchor="middle" font-weight="600">x₀=2.0</text>
+<line x1="303.6" y1="129.0" x2="200.0" y2="225.0" stroke="#f47230" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+<text x="216.0" y="241.0" font-size="10" fill="#7c3aed" text-anchor="middle" font-weight="600">x₁=1.5</text>
+<line x1="200.0" y1="225.0" x2="200.0" y2="213.0" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="200.0" cy="213.0" r="4.5" fill="#7c3aed"/>
+<line x1="200.0" y1="213.0" x2="182.7" y2="225.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="182.2" cy="225.0" r="5.5" fill="#1f9d55" stroke="#ffffff" stroke-width="1.8"/>
+<text x="164.2" y="213.0" font-size="10.5" fill="#1f9d55" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">√2 ≈ 1.4142</text>
+<line x1="96.4" y1="262" x2="303.6" y2="262" stroke="#475569" stroke-width="2"/>
+<line x1="96.4" y1="257" x2="96.4" y2="267" stroke="#475569" stroke-width="2"/>
+<line x1="303.6" y1="257" x2="303.6" y2="267" stroke="#475569" stroke-width="2"/>
+<text x="200.0" y="278.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="normal">Chia đôi: co khung [a,b] mỗi bước 50% (chậm nhưng bất tử)</text>
+<text x="193.0" y="294.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Brent = Chia đôi + Nội suy: lựa chọn mặc định cho 1 biến</text>
+<line x1="434" y1="248" x2="725" y2="248" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+<line x1="434" y1="248" x2="434" y2="58" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+<text x="722.0" y="264.0" font-size="10" fill="#1e293b" text-anchor="end" font-weight="600">Số bước k</text>
+<text x="440.0" y="66.0" font-size="10" fill="#1e293b" text-anchor="start" font-weight="600">Chữ số đúng</text>
+<line x1="434" y1="208.0" x2="720" y2="208.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="428.0" y="212.0" font-size="9.5" fill="#475569" text-anchor="end" font-weight="normal">4</text>
+<line x1="434" y1="168.0" x2="720" y2="168.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="428.0" y="172.0" font-size="9.5" fill="#475569" text-anchor="end" font-weight="normal">8</text>
+<line x1="434" y1="128.0" x2="720" y2="128.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="428.0" y="132.0" font-size="9.5" fill="#475569" text-anchor="end" font-weight="normal">12</text>
+<line x1="434" y1="88.0" x2="720" y2="88.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="428.0" y="92.0" font-size="9.5" fill="#475569" text-anchor="end" font-weight="normal">16</text>
+<text x="434.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">0</text>
+<text x="488.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">1</text>
+<text x="542.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">2</text>
+<text x="596.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">3</text>
+<text x="650.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">4</text>
+<text x="704.0" y="262.0" font-size="9.5" fill="#475569" text-anchor="middle" font-weight="normal">5</text>
+<polyline points="434.0,243.0 488.0,237.0 542.0,222.0 596.0,192.0 650.0,131.0 704.0,88.0" fill="none" stroke="#1f9d55" stroke-width="2.8"/>
+<circle cx="434.0" cy="243.0" r="4.5" fill="#1f9d55"/>
+<circle cx="488.0" cy="237.0" r="4.5" fill="#1f9d55"/>
+<circle cx="542.0" cy="222.0" r="4.5" fill="#1f9d55"/>
+<circle cx="596.0" cy="192.0" r="4.5" fill="#1f9d55"/>
+<circle cx="650.0" cy="131.0" r="4.5" fill="#1f9d55"/>
+<circle cx="704.0" cy="88.0" r="4.5" fill="#1f9d55"/>
+<text x="628.4" y="113.0" font-size="10.5" fill="#1f9d55" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Newton (bậc hai: ×2 chữ số)</text>
+<polyline points="434.0,248.0 488.0,245.0 542.0,242.0 596.0,239.0 650.0,236.0 704.0,232.9" fill="none" stroke="#f47230" stroke-width="2.4" stroke-dasharray="5,3"/>
+<circle cx="434.0" cy="248.0" r="3.5" fill="#f47230"/>
+<circle cx="488.0" cy="245.0" r="3.5" fill="#f47230"/>
+<circle cx="542.0" cy="242.0" r="3.5" fill="#f47230"/>
+<circle cx="596.0" cy="239.0" r="3.5" fill="#f47230"/>
+<circle cx="650.0" cy="236.0" r="3.5" fill="#f47230"/>
+<circle cx="704.0" cy="232.9" r="3.5" fill="#f47230"/>
+<text x="693.2" y="220.0" font-size="10" fill="#f47230" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Chia đôi (~0.3 chữ số/bước)</text>
+<text x="567.0" y="290.0" font-size="10" fill="#475569" text-anchor="middle" font-weight="normal">Cần 53 bước chia đôi mới đạt độ chính xác của 5 bước Newton!</text>
+</svg>

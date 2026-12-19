@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Biến đổi hình học (2→8 DoF), Ánh xạ ngược, Kim tự tháp &amp; Lấy nét Laplace</text>
+
+    <!-- Left panel: Geometric hierarchy + Backward mapping -->
+    <rect x="20" y="42" width="356" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="198" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Phân cấp biến đổi (2→8 DoF) &amp; Ánh xạ ngược</text>
+
+    <!-- 5 shapes showing hierarchy -->
+    <rect x="34" y="72" width="328" height="102" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <!-- 1. Translation (2 DoF) -->
+    <rect x="44" y="96" width="32" height="32" fill="#dbeafe" stroke="#257de0" stroke-width="1.6"/>
+    <text x="60" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#257de0">Tịnh tiến</text>
+    <text x="60" y="156" text-anchor="middle" font-size="8" fill="#475569">2 DoF</text>
+
+    <!-- 2. Euclidean (3 DoF) -->
+    <polygon points="108,94 136,104 126,132 98,122" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.6"/>
+    <text x="118" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f9d55">Euclid</text>
+    <text x="118" y="156" text-anchor="middle" font-size="8" fill="#475569">3 DoF</text>
+
+    <!-- 3. Similarity (4 DoF) -->
+    <polygon points="164,98 186,106 178,128 156,120" fill="#fef3c7" stroke="#f47230" stroke-width="1.6"/>
+    <text x="174" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f47230">Đồng dạng</text>
+    <text x="174" y="156" text-anchor="middle" font-size="8" fill="#475569">4 DoF</text>
+
+    <!-- 4. Affine (6 DoF) -->
+    <polygon points="222,94 256,94 246,128 212,128" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="234" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7c3aed">Affine</text>
+    <text x="234" y="156" text-anchor="middle" font-size="8" fill="#475569">6 DoF (//)</text>
+
+    <!-- 5. Homography (8 DoF) -->
+    <polygon points="292,94 334,102 322,128 282,124" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="308" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">Homography</text>
+    <text x="308" y="156" text-anchor="middle" font-size="8" fill="#475569">8 DoF (BEV)</text>
+
+    <text x="198" y="169" text-anchor="middle" font-size="8.5" fill="#475569">Bậc tự do tăng dần → giữ lại ít tính chất hơn (Homography chỉ giữ đường thẳng)</text>
+
+    <!-- Backward mapping diagram -->
+    <rect x="34" y="184" width="328" height="116" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="200" font-size="10" font-weight="700" fill="#1e293b">Tại sao dùng Ánh xạ ngược (Backward Mapping)?</text>
+
+    <!-- Source grid -->
+    <rect x="50" y="212" width="76" height="58" fill="#f1f5f9" stroke="#475569"/>
+    <text x="88" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Ảnh nguồn</text>
+    <circle cx="96" cy="228" r="3.5" fill="#257de0"/>
+
+    <!-- Dest grid -->
+    <rect x="242" y="212" width="76" height="58" fill="#eff6ff" stroke="#257de0"/>
+    <text x="280" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#257de0">Ảnh đích</text>
+    <circle cx="272" cy="228" r="3.5" fill="#dc2626"/>
+
+    <!-- Backward arrow -->
+    <path d="M 268 225 Q 184 202 102 225" fill="none" stroke="#1f9d55" stroke-width="2" marker-end="url(#arr-green)"/>
+    <text x="184" y="210" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f9d55">T⁻¹ (tìm vị trí nguồn + nội suy)</text>
+    <text x="198" y="286" text-anchor="middle" font-size="8.8" fill="#475569">Ánh xạ xuôi để lại lỗ đen! Thu nhỏ dùng INTER_AREA để tránh vân moiré.</text>
+
+    <!-- Right panel: Image Pyramid & Quality / Autofocus -->
+    <rect x="392" y="42" width="348" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="566" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Kim tự tháp ảnh (≤ 4/3 RAM) &amp; Đánh giá chất lượng</text>
+
+    <!-- Pyramid box -->
+    <rect x="406" y="72" width="320" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="416" y="88" font-size="9.8" font-weight="700" fill="#257de0">Kim tự tháp ảnh (Optical Flow, ORB đa tỉ lệ)</text>
+    <!-- Levels -->
+    <rect x="420" y="98" width="96" height="64" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+    <text x="468" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#257de0">Tầng 0 (1×)</text>
+    <rect x="526" y="130" width="48" height="32" fill="#bfdbfe" stroke="#257de0" stroke-width="1.4"/>
+    <text x="550" y="150" text-anchor="middle" font-size="8.5" font-weight="700" fill="#257de0">1/4</text>
+    <rect x="582" y="146" width="24" height="16" fill="#93c5fd" stroke="#257de0" stroke-width="1.2"/>
+    <text x="594" y="157" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1e293b">1/16</text>
+
+    <text x="618" y="114" font-size="9.2" font-weight="700" fill="#1e293b">Tổng RAM:</text>
+    <text x="618" y="128" font-size="9.2" fill="#257de0">1 + 1/4 + 1/16 + ...</text>
+    <text x="618" y="143" font-size="10" font-weight="700" fill="#1f9d55">= 4/3 ≈ 1,33×</text>
+    <text x="618" y="158" font-size="8.5" fill="#475569">(chỉ tốn thêm 33%!)</text>
+
+    <!-- Quality & Autofocus box -->
+    <rect x="406" y="188" width="320" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="416" y="204" font-size="9.8" font-weight="700" fill="#7c3aed">Lấy nét tự động: Phương sai ảnh Laplace (Var(∇²I))</text>
+    <line x1="424" y1="286" x2="710" y2="286" stroke="#475569" stroke-width="1.2"/>
+    <polyline points="424.0,286.0 431.1,286.0 438.3,286.0 445.4,286.0 452.6,285.9 459.8,285.9 466.9,285.7 474.1,285.5 481.2,285.0 488.4,284.1 495.5,282.6 502.6,280.4 509.8,277.1 517.0,272.5 524.1,266.5 531.2,259.3 538.4,251.1 545.5,242.8 552.7,235.0 559.9,228.8 567.0,225.0 574.1,224.1 581.3,226.2 588.5,231.1 595.6,238.0 602.8,246.1 609.9,254.5 617.0,262.3 624.2,269.0 631.4,274.5 638.5,278.5 645.6,281.4 652.8,283.3 660.0,284.5 667.1,285.2 674.2,285.6 681.4,285.8 688.5,285.9 695.7,286.0 702.8,286.0 710.0,286.0" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
+    <circle cx="572.7" cy="224.0" r="4" fill="#1f9d55"/>
+    <text x="580.7" y="228.0" font-size="8.8" font-weight="700" fill="#1f9d55">Đỉnh nét nhất!</text>
+    <text x="424" y="297" font-size="8.6" fill="#475569">PSNR: 30 dB (RMSE≈8), 40 dB (RMSE≈2,6) | SSIM gần mắt người hơn</text>
+
+  </g>
+</svg>

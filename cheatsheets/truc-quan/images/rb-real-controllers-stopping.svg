@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Điều khiển cục bộ: Lookahead Pure Pursuit, Lấy mẫu DWA/MPPI &amp; Quãng đường dừng</text>
+
+    <!-- Left panel: Lookahead effect + MPPI rollouts -->
+    <rect x="20" y="42" width="356" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="198" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Ảnh hưởng của Lookahead L &amp; Cửa sổ lấy mẫu (DWA/MPPI)</text>
+
+    <!-- Reference path (L-turn) -->
+    <rect x="34" y="72" width="328" height="122" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="88" font-size="10" font-weight="700" fill="#1e293b">Pure Pursuit: κ = 2·y_L / L²</text>
+    <!-- Corner obstacle -->
+    <rect x="196" y="132" width="54" height="52" rx="3" fill="#e2e8f0" stroke="#475569"/>
+    <text x="223" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Góc kệ</text>
+    <!-- Desired path -->
+    <path d="M 52 162 L 172 162 Q 186 162 186 146 L 186 102 L 340 102" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- L too short: oscillating (red) -->
+    <path d="M 52 162 Q 72 146 92 162 T 132 162 T 172 162" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="108" y="143" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">L quá ngắn: lắc!</text>
+    <!-- L too long: corner cutting (orange) -->
+    <path d="M 135 162 Q 210 155 245 102" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="5,2"/>
+    <text x="278" y="152" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f47230">L quá dài:</text>
+    <text x="278" y="163" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f47230">cắt góc đâm kệ!</text>
+    <!-- L optimal: smooth (green) -->
+    <path d="M 142 162 Q 182 160 186 122 Q 190 102 230 102 L 336 102" fill="none" stroke="#1f9d55" stroke-width="2.4" marker-end="url(#arr-green)"/>
+    <text x="275" y="95" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f9d55">L chuẩn (RPP giảm v khi cong)</text>
+
+    <!-- Bottom sub-box: DWA / MPPI rollouts -->
+    <rect x="34" y="202" width="328" height="98" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="218" font-size="10" font-weight="700" fill="#7c3aed">DWA / MPPI: Mô phỏng hàng trăm–nghìn quỹ đạo né vật động</text>
+    <circle cx="72" cy="258" r="11" fill="#257de0" stroke="#1e293b" stroke-width="1.4"/>
+    <!-- Pedestrian obstacle -->
+    <circle cx="204" cy="256" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="204" y="260" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">Người</text>
+    <!-- Bad trajectories -->
+    <path d="M 83 258 Q 140 258 190 256" fill="none" stroke="#dc2626" stroke-width="1.2" opacity="0.6"/>
+    <path d="M 83 258 Q 145 274 220 282" fill="none" stroke="#94a3b8" stroke-width="1.2" opacity="0.7"/>
+    <path d="M 83 258 Q 145 244 210 245" fill="none" stroke="#dc2626" stroke-width="1.2" opacity="0.5"/>
+    <!-- Winning trajectory -->
+    <path d="M 83 258 Q 150 226 245 228 Q 290 230 336 246" fill="none" stroke="#1f9d55" stroke-width="2.6" marker-end="url(#arr-green)"/>
+    <text x="278" y="222" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f9d55">Quỹ đạo chi phí S_min</text>
+    <text x="44" y="292" font-size="9" fill="#475569">MPPI: trọng số w_k ∝ exp(-(S_k - S_min)/λ) → trộn mượt né vật cản động</text>
+
+    <!-- Right panel: Stopping distance -->
+    <rect x="392" y="42" width="348" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="566" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Quãng đường dừng khẩn cấp (An toàn Nav2)</text>
+
+    <!-- Formula box -->
+    <rect x="408" y="72" width="316" height="44" rx="6" fill="#eff6ff" stroke="#257de0" stroke-width="1.2"/>
+    <text x="566" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#257de0">d_dừng = v · t_phản_ứng + v² / (2a)</text>
+    <text x="566" y="106" text-anchor="middle" font-size="9.5" fill="#475569">Ví dụ: v = 1,0 m/s, t_phản_ứng = 0,2 s, giảm tốc a = 0,5 m/s²</text>
+
+    <!-- Stopping distance timeline bar -->
+    <rect x="408" y="130" width="316" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <!-- Robot at start -->
+    <circle cx="432" cy="166" r="12" fill="#257de0" stroke="#1e293b" stroke-width="1.4"/>
+    <text x="432" y="196" text-anchor="middle" font-size="8.5" font-weight="700" fill="#257de0">v=1 m/s</text>
+
+    <!-- Reaction segment (0.2 m) -->
+    <rect x="446" y="156" width="44" height="20" fill="#fed7aa" stroke="#f47230"/>
+    <text x="468" y="169" text-anchor="middle" font-size="9" font-weight="700" fill="#9a3412">0,2 m</text>
+    <text x="468" y="148" text-anchor="middle" font-size="8.5" fill="#f47230">Trễ xử lý</text>
+
+    <!-- Braking segment (1.0 m) -->
+    <rect x="490" y="156" width="180" height="20" fill="#fecaca" stroke="#dc2626"/>
+    <text x="580" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">1,0 m (phanh a = 0,5 m/s²)</text>
+    <text x="580" y="148" text-anchor="middle" font-size="8.5" fill="#dc2626">Quãng phanh v²/(2a)</text>
+
+    <!-- Obstacle wall -->
+    <rect x="686" y="140" width="16" height="58" fill="#1e293b"/>
+    <text x="694" y="212" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">Vật cản</text>
+
+    <!-- Total bracket -->
+    <line x1="446" y1="186" x2="670" y2="186" stroke="#1e293b" stroke-width="1.5" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+    <text x="558" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Tổng d_dừng = 1,2 m</text>
+
+    <!-- Velocity squared warning -->
+    <rect x="408" y="232" width="316" height="68" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="420" y="250" font-size="10.2" font-weight="700" fill="#dc2626">Cảnh báo định luật bình phương v²!</text>
+    <text x="420" y="266" font-size="9.5" fill="#1e293b">• Tăng tốc gấp đôi lên v = 2 m/s → phanh tăng gấp 4 lần (4,0 m)!</text>
+    <text x="420" y="281" font-size="9.5" fill="#1e293b">• Tổng d_dừng = 0,4 + 4,0 = 4,4 m → local costmap (3 m) sẽ KHÔNG</text>
+    <text x="420" y="294" font-size="9.5" font-weight="700" fill="#dc2626">  nhìn thấy vật cản kịp để dừng!</text>
+
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Bình phương tối thiểu có trọng số: Kết hợp LiDAR và GPS</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="310" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="732" height="282" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="380.0" y="36.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">Bình phương tối thiểu có trọng số (W = Σ⁻¹): Tin cảm biến chính xác hơn</text>
+<rect x="55" y="52" width="420" height="218" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="95" y1="52" x2="95" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="145" y1="52" x2="145" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="195" y1="52" x2="195" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="245" y1="52" x2="245" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="295" y1="52" x2="295" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="345" y1="52" x2="345" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="395" y1="52" x2="395" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="445" y1="52" x2="445" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="55" y1="82" x2="475" y2="82" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="55" y1="127" x2="475" y2="127" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="55" y1="172" x2="475" y2="172" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="55" y1="217" x2="475" y2="217" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="55" y1="262" x2="475" y2="262" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="75" y1="196.7" x2="455" y2="103.9" stroke="#f47230" stroke-width="2.4" stroke-dasharray="6,4"/>
+<line x1="75" y1="217.7" x2="455" y2="118.9" stroke="#257de0" stroke-width="3"/>
+<line x1="125" y1="126.7" x2="125" y2="174.7" stroke="#f47230" stroke-width="1.6" opacity="0.7"/>
+<line x1="120" y1="126.7" x2="130" y2="126.7" stroke="#f47230" stroke-width="1.6"/>
+<line x1="120" y1="174.7" x2="130" y2="174.7" stroke="#f47230" stroke-width="1.6"/>
+<circle cx="125" cy="150.7" r="5" fill="#ffedd5" stroke="#f47230" stroke-width="2"/>
+<line x1="235" y1="91.1" x2="235" y2="139.1" stroke="#f47230" stroke-width="1.6" opacity="0.7"/>
+<line x1="230" y1="91.1" x2="240" y2="91.1" stroke="#f47230" stroke-width="1.6"/>
+<line x1="230" y1="139.1" x2="240" y2="139.1" stroke="#f47230" stroke-width="1.6"/>
+<circle cx="235" cy="115.1" r="5" fill="#ffedd5" stroke="#f47230" stroke-width="2"/>
+<line x1="370" y1="68.0" x2="370" y2="116.0" stroke="#f47230" stroke-width="1.6" opacity="0.7"/>
+<line x1="365" y1="68.0" x2="375" y2="68.0" stroke="#f47230" stroke-width="1.6"/>
+<line x1="365" y1="116.0" x2="375" y2="116.0" stroke="#f47230" stroke-width="1.6"/>
+<circle cx="370" cy="92.0" r="5" fill="#ffedd5" stroke="#f47230" stroke-width="2"/>
+<line x1="95" y1="205.5" x2="95" y2="217.5" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="95" cy="211.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="145" y1="197.5" x2="145" y2="209.5" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="145" cy="203.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="195" y1="179.5" x2="195" y2="191.5" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="195" cy="185.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="265" y1="165.3" x2="265" y2="177.3" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="265" cy="171.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="330" y1="143.4" x2="330" y2="155.4" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="330" cy="149.4" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="400" y1="130.2" x2="400" y2="142.2" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="400" cy="136.2" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<line x1="445" y1="115.5" x2="445" y2="127.5" stroke="#257de0" stroke-width="1.4"/>
+<circle cx="445" cy="121.5" r="4.5" fill="#257de0" stroke="#fff" stroke-width="1.2"/>
+<text x="468.0" y="95.9" font-size="10.5" fill="#f47230" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Không trọng số (bị kéo lệch)</text>
+<text x="468.0" y="137.9" font-size="10.5" fill="#257de0" text-anchor="end" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Có trọng số W = Σ⁻¹ (sát tường thật)</text>
+<text x="265.0" y="286.0" font-size="10.5" fill="#475569" text-anchor="middle" font-weight="normal">Trục vị trí dọc hành lang (m)</text>
+<rect x="495" y="52" width="234" height="218" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="509.0" y="78.0" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">Ý nghĩa ma trận trọng số W</text>
+<circle cx="517" cy="108" r="5" fill="#257de0"/>
+<text x="529.0" y="106.0" font-size="11" fill="#257de0" text-anchor="start" font-weight="700">LiDAR: σ = 0.02 m</text>
+<text x="529.0" y="122.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal">w = 1/σ² = 2 500 (rất tin cậy)</text>
+<circle cx="517" cy="154" r="5" fill="#ffedd5" stroke="#f47230" stroke-width="2"/>
+<text x="529.0" y="152.0" font-size="11" fill="#f47230" text-anchor="start" font-weight="700">Siêu âm / GPS: σ = 0.5 m</text>
+<text x="529.0" y="168.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal">w = 1/σ² = 4 (ít tin cậy)</text>
+<line x1="509" y1="188" x2="715" y2="188" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="509.0" y="210.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">(Aᵀ W A) x̂ = Aᵀ W b</text>
+<text x="509.0" y="232.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal">Mỗi phép đo đóng góp thông tin</text>
+<text x="509.0" y="248.0" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal">tỉ lệ nghịch với phương sai nhiễu!</text>
+</svg>

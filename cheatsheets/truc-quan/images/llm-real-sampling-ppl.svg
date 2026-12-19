@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Lấy mẫu Top-k, Top-p (Nucleus) và trực giác Perplexity</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="376" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="202.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">So sánh Top-k (k=3) và Top-p (p=0,90)</text>
+<text x="30.0" y="54.0" font-size="10" fill="#475569" text-anchor="start" font-weight="600">Prompt: "Mã lỗi quá nhiệt động cơ là..."</text>
+<text x="84.0" y="86.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">ERR_01</text>
+<rect x="92.0" y="73.0" width="161.2" height="20.0" rx="3" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+<text x="259.2" y="87.0" font-size="10" fill="#257de0" text-anchor="start" font-weight="700">62%</text>
+<text x="84.0" y="120.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">ERR_02</text>
+<rect x="92.0" y="107.0" width="72.8" height="20.0" rx="3" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+<text x="170.8" y="121.0" font-size="10" fill="#257de0" text-anchor="start" font-weight="700">28%</text>
+<text x="84.0" y="154.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">WARN_9</text>
+<rect x="92.0" y="141.0" width="13.0" height="20.0" rx="3" fill="#f47230" stroke="#f47230" stroke-width="1"/>
+<text x="111.0" y="155.0" font-size="10" fill="#f47230" text-anchor="start" font-weight="700">5%</text>
+<text x="84.0" y="188.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">OK_00</text>
+<rect x="92.0" y="175.0" width="7.8" height="20.0" rx="3" fill="#475569" stroke="#475569" stroke-width="1"/>
+<text x="105.8" y="189.0" font-size="10" fill="#475569" text-anchor="start" font-weight="700">3%</text>
+<text x="84.0" y="222.0" font-size="10.5" fill="#1e293b" text-anchor="end" font-weight="600">mèo</text>
+<rect x="92.0" y="209.0" width="5.2" height="20.0" rx="3" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="103.2" y="223.0" font-size="10" fill="#dc2626" text-anchor="start" font-weight="700">2%</text>
+<line x1="28" y1="136" x2="374" y2="136" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="370.0" y="131.0" font-size="9.5" fill="#1f9d55" text-anchor="end" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Top-p (0,90): giữ 2 token (tổng 90%)</text>
+<line x1="28" y1="170" x2="374" y2="170" stroke="#f47230" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="370.0" y="184.0" font-size="9.5" fill="#f47230" text-anchor="end" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Top-k (k=3): luôn lấy 3, lọt cả WARN_9</text>
+<rect x="28.0" y="248.0" width="348.0" height="44.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="202.0" y="266.0" font-size="9.8" fill="#1f9d55" text-anchor="middle" font-weight="700">Top-p tự co hẹp khi mô hình chắc chắn (tránh nói bậy)</text>
+<text x="202.0" y="282.0" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="600">và tự mở rộng khi cần sáng tạo!</text>
+<rect x="406" y="14" width="340" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="576.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Trực giác Perplexity: Con xúc xắc bao nhiêu mặt?</text>
+<rect x="422.0" y="54.0" width="308.0" height="62.0" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="434.0" y="74.0" font-size="11" fill="#1f9d55" text-anchor="start" font-weight="700">PPL ≈ 1,5  (NLL = 0,4)</text>
+<text x="434.0" y="92.0" font-size="10" fill="#1e293b" text-anchor="start" font-weight="600">Rất tự tin — gần như chỉ 1–2 lựa chọn</text>
+<text x="434.0" y="107.0" font-size="9.3" fill="#475569" text-anchor="start" font-weight="500">VD: Sinh JSON chuẩn, công thức quen</text>
+<rect x="422.0" y="128.0" width="308.0" height="62.0" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+<text x="434.0" y="148.0" font-size="11" fill="#257de0" text-anchor="start" font-weight="700">PPL ≈ 7,4  (NLL = 2,0)</text>
+<text x="434.0" y="166.0" font-size="10" fill="#1e293b" text-anchor="start" font-weight="600">Phân vân đều giữa ~7 từ tiếp theo</text>
+<text x="434.0" y="181.0" font-size="9.3" fill="#475569" text-anchor="start" font-weight="500">VD: Văn bản kỹ thuật tự nhiên</text>
+<rect x="422.0" y="202.0" width="308.0" height="62.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="434.0" y="222.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="700">PPL ≈ 50+  (NLL = 3,9)</text>
+<text x="434.0" y="240.0" font-size="10" fill="#1e293b" text-anchor="start" font-weight="600">Lúng túng — đoán mò trong 50 từ!</text>
+<text x="434.0" y="255.0" font-size="9.3" fill="#475569" text-anchor="start" font-weight="500">VD: Tài liệu lạ / ngoài miền huấn luyện</text>
+<text x="576.0" y="292.0" font-size="10" fill="#f47230" text-anchor="middle" font-weight="700">Lưu ý: Chỉ so sánh PPL khi dùng CÙNG một tokenizer!</text>
+</svg>

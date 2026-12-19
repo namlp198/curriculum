@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="392" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1e293b">1. Phân rã Essential E: 4 nghiệm (R, t) → Chọn 1</text>
+  <rect x="24" y="42" width="178" height="120" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+  <text x="113" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f9d55">ĐÚNG: Z₁&gt;0, Z₂&gt;0</text>
+  <g transform="translate(72,132) rotate(-60)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#257de0" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#257de0"/></g>
+  <g transform="translate(154,132) rotate(-120)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#f47230" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#f47230"/></g>
+  <line x1="72" y1="132" x2="113" y2="80" stroke="#257de0" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="154" y1="132" x2="113" y2="80" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="113" cy="80" r="4.5" fill="#1f9d55"/>
+  <text x="54" y="148" font-size="9.5" fill="#257de0">C₁</text>
+  <text x="164" y="148" font-size="9.5" fill="#f47230">C₂</text>
+  <rect x="214" y="42" width="178" height="120" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="303" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">SAI: Sau cả 2 cam</text>
+  <g transform="translate(262,132) rotate(120)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#257de0" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#257de0"/></g>
+  <g transform="translate(344,132) rotate(60)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#f47230" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#f47230"/></g>
+  <line x1="262" y1="132" x2="303" y2="80" stroke="#257de0" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="344" y1="132" x2="303" y2="80" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="303" cy="80" r="4.5" fill="#dc2626"/>
+  <text x="244" y="148" font-size="9.5" fill="#257de0">C₁</text>
+  <text x="354" y="148" font-size="9.5" fill="#f47230">C₂</text>
+  <rect x="24" y="174" width="178" height="120" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="113" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">SAI: Sau cam 2</text>
+  <g transform="translate(72,264) rotate(-60)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#257de0" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#257de0"/></g>
+  <g transform="translate(154,264) rotate(60)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#f47230" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#f47230"/></g>
+  <line x1="72" y1="264" x2="113" y2="212" stroke="#257de0" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="154" y1="264" x2="113" y2="212" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="113" cy="212" r="4.5" fill="#dc2626"/>
+  <text x="54" y="280" font-size="9.5" fill="#257de0">C₁</text>
+  <text x="164" y="280" font-size="9.5" fill="#f47230">C₂</text>
+  <rect x="214" y="174" width="178" height="120" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="303" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">SAI: Sau cam 1</text>
+  <g transform="translate(262,264) rotate(120)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#257de0" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#257de0"/></g>
+  <g transform="translate(344,264) rotate(-120)"><polygon points="0,0 18,-10 18,10" fill="none" stroke="#f47230" stroke-width="1.6"/><circle cx="0" cy="0" r="2.5" fill="#f47230"/></g>
+  <line x1="262" y1="264" x2="303" y2="212" stroke="#257de0" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="344" y1="264" x2="303" y2="212" stroke="#f47230" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="303" cy="212" r="4.5" fill="#dc2626"/>
+  <text x="244" y="280" font-size="9.5" fill="#257de0">C₁</text>
+  <text x="354" y="280" font-size="9.5" fill="#f47230">C₂</text>
+  <rect x="416" y="12" width="332" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="428" y="34" font-size="13" font-weight="700" fill="#1e293b">2. Chọn mô hình trong ORB-SLAM: H hay E/F?</text>
+  <rect x="428" y="42" width="308" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="440" y="62" font-size="11.5" font-weight="700" fill="#257de0">Dùng Homography H (8 DOF, 4 cặp điểm)</text>
+  <text x="440" y="81" font-size="10.5" fill="#1e293b">• Drone bay nhìn thẳng xuống mặt sàn phẳng.</text>
+  <text x="440" y="98" font-size="10.5" fill="#1e293b">• Hoặc camera chỉ quay tại chỗ (t = 0): H = K′RK⁻¹.</text>
+  <text x="440" y="116" font-size="10.5" fill="#dc2626">→ Nếu cố tính F/E ở đây: ma trận suy biến!</text>
+  <text x="440" y="135" font-size="10.5" font-weight="600" fill="#475569">H = K′ (R − t·nᵀ/d) K⁻¹</text>
+  <rect x="428" y="172" width="308" height="124" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="440" y="192" font-size="11.5" font-weight="700" fill="#1f9d55">Dùng Essential E (5 DOF) / Fundamental F (7 DOF)</text>
+  <text x="440" y="211" font-size="10.5" fill="#1e293b">• Robot di chuyển tịnh tiến (t ≠ 0) qua cảnh 3D</text>
+  <text x="440" y="227" font-size="10.5" fill="#1e293b">  có độ sâu khác nhau (kệ hàng, cột, tường).</text>
+  <text x="440" y="246" font-size="10.5" fill="#f47230">• Lưu ý: Camera đơn chỉ tìm được hướng t/‖t‖,</text>
+  <text x="440" y="262" font-size="10.5" fill="#f47230">  không biết tỉ lệ thật (m) → cần Stereo hoặc IMU!</text>
+  <text x="440" y="282" font-size="10.5" font-weight="600" fill="#7c3aed">ORB-SLAM chạy song song H &amp; F rồi chấm điểm chọn.</text>
+</svg>

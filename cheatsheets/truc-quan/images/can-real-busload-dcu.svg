@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+  <title>Thiết kế tải bus cho Robot DCU 16 khớp</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="758" height="338" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="28" font-size="15" fill="#1e293b" font-weight="bold" text-anchor="middle">Thiết kế tải bus cho Robot DCU 16 khớp (Chu kỳ 1 ms — 32 khung/ms)</text>
+    <rect x="16" y="44" width="728" height="210" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+    <text x="28" y="65" font-size="11.5" fill="#257de0" font-weight="bold" text-anchor="start">So sánh 4 phương án (tính theo nhồi bit xấu nhất — ngưỡng an toàn &lt; 50–70%):</text>
+    <line x1="330" y1="76" x2="330" y2="238" stroke="#1f9d55" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="330" y="249" font-size="9" fill="#1f9d55" font-weight="bold" text-anchor="middle">70% an toàn</text>
+    <line x1="360" y1="76" x2="360" y2="238" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="375" y="249" font-size="9" fill="#dc2626" font-weight="bold" text-anchor="start">100% vỡ bus</text>
+    <text x="26" y="97" font-size="10.5" fill="#1e293b" font-weight="bold" text-anchor="start">1. Classical 8B @ 1 Mbit/s</text>
+    <text x="26" y="111" font-size="9.2" fill="#475569" font-weight="normal" text-anchor="start">32 × 135 µs = 4,32 ms</text>
+    <rect x="260" y="88" width="432" height="24" fill="#dc2626" stroke="#dc2626" stroke-width="1" rx="4"/>
+    <text x="684" y="104" font-size="10" fill="#ffffff" font-weight="bold" text-anchor="end">432% — Bất khả thi</text>
+    <text x="26" y="136" font-size="10.5" fill="#1e293b" font-weight="bold" text-anchor="start">2. CAN FD 8B @ 1+5 Mbit/s</text>
+    <text x="26" y="150" font-size="9.2" fill="#475569" font-weight="normal" text-anchor="start">32 × 56 µs = 1,79 ms</text>
+    <rect x="260" y="127" width="179" height="24" fill="#f47230" stroke="#f47230" stroke-width="1" rx="4"/>
+    <text x="445" y="143" font-size="10" fill="#f47230" font-weight="bold" text-anchor="start">179% — Quá tải</text>
+    <text x="26" y="175" font-size="10.5" fill="#1e293b" font-weight="bold" text-anchor="start">3. FD 1 lệnh 64B + 16 TT 16B</text>
+    <text x="26" y="189" font-size="9.2" fill="#475569" font-weight="normal" text-anchor="start">169 + 16×72 = 1,32 ms</text>
+    <rect x="260" y="166" width="132" height="24" fill="#f47230" stroke="#f47230" stroke-width="1" rx="4"/>
+    <text x="398" y="182" font-size="10" fill="#f47230" font-weight="bold" text-anchor="start">132% — Vẫn quá tải</text>
+    <text x="26" y="214" font-size="10.5" fill="#1e293b" font-weight="bold" text-anchor="start">4. Chia 2 bus × 8 khớp (FD)</text>
+    <text x="26" y="228" font-size="9.2" fill="#475569" font-weight="normal" text-anchor="start">105 + 8×56 = 0,55 ms/bus</text>
+    <rect x="260" y="205" width="55" height="24" fill="#1f9d55" stroke="#1f9d55" stroke-width="1" rx="4"/>
+    <text x="321" y="221" font-size="10" fill="#1f9d55" font-weight="bold" text-anchor="start">55% — ĐẠT CHUẨN!</text>
+    <rect x="16" y="264" width="728" height="62" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" rx="6"/>
+    <text x="28" y="283" font-size="11" fill="#7c3aed" font-weight="bold" text-anchor="start">Bài học thời gian đáp ứng xấu nhất: R_m = J_m + w_m + C_m (Davis et al.)</text>
+    <text x="28" y="300" font-size="10" fill="#1e293b" font-weight="normal" text-anchor="start">Khung ưu tiên cao nhất (chu kỳ 1 ms) vẫn phải chờ tối đa 1 khung ưu tiên thấp đang phát dở (B_m = 270 µs @ 500k).</text>
+    <text x="28" y="315" font-size="10" fill="#dc2626" font-weight="bold" text-anchor="start">Vì thế khung 1 ms có độ trễ xấu nhất lên tới 540 µs — chu kỳ ngắn KHÔNG đồng nghĩa trễ ngắn!</text>
+  </g>
+</svg>

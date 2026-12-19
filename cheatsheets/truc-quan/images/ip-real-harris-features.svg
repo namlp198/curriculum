@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Harris / Shi–Tomasi (Trị riêng λ₁, λ₂) &amp; So khớp đặc trưng ORB-SLAM (Lowe Ratio Test)</text>
+
+    <!-- Left panel: Flat / Edge / Corner -->
+    <rect x="20" y="42" width="356" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="198" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Ma trận cấu trúc M: Phân biệt Phẳng, Cạnh và Góc</text>
+
+    <!-- Warehouse door frame illustration -->
+    <rect x="44" y="76" width="308" height="122" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <!-- Dark door shape inside -->
+    <rect x="148" y="106" width="160" height="78" fill="#1e293b"/>
+
+    <!-- Window 1: Flat -->
+    <rect x="64" y="104" width="38" height="38" fill="#eff6ff" fill-opacity="0.7" stroke="#64748b" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <text x="83" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">1. Phẳng</text>
+    <text x="83" y="168" text-anchor="middle" font-size="8.5" fill="#64748b">λ₁, λ₂ nhỏ</text>
+
+    <!-- Window 2: Edge (Aperture problem) -->
+    <rect x="212" y="88" width="38" height="38" fill="#fed7aa" fill-opacity="0.6" stroke="#f47230" stroke-width="1.8"/>
+    <line x1="215" y1="106" x2="247" y2="106" stroke="#f47230" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+    <text x="231" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f47230">2. Cạnh</text>
+    <text x="231" y="154" text-anchor="middle" font-size="8.5" fill="#fed7aa">λ₁ ≫ λ₂</text>
+
+    <!-- Window 3: Corner -->
+    <rect x="130" y="88" width="38" height="38" fill="#dcfce7" fill-opacity="0.6" stroke="#1f9d55" stroke-width="2.2"/>
+    <circle cx="148" cy="106" r="4.5" fill="#1f9d55"/>
+    <text x="148" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">3. Góc (Khóa 2D!)</text>
+
+    <!-- Explanation rows -->
+    <rect x="34" y="208" width="328" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="225" font-size="9.5" fill="#64748b"><tspan font-weight="700">• Phẳng:</tspan> Dịch cửa sổ theo mọi hướng đều không đổi → vô dụng cho SLAM.</text>
+    <text x="44" y="242" font-size="9.5" fill="#f47230"><tspan font-weight="700">• Cạnh (Bài toán khẩu độ):</tspan> Trượt dọc theo cạnh nhìn y hệt nhau!</text>
+    <text x="44" y="259" font-size="9.5" fill="#1f9d55"><tspan font-weight="700">• Góc (λ₁, λ₂ đều lớn):</tspan> Dịch hướng nào cũng đổi sáng mạnh → bám chuẩn!</text>
+    <text x="44" y="276" font-size="9.2" fill="#1e293b">Harris: R = det(M) - k·(tr M)² (k = 0,04–0,06)</text>
+    <text x="44" y="291" font-size="9.2" fill="#257de0">Shi–Tomasi: chỉ cần min(λ₁, λ₂) &gt; ngưỡng (bền hơn khi bám điểm KLT)</text>
+
+    <!-- Right panel: Lowe Ratio Test + RANSAC -->
+    <rect x="392" y="42" width="348" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="566" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Lowe Ratio Test &amp; RANSAC lọc cặp sai (ORB-SLAM)</text>
+
+    <!-- Case A: Good match -->
+    <rect x="406" y="74" width="320" height="78" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.2"/>
+    <text x="416" y="91" font-size="10" font-weight="700" fill="#1f9d55">Cặp tốt (góc độc nhất): d₁ / d₂ = 18 / 55 = 0,33 &lt; 0,75 → GIỮ</text>
+    <circle cx="442" cy="122" r="7" fill="#257de0"/>
+    <text x="442" y="142" text-anchor="middle" font-size="8.5" fill="#257de0">Query</text>
+    <circle cx="512" cy="122" r="6" fill="#1f9d55"/>
+    <text x="512" y="142" text-anchor="middle" font-size="8.5" fill="#1f9d55">Best (d₁=18)</text>
+    <circle cx="668" cy="122" r="6" fill="#94a3b8"/>
+    <text x="668" y="142" text-anchor="middle" font-size="8.5" fill="#64748b">2nd (d₂=55)</text>
+    <line x1="449" y1="122" x2="504" y2="122" stroke="#1f9d55" stroke-width="2" marker-end="url(#arr-green)"/>
+    <line x1="449" y1="115" x2="660" y2="115" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,2"/>
+
+    <!-- Case B: Ambiguous repetitive texture -->
+    <rect x="406" y="162" width="320" height="78" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="416" y="179" font-size="10" font-weight="700" fill="#dc2626">Hoa văn lặp (cửa sổ/gạch): d₁ / d₂ = 28 / 30 = 0,93 &gt; 0,75 → LOẠI</text>
+    <circle cx="442" cy="210" r="7" fill="#257de0"/>
+    <circle cx="556" cy="210" r="6" fill="#dc2626"/>
+    <text x="556" y="230" text-anchor="middle" font-size="8.5" fill="#dc2626">Best (d₁=28)</text>
+    <circle cx="590" cy="210" r="6" fill="#f47230"/>
+    <text x="615" y="230" text-anchor="middle" font-size="8.5" fill="#f47230">2nd (d₂=30)</text>
+    <line x1="449" y1="210" x2="548" y2="210" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+    <!-- Pipeline strip -->
+    <rect x="406" y="250" width="320" height="50" rx="6" fill="#eff6ff" stroke="#257de0" stroke-width="1.1"/>
+    <text x="566" y="268" text-anchor="middle" font-size="9.8" font-weight="700" fill="#257de0">ORB (256 bit, Hamming) → Ratio Test → RANSAC (E/H)</text>
+    <text x="566" y="285" text-anchor="middle" font-size="9.2" fill="#475569">ORB nhanh gấp ~10× SIFT (L2 128 float) → chạy mượt 30 fps trên CPU</text>
+
+  </g>
+</svg>

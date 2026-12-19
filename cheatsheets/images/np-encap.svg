@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Một gói TCP/IPv4 đầy MTU trên Ethernet</title>
+<rect width="760" height="210" fill="#fff"/>
+<rect x="21.0" y="45.0" width="68.0" height="50.0" rx="6" fill="#f2f3f5" stroke="#b5b5b5" stroke-width="1.4"/>
+<text x="55.0" y="66.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Preamble</tspan></text>
+<text x="55.0" y="82.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>+SFD</tspan></text>
+<text x="55.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>8 B</tspan></text>
+<rect x="91.0" y="45.0" width="78.0" height="50.0" rx="6" fill="#cce3fd" stroke="#257de0" stroke-width="1.4"/>
+<text x="130.0" y="66.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Ethernet</tspan></text>
+<text x="130.0" y="82.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>header</tspan></text>
+<text x="130.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>14 B</tspan></text>
+<rect x="171.0" y="45.0" width="68.0" height="50.0" rx="6" fill="#fde0d1" stroke="#f47230" stroke-width="1.4"/>
+<text x="205.0" y="74.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>IPv4</tspan></text>
+<text x="205.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>20 B</tspan></text>
+<rect x="241.0" y="45.0" width="68.0" height="50.0" rx="6" fill="#ccf1ea" stroke="#00b894" stroke-width="1.4"/>
+<text x="275.0" y="74.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>TCP</tspan></text>
+<text x="275.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>20 B</tspan></text>
+<rect x="311.0" y="45.0" width="258.0" height="50.0" rx="6" fill="#ffffff" stroke="#191919" stroke-width="1.4"/>
+<text x="440.0" y="74.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Dữ liệu (MSS)</tspan></text>
+<text x="440.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>1460 B</tspan></text>
+<rect x="571.0" y="45.0" width="48.0" height="50.0" rx="6" fill="#cce3fd" stroke="#257de0" stroke-width="1.4"/>
+<text x="595.0" y="74.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>FCS</tspan></text>
+<text x="595.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>4 B</tspan></text>
+<rect x="621.0" y="45.0" width="58.0" height="50.0" rx="6" fill="#f2f3f5" stroke="#b5b5b5" stroke-width="1.4"/>
+<text x="650.0" y="74.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>IFG</tspan></text>
+<text x="650.0" y="112.0" font-size="12" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>12 B</tspan></text>
+<path d="M91.0 128.0 L91.0 134.0 L619.0 134.0 L619.0 128.0" fill="none" stroke="#191919" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="355.0" y="148.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>khung Ethernet: 1518 B (64–1518)</tspan></text>
+<path d="M171.0 153.0 L171.0 159.0 L569.0 159.0 L569.0 153.0" fill="none" stroke="#191919" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="370.0" y="173.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>gói IP = MTU 1500 B</tspan></text>
+<path d="M241.0 178.0 L241.0 184.0 L569.0 184.0 L569.0 178.0" fill="none" stroke="#191919" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405.0" y="198.0" font-size="12" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>đoạn TCP</tspan></text>
+<text x="20.0" y="26.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>Trên dây: 8 + 1518 + 12 = 1538 B cho 1460 B dữ liệu → hiệu suất tối đa 94,9%</tspan></text>
+</svg>

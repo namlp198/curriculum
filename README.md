@@ -26,7 +26,7 @@ Phiên bản và phần nào đã viết xong: xem `README.md` và `CHANGELOG.md
 
 ## Cheatsheets
 
-[12 cheatsheet](cheatsheets/README.md) tóm tắt toán, tín hiệu, điều khiển, học máy, thuật toán và mạng dùng trong cả 5 giáo trình, có bản `.md`, `.html` và `.pdf`. Trang đó cũng cho biết giáo trình nào cần môn nào.
+[19 cheatsheet](cheatsheets/README.md) tóm tắt toán, tín hiệu, điều khiển, học máy, LLM, vi điều khiển, CAN bus, CANopen, giao thức mạng, robot, xử lý ảnh và thuật toán dùng trong cả 5 giáo trình, có bản `.md`, `.html` và `.pdf`. Trang đó cũng cho biết giáo trình nào cần môn nào.
 
 ## Liên hệ giữa các giáo trình
 

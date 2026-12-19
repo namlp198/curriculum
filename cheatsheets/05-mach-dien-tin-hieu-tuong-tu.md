@@ -9,8 +9,8 @@
 | Nội dung | Công thức |
 |---|---|
 | Ohm | $V = IR$ |
-| Kirchhoff dòng (KCL) | Tổng dòng vào một nút bằng 0 |
-| Kirchhoff áp (KVL) | Tổng điện áp quanh một vòng kín bằng 0 |
+| Kirchhoff dòng KCL (Kirchhoff's Current Law) | Tổng dòng vào một nút bằng 0 |
+| Kirchhoff áp KVL (Kirchhoff's Voltage Law) | Tổng điện áp quanh một vòng kín bằng 0 |
 | Công suất | $P = VI = I^2R = V^2/R$ |
 | Nối tiếp / song song | $R_1 + R_2$ / $\dfrac{R_1R_2}{R_1+R_2}$ |
 | Chia áp (không tải) | $V_{out} = V_{in}\dfrac{R_2}{R_1+R_2}$ |
@@ -75,7 +75,7 @@ Quy tắc lý tưởng khi có hồi tiếp âm: (1) dòng vào hai đầu bằn
 | Offset | Sai số đầu ra ≈ $V_{OS}(1 + R_f/R_g)$ |
 | Biên đầu ra, dải common-mode | So với datasheet, kể cả loại rail-to-rail |
 
-**Ví dụ số.** Sóng sin 100 kHz, đỉnh 1 V cần SR ≥ 0,63 V/µs. Op-amp GBW 1 MHz với độ lợi 10 chỉ còn băng thông khoảng 100 kHz.
+**Ví dụ số.** Sóng sin 100 kHz, đỉnh 1 V cần SR (Slew Rate) ≥ 0,63 V/µs. Op-amp GBW (Gain–Bandwidth product) 1 MHz với độ lợi 10 chỉ còn băng thông khoảng 100 kHz.
 
 ## 5. Bộ lọc tích cực bậc hai
 
@@ -102,8 +102,8 @@ Sallen–Key độ lợi 1, $R_1 = R_2 = R$, với $C_1$ là tụ hồi tiếp t
 | Nhiễu shot | $i_{rms} = \sqrt{2qI_{DC}B}$ |
 | Nhiễu kT/C của mạch lấy mẫu | $v_{rms} = \sqrt{kT/C}$ |
 | Cộng nhiễu độc lập | $v = \sqrt{v_1^2 + v_2^2 + \dots}$ |
-| Băng thông nhiễu của RC bậc một | $B = \frac{\pi}{2}f_c$ |
-| SNR | $20\log_{10}(V_{signal,rms}/V_{noise,rms})$ dB |
+| Băng thông nhiễu của RC (Resistor–Capacitor) bậc một | $B = \frac{\pi}{2}f_c$ |
+| SNR (Signal-to-Noise Ratio) | $20\log_{10}(V_{signal,rms}/V_{noise,rms})$ dB |
 
 **Ví dụ số.** 10 kΩ, 300 K, băng thông 10 kHz: nhiễu nhiệt ≈ 1,29 µV rms.
 
@@ -115,10 +115,10 @@ Sallen–Key độ lợi 1, $R_1 = R_2 = R$, với $C_1$ là tụ hồi tiếp t
 | Nhiễu lượng tử | $\mathrm{LSB}/\sqrt{12}$ rms |
 | SNR lý tưởng (sin toàn thang) | $6{,}02N + 1{,}76$ dB |
 | Số bit hiệu dụng | $\mathrm{ENOB} = (\mathrm{SINAD} - 1{,}76)/6{,}02$ |
-| Thời gian lấy mẫu tối thiểu, sai số ½ LSB | $t \ge (R_s + R_{ADC})C_{S/H}(N+1)\ln 2$ |
+| Thời gian lấy mẫu tối thiểu, sai số ½ LSB (Least Significant Bit) | $t \ge (R_s + R_{ADC})C_{S/H}(N+1)\ln 2$ |
 | Lấy trung bình $4^n$ mẫu | Thêm $n$ bit hiệu dụng, nếu nhiễu trắng và đủ lớn so với LSB |
 
-**Ví dụ số.** ADC 12 bit, $V_{ref}$ = 3,3 V: LSB ≈ 0,806 mV, SNR lý tưởng ≈ 74 dB, và cần khoảng 9 hằng số thời gian để lấy mẫu chính xác tới ½ LSB.
+**Ví dụ số.** ADC (Analog-to-Digital Converter) 12 bit, $V_{ref}$ = 3,3 V: LSB ≈ 0,806 mV, SNR lý tưởng ≈ 74 dB, và cần khoảng 9 hằng số thời gian để lấy mẫu chính xác tới ½ LSB.
 
 **Lọc chống chồng phổ** phải nằm *trước* ADC, và suy hao đủ tại $f_s - f_{max}$. Lọc số không gỡ được phần đã chồng phổ ([06](06-xu-ly-tin-hieu-so.md)).
 
@@ -131,7 +131,7 @@ Sallen–Key độ lợi 1, $R_1 = R_2 = R$, với $C_1$ là tụ hồi tiếp t
 | Tổn hao mạch lái cổng | $Q_g V_{GS} f_{sw}$ |
 | Nhiệt độ mối nối | $T_J = T_A + P R_{\theta JA}$ |
 
-Tải cảm (relay, động cơ) cần diode dập hoặc đường hồi dòng. Chọn MOSFET theo $R_{DS(on)}$ tại $V_{GS}$ thật, không theo $V_{GS(th)}$.
+Tải cảm (relay, động cơ) cần diode dập hoặc đường hồi dòng. Chọn MOSFET (Metal–Oxide–Semiconductor Field-Effect Transistor) theo $R_{DS(on)}$ tại $V_{GS}$ thật, không theo $V_{GS(th)}$.
 
 ## 9. Lỗi hay gặp
 

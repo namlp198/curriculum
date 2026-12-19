@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="396" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1e293b">1. Đổi trục Thân Robot (REP-103) ↔ Camera Quang học</text>
+  <rect x="54" y="142" width="56" height="40" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/>
+  <line x1="82" y1="162" x2="144" y2="162" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="82" y1="162" x2="82" y2="106" stroke="#257de0" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="82" y1="162" x2="52" y2="134" stroke="#1f9d55" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="146" y="166" font-size="10.5" font-weight="700" fill="#dc2626">X tiến</text>
+  <text x="68" y="100" font-size="10.5" font-weight="700" fill="#257de0">Z lên</text>
+  <text x="24" y="128" font-size="10.5" font-weight="700" fill="#1f9d55">Y trái</text>
+  <text x="82" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">REP-103 (base_link)</text>
+  <line x1="176" y1="145" x2="218" y2="145" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="197" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">R_opt</text>
+  <polygon points="258,148 294,148 304,140 304,184 294,176 258,176" fill="#ffedd5" stroke="#f47230" stroke-width="1.8"/>
+  <line x1="278" y1="162" x2="346" y2="162" stroke="#257de0" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="278" y1="162" x2="278" y2="218" stroke="#1f9d55" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="278" y1="162" x2="308" y2="190" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="348" y="166" font-size="10.5" font-weight="700" fill="#257de0">Z nhìn</text>
+  <text x="256" y="234" font-size="10.5" font-weight="700" fill="#1f9d55">Y xuống</text>
+  <text x="312" y="200" font-size="10.5" font-weight="700" fill="#dc2626">X phải</text>
+  <text x="290" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#f47230">Optical Frame</text>
+  <rect x="24" y="236" width="372" height="60" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="34" y="254" font-size="11" font-weight="700" fill="#1e293b">Ví dụ: Vật cách trước 4 m, lệch trái 0,5 m, cao 0,2 m</text>
+  <text x="34" y="271" font-size="10.5" fill="#475569">• REP-103: (X=4,0; Y=+0,5; Z=+0,2) m</text>
+  <text x="34" y="287" font-size="10.5" fill="#257de0">• Optical: (X=−0,5; Y=−0,2; Z=4,0) m → u = fx(−0,5/4)+cx</text>
+  <rect x="420" y="12" width="328" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="432" y="34" font-size="13" font-weight="700" fill="#1e293b">2. Méo ống kính xuyên tâm &amp; Fisheye</text>
+  <text x="472" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Lý tưởng (k₁=0)</text>
+  <polyline points="440.0,70.0 444.0,70.0 448.0,70.0 452.0,70.0 456.0,70.0 460.0,70.0 464.0,70.0 468.0,70.0 472.0,70.0 476.0,70.0 480.0,70.0 484.0,70.0 488.0,70.0 492.0,70.0 496.0,70.0 500.0,70.0 504.0,70.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="440.0,70.0 440.0,74.0 440.0,78.0 440.0,82.0 440.0,86.0 440.0,90.0 440.0,94.0 440.0,98.0 440.0,102.0 440.0,106.0 440.0,110.0 440.0,114.0 440.0,118.0 440.0,122.0 440.0,126.0 440.0,130.0 440.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="440.0,86.0 444.0,86.0 448.0,86.0 452.0,86.0 456.0,86.0 460.0,86.0 464.0,86.0 468.0,86.0 472.0,86.0 476.0,86.0 480.0,86.0 484.0,86.0 488.0,86.0 492.0,86.0 496.0,86.0 500.0,86.0 504.0,86.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="456.0,70.0 456.0,74.0 456.0,78.0 456.0,82.0 456.0,86.0 456.0,90.0 456.0,94.0 456.0,98.0 456.0,102.0 456.0,106.0 456.0,110.0 456.0,114.0 456.0,118.0 456.0,122.0 456.0,126.0 456.0,130.0 456.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="440.0,102.0 444.0,102.0 448.0,102.0 452.0,102.0 456.0,102.0 460.0,102.0 464.0,102.0 468.0,102.0 472.0,102.0 476.0,102.0 480.0,102.0 484.0,102.0 488.0,102.0 492.0,102.0 496.0,102.0 500.0,102.0 504.0,102.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="472.0,70.0 472.0,74.0 472.0,78.0 472.0,82.0 472.0,86.0 472.0,90.0 472.0,94.0 472.0,98.0 472.0,102.0 472.0,106.0 472.0,110.0 472.0,114.0 472.0,118.0 472.0,122.0 472.0,126.0 472.0,130.0 472.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="440.0,118.0 444.0,118.0 448.0,118.0 452.0,118.0 456.0,118.0 460.0,118.0 464.0,118.0 468.0,118.0 472.0,118.0 476.0,118.0 480.0,118.0 484.0,118.0 488.0,118.0 492.0,118.0 496.0,118.0 500.0,118.0 504.0,118.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="488.0,70.0 488.0,74.0 488.0,78.0 488.0,82.0 488.0,86.0 488.0,90.0 488.0,94.0 488.0,98.0 488.0,102.0 488.0,106.0 488.0,110.0 488.0,114.0 488.0,118.0 488.0,122.0 488.0,126.0 488.0,130.0 488.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="440.0,134.0 444.0,134.0 448.0,134.0 452.0,134.0 456.0,134.0 460.0,134.0 464.0,134.0 468.0,134.0 472.0,134.0 476.0,134.0 480.0,134.0 484.0,134.0 488.0,134.0 492.0,134.0 496.0,134.0 500.0,134.0 504.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <polyline points="504.0,70.0 504.0,74.0 504.0,78.0 504.0,82.0 504.0,86.0 504.0,90.0 504.0,94.0 504.0,98.0 504.0,102.0 504.0,106.0 504.0,110.0 504.0,114.0 504.0,118.0 504.0,122.0 504.0,126.0 504.0,130.0 504.0,134.0" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text x="584" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f47230">Thùng (k₁&lt;0)</text>
+  <polyline points="566.1,84.1 566.9,82.4 568.2,81.0 570.1,79.8 572.4,78.8 575.0,78.0 577.9,77.5 580.9,77.2 584.0,77.0 587.1,77.2 590.1,77.5 593.0,78.0 595.6,78.8 597.9,79.8 599.8,81.0 601.1,82.4 601.9,84.1" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="566.1,84.1 564.4,84.9 563.0,86.2 561.8,88.1 560.8,90.4 560.0,93.0 559.5,95.9 559.1,98.9 559.0,102.0 559.1,105.1 559.5,108.1 560.0,111.0 560.8,113.6 561.8,115.9 563.0,117.8 564.4,119.1 566.1,119.9" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="560.8,90.4 562.3,89.6 564.3,88.9 566.8,88.3 569.8,87.8 573.0,87.4 576.5,87.1 580.2,86.9 584.0,86.9 587.8,86.9 591.5,87.1 595.0,87.4 598.2,87.8 601.2,88.3 603.7,88.9 605.7,89.6 607.2,90.4" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="572.4,78.8 571.6,80.3 570.9,82.3 570.3,84.8 569.8,87.8 569.4,91.0 569.1,94.5 568.9,98.2 568.9,102.0 568.9,105.8 569.1,109.5 569.4,113.0 569.8,116.2 570.3,119.2 570.9,121.7 571.6,123.7 572.4,125.2" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="559.0,102.0 560.7,102.0 563.0,102.0 565.7,102.0 568.9,102.0 572.4,102.0 576.1,102.0 580.0,102.0 584.0,102.0 588.0,102.0 591.9,102.0 595.6,102.0 599.1,102.0 602.3,102.0 605.0,102.0 607.3,102.0 609.0,102.0" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="584.0,77.0 584.0,78.7 584.0,81.0 584.0,83.7 584.0,86.9 584.0,90.4 584.0,94.1 584.0,98.0 584.0,102.0 584.0,106.0 584.0,109.9 584.0,113.6 584.0,117.1 584.0,120.3 584.0,123.0 584.0,125.3 584.0,127.0" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="560.8,113.6 562.3,114.4 564.3,115.1 566.8,115.7 569.8,116.2 573.0,116.6 576.5,116.9 580.2,117.1 584.0,117.1 587.8,117.1 591.5,116.9 595.0,116.6 598.2,116.2 601.2,115.7 603.7,115.1 605.7,114.4 607.2,113.6" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="595.6,78.8 596.4,80.3 597.1,82.3 597.7,84.8 598.2,87.8 598.6,91.0 598.9,94.5 599.1,98.2 599.1,102.0 599.1,105.8 598.9,109.5 598.6,113.0 598.2,116.2 597.7,119.2 597.1,121.7 596.4,123.7 595.6,125.2" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="566.1,119.9 566.9,121.6 568.2,123.0 570.1,124.2 572.4,125.2 575.0,126.0 577.9,126.5 580.9,126.8 584.0,127.0 587.1,126.8 590.1,126.5 593.0,126.0 595.6,125.2 597.9,124.2 599.8,123.0 601.1,121.6 601.9,119.9" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <polyline points="601.9,84.1 603.6,84.9 605.0,86.2 606.2,88.1 607.2,90.4 608.0,93.0 608.5,95.9 608.9,98.9 609.0,102.0 608.9,105.1 608.5,108.1 608.0,111.0 607.2,113.6 606.2,115.9 605.0,117.8 603.6,119.1 601.9,119.9" fill="none" stroke="#f47230" stroke-width="1.3"/>
+  <text x="696" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Gối (k₁&gt;0)</text>
+  <polyline points="652.5,58.5 659.1,59.8 665.2,61.0 671.0,62.0 676.4,62.8 681.5,63.4 686.5,63.9 691.3,64.2 696.0,64.2 700.7,64.2 705.5,63.9 710.5,63.4 715.6,62.8 721.0,62.0 726.8,61.0 732.9,59.8 739.5,58.5" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="652.5,58.5 653.8,65.1 655.0,71.2 656.0,77.0 656.8,82.4 657.4,87.5 657.9,92.5 658.1,97.3 658.2,102.0 658.1,106.7 657.9,111.5 657.4,116.5 656.8,121.6 656.0,127.0 655.0,132.8 653.8,138.9 652.5,145.5" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="656.8,82.4 662.9,83.1 668.5,83.7 673.7,84.2 678.6,84.6 683.2,84.9 687.5,85.1 691.8,85.2 696.0,85.3 700.2,85.2 704.5,85.1 708.8,84.9 713.4,84.6 718.3,84.2 723.5,83.7 729.1,83.1 735.2,82.4" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="676.4,62.8 677.1,68.9 677.7,74.5 678.2,79.7 678.6,84.6 678.9,89.2 679.1,93.5 679.2,97.8 679.3,102.0 679.2,106.2 679.1,110.5 678.9,114.8 678.6,119.4 678.2,124.3 677.7,129.5 677.1,135.1 676.4,141.2" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="658.2,102.0 664.1,102.0 669.6,102.0 674.6,102.0 679.3,102.0 683.7,102.0 687.9,102.0 692.0,102.0 696.0,102.0 700.0,102.0 704.1,102.0 708.3,102.0 712.7,102.0 717.4,102.0 722.4,102.0 727.9,102.0 733.8,102.0" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="696.0,64.2 696.0,70.1 696.0,75.6 696.0,80.6 696.0,85.3 696.0,89.7 696.0,93.9 696.0,98.0 696.0,102.0 696.0,106.0 696.0,110.1 696.0,114.3 696.0,118.7 696.0,123.4 696.0,128.4 696.0,133.9 696.0,139.8" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="656.8,121.6 662.9,120.9 668.5,120.3 673.7,119.8 678.6,119.4 683.2,119.1 687.5,118.9 691.8,118.8 696.0,118.7 700.2,118.8 704.5,118.9 708.8,119.1 713.4,119.4 718.3,119.8 723.5,120.3 729.1,120.9 735.2,121.6" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="715.6,62.8 714.9,68.9 714.3,74.5 713.8,79.7 713.4,84.6 713.1,89.2 712.9,93.5 712.8,97.8 712.7,102.0 712.8,106.2 712.9,110.5 713.1,114.8 713.4,119.4 713.8,124.3 714.3,129.5 714.9,135.1 715.6,141.2" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="652.5,145.5 659.1,144.2 665.2,143.0 671.0,142.0 676.4,141.2 681.5,140.6 686.5,140.1 691.3,139.8 696.0,139.8 700.7,139.8 705.5,140.1 710.5,140.6 715.6,141.2 721.0,142.0 726.8,143.0 732.9,144.2 739.5,145.5" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <polyline points="739.5,58.5 738.2,65.1 737.0,71.2 736.0,77.0 735.2,82.4 734.6,87.5 734.1,92.5 733.9,97.3 733.8,102.0 733.9,106.7 734.1,111.5 734.6,116.5 735.2,121.6 736.0,127.0 737.0,132.8 738.2,138.9 739.5,145.5" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+  <rect x="432" y="164" width="304" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="442" y="184" font-size="11.5" font-weight="700" fill="#1e293b">Tại sao góc rộng (&gt;120°) cần Fisheye?</text>
+  <text x="442" y="203" font-size="10.5" fill="#475569">• Lỗ kim: r = tan(θ) → khi θ → 90°, tan(θ) → ∞!</text>
+  <text x="442" y="220" font-size="10.5" fill="#475569">  Đa thức (k₁, k₂, k₃) bung nổ ở mép ảnh.</text>
+  <text x="442" y="240" font-size="10.5" font-weight="700" fill="#257de0">• Fisheye đẳng cự (Kannala–Brandt):</text>
+  <text x="442" y="257" font-size="10.5" fill="#1e293b">  θ = arctan(r), ảnh cách tâm f·θ_d (tuyến tính</text>
+  <text x="442" y="273" font-size="10.5" fill="#1e293b">  theo góc θ nên xử lý mượt góc nhìn 180°).</text>
+  <text x="442" y="289" font-size="10" fill="#dc2626">Lưu ý: Đổi độ phân giải / crop phải cập nhật K!</text>
+</svg>

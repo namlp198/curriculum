@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Khoảng cách Hamming sửa lỗi bit và Độ sẵn sàng nối tiếp vs song song</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Mã Hamming(7,4): Khoảng cách d = 3 sửa 1 bit</text>
+<circle cx="112" cy="140" r="58" fill="#dbeafe" fill-opacity="0.55" stroke="#257de0" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="274" cy="140" r="58" fill="#dcfce7" fill-opacity="0.55" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="5,3"/>
+<circle cx="112" cy="140" r="7" fill="#257de0"/>
+<circle cx="274" cy="140" r="7" fill="#1f9d55"/>
+<text x="112.0" y="126.0" font-size="10.5" fill="#257de0" text-anchor="middle" font-weight="700">Từ mã C1</text>
+<text x="112.0" y="160.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">0000000</text>
+<text x="274.0" y="126.0" font-size="10.5" fill="#1f9d55" text-anchor="middle" font-weight="700">Từ mã C2</text>
+<text x="274.0" y="160.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">0001111</text>
+<circle cx="148" cy="116" r="4.5" fill="#f47230"/>
+<line x1="144" y1="119" x2="121" y2="136" stroke="#f47230" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+<text x="154.0" y="106.0" font-size="9.5" fill="#f47230" text-anchor="start" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Lỗi 1 bit</text>
+<text x="154.0" y="118.0" font-size="9" fill="#f47230" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">-&gt; tự sửa về C1!</text>
+<line x1="120" y1="214" x2="266" y2="214" stroke="#1e293b" stroke-width="1.5" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+<text x="193.0" y="230.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700">Khoảng cách d = 3 bit khác nhau</text>
+<rect x="28.0" y="244.0" width="330.0" height="48.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="193.0" y="263.0" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="600">BER = 10⁻⁶, gói 12.000 bit -&gt; P(lỗi gói) = 1-(1-BER)ⁿ ≈ 1,2%</text>
+<text x="193.0" y="281.0" font-size="9.8" fill="#257de0" text-anchor="middle" font-weight="700">d = 3: phát hiện d-1 = 2 lỗi, sửa ⌊(d-1)/2⌋ = 1 lỗi</text>
+<rect x="388" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Độ sẵn sàng mạng: Nối tiếp vs Dự phòng song song</text>
+<text x="406.0" y="62.0" font-size="10.5" fill="#dc2626" text-anchor="start" font-weight="700">Nối tiếp (một khâu đứt -&gt; cả mạng ngừng):</text>
+<rect x="414.0" y="74.0" width="84.0" height="36.0" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="456.0" y="89.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700">Switch</text>
+<text x="456.0" y="103.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="600">99,9%</text>
+<line x1="498" y1="92" x2="520" y2="92" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="522.0" y="74.0" width="84.0" height="36.0" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="564.0" y="89.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700">Cáp quang</text>
+<text x="564.0" y="103.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="600">99,9%</text>
+<line x1="606" y1="92" x2="628" y2="92" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+<rect x="630.0" y="74.0" width="84.0" height="36.0" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="672.0" y="89.0" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700">Router</text>
+<text x="672.0" y="103.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="600">99,9%</text>
+<text x="567.0" y="128.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="700">A = 0,999³ = 99,7%  (ngừng 26,3 giờ/năm)</text>
+<text x="406.0" y="158.0" font-size="10.5" fill="#1f9d55" text-anchor="start" font-weight="700">Song song độc lập (2 đường dự phòng):</text>
+<circle cx="424" cy="204" r="5" fill="#1e293b"/>
+<circle cx="710" cy="204" r="5" fill="#1e293b"/>
+<path d="M 429 204 L 460 180 L 674 180 L 705 204" fill="none" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="496.0" y="166.0" width="142.0" height="28.0" rx="5" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.4"/>
+<text x="567.0" y="184.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="700">Đường A: 99,9%</text>
+<path d="M 429 204 L 460 228 L 674 228 L 705 204" fill="none" stroke="#1f9d55" stroke-width="1.8"/>
+<rect x="496.0" y="214.0" width="142.0" height="28.0" rx="5" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.4"/>
+<text x="567.0" y="232.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="700">Đường B: 99,9%</text>
+<text x="567.0" y="260.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="700">A = 1 - (0,001)² = 99,9999% (chỉ 31 giây/năm!)</text>
+<text x="567.0" y="284.0" font-size="9.8" fill="#f47230" text-anchor="middle" font-weight="700">Cảnh báo: Chung 1 nguồn điện -&gt; KHÔNG độc lập (SPOF)!</text>
+</svg>

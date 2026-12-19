@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Độ trễ Log-chuẩn và cỡ mẫu khi so sánh hai mô hình AI</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="330" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="194.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Độ trễ nhận diện AI (Log-chuẩn): Đuôi dài nguy hiểm</text>
+<line x1="44" y1="232" x2="348" y2="232" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<line x1="44" y1="232" x2="44" y2="62" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<text x="344.0" y="250.0" font-size="9.6" fill="#475569" text-anchor="end" font-weight="normal">Độ trễ [ms]</text>
+<polygon points="44.0,232 46.1,232.0 48.2,232.0 50.3,232.0 52.4,231.8 54.5,231.3 56.6,229.7 58.7,226.6 60.8,221.5 62.9,214.3 65.0,204.9 67.1,193.7 69.2,181.2 71.3,167.7 73.4,154.0 75.5,140.4 77.6,127.3 79.7,115.1 81.8,104.1 83.9,94.3 86.0,86.0 88.1,79.1 90.2,73.7 92.3,69.6 94.4,66.8 96.5,65.2 98.6,64.7 100.7,65.3 102.8,66.6 104.9,68.8 107.0,71.6 109.1,74.9 111.2,78.8 113.3,82.9 115.4,87.4 117.5,92.1 119.6,96.9 121.7,101.9 123.8,106.9 125.9,111.9 128.0,116.9 130.1,121.9 132.2,126.7 134.3,131.5 136.4,136.2 138.5,140.7 140.6,145.1 142.7,149.3 144.8,153.4 146.9,157.4 149.0,161.2 151.1,164.8 153.2,168.3 155.3,171.6 157.4,174.8 159.5,177.8 161.6,180.7 163.7,183.5 165.8,186.1 167.9,188.6 170.0,190.9 172.1,193.1 174.2,195.3 176.3,197.3 178.4,199.2 180.5,201.0 182.6,202.7 184.7,204.3 186.8,205.8 188.9,207.3 191.0,208.6 193.1,209.9 195.2,211.1 197.3,212.3 199.4,213.4 201.5,214.4 203.6,215.4 205.7,216.3 207.8,217.1 209.9,218.0 212.0,218.7 214.1,219.4 216.2,220.1 218.3,220.8 220.4,221.4 222.5,222.0 224.6,222.5 226.7,223.0 228.8,223.5 230.9,224.0 233.0,224.4 235.1,224.8 237.2,225.2 239.3,225.6 241.4,225.9 243.5,226.2 245.6,226.5 247.7,226.8 249.8,227.1 251.9,227.4 254.0,227.6 256.1,227.8 258.2,228.0 260.3,228.3 262.4,228.4 264.5,228.6 266.6,228.8 268.7,229.0 270.8,229.1 272.9,229.3 275.0,229.4 277.1,229.5 279.2,229.7 281.3,229.8 283.4,229.9 285.5,230.0 287.6,230.1 289.7,230.2 291.8,230.3 293.9,230.4 296.0,230.5 298.1,230.5 300.2,230.6 302.3,230.7 304.4,230.7 306.5,230.8 308.6,230.9 310.7,230.9 312.8,231.0 314.9,231.0 317.0,231.1 319.1,231.1 321.2,231.2 323.3,231.2 325.4,231.2 327.5,231.3 329.6,231.3 331.7,231.3 333.8,231.4 335.9,231.4 338.0,231.4 338.0,232" fill="#dbeafe" opacity="0.55"/>
+<polyline points="46.1,232.0 48.2,232.0 50.3,232.0 52.4,231.8 54.5,231.3 56.6,229.7 58.7,226.6 60.8,221.5 62.9,214.3 65.0,204.9 67.1,193.7 69.2,181.2 71.3,167.7 73.4,154.0 75.5,140.4 77.6,127.3 79.7,115.1 81.8,104.1 83.9,94.3 86.0,86.0 88.1,79.1 90.2,73.7 92.3,69.6 94.4,66.8 96.5,65.2 98.6,64.7 100.7,65.3 102.8,66.6 104.9,68.8 107.0,71.6 109.1,74.9 111.2,78.8 113.3,82.9 115.4,87.4 117.5,92.1 119.6,96.9 121.7,101.9 123.8,106.9 125.9,111.9 128.0,116.9 130.1,121.9 132.2,126.7 134.3,131.5 136.4,136.2 138.5,140.7 140.6,145.1 142.7,149.3 144.8,153.4 146.9,157.4 149.0,161.2 151.1,164.8 153.2,168.3 155.3,171.6 157.4,174.8 159.5,177.8 161.6,180.7 163.7,183.5 165.8,186.1 167.9,188.6 170.0,190.9 172.1,193.1 174.2,195.3 176.3,197.3 178.4,199.2 180.5,201.0 182.6,202.7 184.7,204.3 186.8,205.8 188.9,207.3 191.0,208.6 193.1,209.9 195.2,211.1 197.3,212.3 199.4,213.4 201.5,214.4 203.6,215.4 205.7,216.3 207.8,217.1 209.9,218.0 212.0,218.7 214.1,219.4 216.2,220.1 218.3,220.8 220.4,221.4 222.5,222.0 224.6,222.5 226.7,223.0 228.8,223.5 230.9,224.0 233.0,224.4 235.1,224.8 237.2,225.2 239.3,225.6 241.4,225.9 243.5,226.2 245.6,226.5 247.7,226.8 249.8,227.1 251.9,227.4 254.0,227.6 256.1,227.8 258.2,228.0 260.3,228.3 262.4,228.4 264.5,228.6 266.6,228.8 268.7,229.0 270.8,229.1 272.9,229.3 275.0,229.4 277.1,229.5 279.2,229.7 281.3,229.8 283.4,229.9 285.5,230.0 287.6,230.1 289.7,230.2 291.8,230.3 293.9,230.4 296.0,230.5 298.1,230.5 300.2,230.6 302.3,230.7 304.4,230.7 306.5,230.8 308.6,230.9 310.7,230.9 312.8,231.0 314.9,231.0 317.0,231.1 319.1,231.1 321.2,231.2 323.3,231.2 325.4,231.2 327.5,231.3 329.6,231.3 331.7,231.3 333.8,231.4 335.9,231.4 338.0,231.4" fill="none" stroke="#257de0" stroke-width="2.4"/>
+<line x1="114.0" y1="132" x2="114.0" y2="232" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="114.0" y="126.0" font-size="9.6" fill="#1f9d55" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">p50=10</text>
+<line x1="203.6" y1="154" x2="203.6" y2="232" stroke="#f47230" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="203.6" y="148.0" font-size="9.6" fill="#f47230" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">p95=22.8</text>
+<line x1="268.0" y1="124" x2="268.0" y2="232" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="268.0" y="118.0" font-size="9.6" fill="#dc2626" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">p99=32.0 ms!</text>
+<text x="145.5" y="76.0" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Trung bình = 11.3 ms</text>
+<text x="145.5" y="90.0" font-size="9.2" fill="#475569" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">(che giấu hoàn toàn đuôi trễ!)</text>
+<text x="194.0" y="276.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="600">Robot chạy 30 fps (ngân sách 33 ms/khung):</text>
+<text x="194.0" y="294.0" font-size="9.5" fill="#dc2626" text-anchor="middle" font-weight="600">Trung bình 11 ms tưởng mượt, nhưng p99 = 32 ms → giật khung!</text>
+<rect x="386" y="14" width="360" height="302" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="566.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">So 2 mô hình AI (85% vs 90%): Thiếu mẫu vs Đủ mẫu</text>
+<text x="566.0" y="62.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">Thử trên n = 50 ảnh (Lực kiểm định chỉ 11%!)</text>
+<line x1="456.8" y1="88" x2="644.6" y2="88" stroke="#257de0" stroke-width="3.5"/>
+<circle cx="575.0" cy="88" r="5" fill="#257de0"/>
+<text x="450.8" y="92.0" font-size="9.8" fill="#257de0" text-anchor="end" font-weight="600">A: 85%</text>
+<line x1="514.0" y1="116" x2="677.0" y2="116" stroke="#f47230" stroke-width="3.5"/>
+<circle cx="622.7" cy="116" r="5" fill="#f47230"/>
+<text x="508.0" y="120.0" font-size="9.8" fill="#f47230" text-anchor="end" font-weight="600">B: 90%</text>
+<text x="566.0" y="140.0" font-size="9.6" fill="#dc2626" text-anchor="middle" font-weight="600">Khoảng tin cậy 95% chồng lấn mạnh → CHƯA kết luận được!</text>
+<line x1="408" y1="158" x2="726" y2="158" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="566.0" y="178.0" font-size="10.5" fill="#1f9d55" text-anchor="middle" font-weight="600">Thử trên n = 683 ảnh mỗi nhóm (Lực 80%)</text>
+<line x1="547.4" y1="204" x2="598.8" y2="204" stroke="#257de0" stroke-width="3.5"/>
+<circle cx="575.0" cy="204" r="5" fill="#257de0"/>
+<text x="541.4" y="208.0" font-size="9.8" fill="#257de0" text-anchor="end" font-weight="600">A: 85%</text>
+<line x1="598.8" y1="230" x2="641.7" y2="230" stroke="#f47230" stroke-width="3.5"/>
+<circle cx="622.7" cy="230" r="5" fill="#f47230"/>
+<text x="592.8" y="234.0" font-size="9.8" fill="#f47230" text-anchor="end" font-weight="600">B: 90%</text>
+<line x1="432" y1="252" x2="718" y2="252" stroke="#1e293b" stroke-width="1.2"/>
+<line x1="432.0" y1="252" x2="432.0" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="432.0" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">70%</text>
+<line x1="479.7" y1="252" x2="479.7" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="479.7" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">75%</text>
+<line x1="527.3" y1="252" x2="527.3" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="527.3" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">80%</text>
+<line x1="575.0" y1="252" x2="575.0" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="575.0" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">85%</text>
+<line x1="622.7" y1="252" x2="622.7" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="622.7" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">90%</text>
+<line x1="670.3" y1="252" x2="670.3" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="670.3" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">95%</text>
+<line x1="718.0" y1="252" x2="718.0" y2="257" stroke="#1e293b" stroke-width="1.2"/>
+<text x="718.0" y="269.0" font-size="9.2" fill="#475569" text-anchor="middle" font-weight="normal">100%</text>
+<text x="566.0" y="294.0" font-size="9.6" fill="#1e293b" text-anchor="middle" font-weight="600">Muốn thu hẹp khoảng tin cậy 2 lần → cần gấp 4 lần số ảnh test!</text>
+</svg>

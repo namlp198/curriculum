@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>NMT: trạng thái của một nút CANopen</title>
+<rect width="720" height="330" fill="#fff"/>
+<rect x="245.0" y="30.0" width="230.0" height="50.0" rx="6" fill="#f2f3f5" stroke="#666666" stroke-width="1.4"/>
+<text x="360.0" y="51.0" font-size="13" fill="#191919" text-anchor="middle"><tspan>Initialisation</tspan></text>
+<text x="360.0" y="68.0" font-size="13" fill="#191919" text-anchor="middle"><tspan>gửi boot-up 0x700+ID [00]</tspan></text>
+<rect x="50.0" y="139.0" width="200.0" height="62.0" rx="6" fill="#f2a60040" stroke="#f2a600" stroke-width="1.4"/>
+<text x="150.0" y="166.1" font-size="13" fill="#191919" text-anchor="middle"><tspan>Pre-operational</tspan></text>
+<text x="150.0" y="183.1" font-size="13" fill="#191919" text-anchor="middle"><tspan>SDO, NMT, heartbeat</tspan></text>
+<rect x="470.0" y="139.0" width="200.0" height="62.0" rx="6" fill="#ccf1ea" stroke="#00b894" stroke-width="1.4"/>
+<text x="570.0" y="166.1" font-size="13" fill="#191919" text-anchor="middle"><tspan>Operational</tspan></text>
+<text x="570.0" y="183.1" font-size="13" fill="#191919" text-anchor="middle"><tspan>SDO, PDO, SYNC, EMCY</tspan></text>
+<rect x="260.0" y="238.0" width="200.0" height="44.0" rx="6" fill="#fde0d1" stroke="#ec4647" stroke-width="1.4"/>
+<text x="360.0" y="256.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>Stopped</tspan></text>
+<text x="360.0" y="272.2" font-size="12" fill="#191919" text-anchor="middle"><tspan>chỉ NMT, heartbeat</tspan></text>
+<path d="M300.0 80.0 L197.1 134.3" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.0 138.0 L195.4 131.1 L198.8 137.5 Z" fill="#191919" stroke="#191919" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="190.0" y="100.0" font-size="11" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>tự động</tspan></text>
+<path d="M250.0 158.0 L462.0 158.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M470.0 158.0 L462.0 161.6 L462.0 154.4 Z" fill="#191919" stroke="#191919" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="150.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x01 Start</tspan></text>
+<path d="M470.0 184.0 L258.0 184.0" fill="none" stroke="#191919" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 184.0 L258.0 180.4 L258.0 187.6 Z" fill="#191919" stroke="#191919" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="360.0" y="200.0" font-size="11" fill="#191919" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x80 Pre-operational</tspan></text>
+<path d="M130.0 203.0 L282.4 249.7" fill="none" stroke="#191919" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290.0 252.0 L281.3 253.1 L283.4 246.2 Z" fill="#191919" stroke="#191919" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590.0 203.0 L437.6 249.7" fill="none" stroke="#191919" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M430.0 252.0 L436.6 246.2 L438.7 253.1 Z" fill="#191919" stroke="#191919" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="190.0" y="245.0" font-size="11" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x02 Stop</tspan></text>
+<text x="520.0" y="245.0" font-size="11" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x02 Stop</tspan></text>
+<text x="20.0" y="320.0" font-size="11" fill="#666666" text-anchor="start" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>0x81 Reset node và 0x82 Reset communication đưa nút về Initialisation từ mọi trạng thái.</tspan></text>
+</svg>

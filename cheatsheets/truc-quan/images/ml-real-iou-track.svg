@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Độ nhạy IoU với vật nhỏ &amp; Theo dõi đa vật thể ByteTrack</text>
+
+  <!-- Left Panel: IoU sensitivity -->
+  <rect x="16" y="42" width="340" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="186" y="64" text-anchor="middle" class="subtitle">1. Cùng lệch 2 px: Vật nhỏ rớt, vật lớn đạt</text>
+  <text x="186" y="80" text-anchor="middle" class="tiny">Ngưỡng chuẩn phát hiện vật thể: IoU ≥ 0,50</text>
+
+  <!-- Small box 10x10 (scaled 6x -> 60x60 visual, shift 2px -> 12px visual) -->
+  <text x="104" y="104" text-anchor="middle" class="label" fill="#dc2626">Biển báo xa (10×10 px)</text>
+  <rect x="64" y="114" width="60" height="60" fill="#257de0" fill-opacity="0.22" stroke="#257de0" stroke-width="2"/>
+  <rect x="76" y="126" width="60" height="60" fill="#dc2626" fill-opacity="0.22" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+  <rect x="76" y="126" width="48" height="48" fill="#7c3aed" fill-opacity="0.35"/>
+  <text x="100" y="154" text-anchor="middle" class="tiny" fill="#ffffff">8×8=64</text>
+  <text x="104" y="204" text-anchor="middle" class="mono-sm">IoU = 64 / 136</text>
+  <rect x="44" y="212" width="120" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="104" y="228" text-anchor="middle" class="label" fill="#dc2626">= 0,47 (RỚT!)</text>
+
+  <!-- Large box 100x100 (visual 84x84, shift 2px -> 2px visual!) -->
+  <text x="268" y="104" text-anchor="middle" class="label" fill="#1f9d55">Ô tô gần (100×100 px)</text>
+  <rect x="224" y="114" width="84" height="84" fill="#257de0" fill-opacity="0.22" stroke="#257de0" stroke-width="2"/>
+  <rect x="227" y="117" width="84" height="84" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="267" y="160" text-anchor="middle" class="tiny" fill="#1e293b">98×98=9604</text>
+  <text x="268" y="216" text-anchor="middle" class="mono-sm">IoU = 9604 / 10396</text>
+  <rect x="208" y="224" width="120" height="24" rx="4" fill="#dcfce7" stroke="#1f9d55"/>
+  <text x="268" y="240" text-anchor="middle" class="label" fill="#1f9d55">= 0,92 (ĐẠT!)</text>
+
+  <text x="186" y="274" text-anchor="middle" class="tiny">Đó là lý do mAP vật nhỏ (AP_S) luôn thấp hơn nhiều AP_L</text>
+  <text x="186" y="290" text-anchor="middle" class="tiny">và cần FPN + ảnh độ phân giải cao cho camera xe tự hành.</text>
+
+  <!-- Right Panel: ByteTrack -->
+  <rect x="368" y="42" width="376" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="556" y="64" text-anchor="middle" class="subtitle">2. ByteTrack: Giữ ID khi bị che khuất một phần</text>
+  <text x="556" y="80" text-anchor="middle" class="tiny">Không vứt bỏ hộp điểm thấp — dùng làm lưới cứu hộ bước 2</text>
+
+  <!-- Kalman box -->
+  <rect x="384" y="96" width="120" height="44" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.5"/>
+  <text x="444" y="115" text-anchor="middle" class="label" fill="#257de0">Track cũ (ID #7)</text>
+  <text x="444" y="131" text-anchor="middle" class="tiny">Kalman dự đoán vị trí</text>
+
+  <!-- High conf dets -->
+  <rect x="384" y="158" width="120" height="40" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.5"/>
+  <text x="444" y="175" text-anchor="middle" class="label" fill="#1f9d55">Hộp điểm cao</text>
+  <text x="444" y="190" text-anchor="middle" class="tiny">conf ≥ 0,6 (rõ ràng)</text>
+
+  <!-- Low conf dets -->
+  <rect x="384" y="214" width="120" height="40" rx="6" fill="#ffedd5" stroke="#f47230" stroke-width="1.5"/>
+  <text x="444" y="231" text-anchor="middle" class="label" fill="#f47230">Hộp điểm thấp</text>
+  <text x="444" y="246" text-anchor="middle" class="tiny">0,1 ≤ conf &lt; 0,6 (bị che)</text>
+
+  <!-- Step 1 Hungary -->
+  <rect x="536" y="114" width="192" height="52" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="1.6"/>
+  <text x="632" y="133" text-anchor="middle" class="label" fill="#257de0">Bước 1: Ghép Hungary</text>
+  <text x="632" y="148" text-anchor="middle" class="tiny">Chi phí 1 - IoU với hộp điểm cao</text>
+  <text x="632" y="160" text-anchor="middle" class="tiny" fill="#1f9d55">→ Cập nhật ngay các track thấy rõ</text>
+
+  <!-- Step 2 Hungary -->
+  <rect x="536" y="198" width="192" height="56" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="1.6"/>
+  <text x="632" y="217" text-anchor="middle" class="label" fill="#f47230">Bước 2: Cứu track còn dư</text>
+  <text x="632" y="232" text-anchor="middle" class="tiny">Ghép track chưa khớp với hộp thấp</text>
+  <text x="632" y="246" text-anchor="middle" class="tiny" fill="#7c3aed">→ Giữ nguyên ID #7, giảm IDSW!</text>
+
+  <!-- Arrows -->
+  <path d="M 504 118 L 534 132" fill="none" stroke="#257de0" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 504 176 L 534 152" fill="none" stroke="#1f9d55" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 632 166 L 632 196" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrow-dark)"/>
+  <text x="678" y="185" class="tiny">Track bị che</text>
+  <path d="M 504 234 L 534 234" fill="none" stroke="#f47230" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+
+  <text x="556" y="280" text-anchor="middle" class="tiny">Không cần mạng trích xuất đặc trưng nặng → chạy &gt; 30 FPS trên Jetson.</text>
+
+</svg>

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+  <title>Phân xử không phá hủy giữa E-stop, Servo và BMS trên AGV</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff" rx="10"/>
+  <rect x="1" y="1" width="758" height="338" fill="none" stroke="#cbd5e1" stroke-width="1.5" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="28" font-size="15" fill="#1e293b" font-weight="bold" text-anchor="middle">Phân xử không phá hủy trên AGV: Nút E-stop thắng tuyệt đối với 0 µs bị hỏng</text>
+    <rect x="16" y="44" width="728" height="212" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+    <rect x="186" y="54" width="42" height="22" fill="#f5f3ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="207.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">SOF</text>
+    <rect x="231" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="252.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID10</text>
+    <rect x="276" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="297.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID9</text>
+    <rect x="321" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="342.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID8</text>
+    <rect x="366" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="387.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID7</text>
+    <rect x="411" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="432.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID6</text>
+    <rect x="456" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="477.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID5</text>
+    <rect x="501" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="522.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID4</text>
+    <rect x="546" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="567.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID3</text>
+    <rect x="591" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="612.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID2</text>
+    <rect x="636" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="657.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID1</text>
+    <rect x="681" y="54" width="42" height="22" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1" rx="3"/>
+    <text x="702.0" y="69" font-size="9.5" fill="#1e293b" font-weight="bold" text-anchor="middle">ID0</text>
+    <text x="26" y="99" font-size="11" fill="#1f9d55" font-weight="bold" text-anchor="start">E-stop (0x001)</text>
+    <text x="26" y="113" font-size="9.5" fill="#475569" font-weight="normal" text-anchor="start">Khẩn cấp</text>
+    <rect x="186" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="207.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="231" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="252.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="276" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="297.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="321" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="342.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="366" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="387.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="411" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="432.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="456" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="477.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="501" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="522.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="546" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="567.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="591" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="612.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="636" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="657.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="681" y="86" width="42" height="30" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="4"/>
+    <text x="702.0" y="105" font-size="12" fill="#1f9d55" font-weight="bold" text-anchor="middle">1</text>
+    <text x="26" y="142" font-size="11" fill="#f47230" font-weight="bold" text-anchor="start">Servo (0x181)</text>
+    <text x="26" y="156" font-size="9.5" fill="#475569" font-weight="normal" text-anchor="start">Tốc độ bánh</text>
+    <rect x="186" y="129" width="42" height="30" fill="#fff7ed" stroke="#f47230" stroke-width="1.3" rx="4"/>
+    <text x="207.0" y="148" font-size="12" fill="#f47230" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="231" y="129" width="42" height="30" fill="#fff7ed" stroke="#f47230" stroke-width="1.3" rx="4"/>
+    <text x="252.0" y="148" font-size="12" fill="#f47230" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="276" y="129" width="42" height="30" fill="#fff7ed" stroke="#f47230" stroke-width="1.3" rx="4"/>
+    <text x="297.0" y="148" font-size="12" fill="#f47230" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="321" y="129" width="42" height="30" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" rx="4"/>
+    <text x="342.0" y="148" font-size="12" fill="#dc2626" font-weight="bold" text-anchor="middle">1</text>
+    <text x="342.0" y="168" font-size="8.5" fill="#dc2626" font-weight="bold" text-anchor="middle">THUA!</text>
+    <rect x="366" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="387.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="411" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="432.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="456" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="477.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="501" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="522.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="546" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="567.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="591" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="612.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="636" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="657.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="681" y="129" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="702.0" y="148" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <text x="26" y="185" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="start">BMS (0x501)</text>
+    <text x="26" y="199" font-size="9.5" fill="#475569" font-weight="normal" text-anchor="start">Báo % pin</text>
+    <rect x="186" y="172" width="42" height="30" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" rx="4"/>
+    <text x="207.0" y="191" font-size="12" fill="#dc2626" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="231" y="172" width="42" height="30" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" rx="4"/>
+    <text x="252.0" y="191" font-size="12" fill="#dc2626" font-weight="bold" text-anchor="middle">1</text>
+    <text x="252.0" y="211" font-size="8.5" fill="#dc2626" font-weight="bold" text-anchor="middle">THUA!</text>
+    <rect x="276" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="297.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="321" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="342.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="366" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="387.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="411" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="432.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="456" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="477.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="501" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="522.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="546" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="567.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="591" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="612.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="636" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="657.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <rect x="681" y="172" width="42" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8" rx="4"/>
+    <text x="702.0" y="191" font-size="12" fill="#475569" font-weight="bold" text-anchor="middle">—</text>
+    <text x="26" y="228" font-size="11" fill="#257de0" font-weight="bold" text-anchor="start">Trên dây BUS</text>
+    <text x="26" y="242" font-size="9.5" fill="#475569" font-weight="normal" text-anchor="start">Wired-AND</text>
+    <rect x="186" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="207.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="231" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="252.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="276" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="297.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="321" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="342.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="366" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="387.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="411" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="432.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="456" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="477.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="501" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="522.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="546" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="567.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="591" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="612.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="636" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="657.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">0</text>
+    <rect x="681" y="215" width="42" height="30" fill="#eff6ff" stroke="#257de0" stroke-width="1.3" rx="4"/>
+    <text x="702.0" y="234" font-size="12" fill="#257de0" font-weight="bold" text-anchor="middle">1</text>
+    <rect x="16" y="266" width="356" height="60" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.3" rx="6"/>
+    <text x="28" y="286" font-size="11" fill="#1f9d55" font-weight="bold" text-anchor="start">Vì sao không mất 1 µs băng thông nào?</text>
+    <text x="28" y="303" font-size="10" fill="#1e293b" font-weight="normal" text-anchor="start">BMS thua ở ID10, Servo thua ở ID8 → lập tức chuyển sang NGHE.</text>
+    <text x="28" y="318" font-size="10" fill="#1e293b" font-weight="normal" text-anchor="start">E-stop (0x001) phát trọn khung sạch sẽ; 2 nút kia tự gửi lại sau.</text>
+    <rect x="388" y="266" width="356" height="60" fill="#fff7ed" stroke="#f47230" stroke-width="1.3" rx="6"/>
+    <text x="400" y="286" font-size="11" fill="#f47230" font-weight="bold" text-anchor="start">Bẫy thực tế: Đảo ưu tiên trong MCU (TX FIFO vs Queue)</text>
+    <text x="400" y="303" font-size="10" fill="#1e293b" font-weight="normal" text-anchor="start">Dùng TX FIFO: khung BMS xếp trước sẽ chặn khung E-stop của chính MCU.</text>
+    <text x="400" y="318" font-size="10" fill="#1e293b" font-weight="normal" text-anchor="start">Giải pháp: Bật FDCAN_TX_QUEUE_OPERATION (phát theo ID nhỏ nhất).</text>
+  </g>
+</svg>

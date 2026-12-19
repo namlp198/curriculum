@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Lập lịch thời gian thực (RTOS): Rate Monotonic &amp; Phân tích đáp ứng R_i</text>
+
+  <!-- Main Gantt Panel -->
+  <rect x="16" y="42" width="728" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="380" y="64" text-anchor="middle" class="subtitle">Ví dụ 3 tác vụ Robot: τ₁(1; 4 ms), τ₂(2; 6 ms), τ₃(3; 12 ms) — Tổng tải U = 0,833</text>
+  <text x="380" y="80" text-anchor="middle" class="tiny">Ưu tiên theo tần số cao nhất (chu kỳ T ngắn nhất): τ₁ &gt; τ₂ &gt; τ₃</text>
+
+  <!-- Row labels -->
+  <text x="118" y="110" text-anchor="end" class="label" fill="#257de0">τ₁ (Motor)</text>
+  <text x="118" y="122" text-anchor="end" class="tiny">C=1, T=4 ms</text>
+
+  <text x="118" y="148" text-anchor="end" class="label" fill="#1f9d55">τ₂ (IMU)</text>
+  <text x="118" y="160" text-anchor="end" class="tiny">C=2, T=6 ms</text>
+
+  <text x="118" y="186" text-anchor="end" class="label" fill="#f47230">τ₃ (Log)</text>
+  <text x="118" y="198" text-anchor="end" class="tiny">C=3, T=12 ms</text>
+
+  <!-- Background lanes -->
+  <rect x="128" y="96" width="552" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-opacity="0.5"/>
+  <rect x="128" y="134" width="552" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-opacity="0.5"/>
+  <rect x="128" y="172" width="552" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-opacity="0.5"/>
+
+  <line x1="128" y1="90" x2="128" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="128" y="226" text-anchor="middle" class="mono-sm">0</text><line x1="174" y1="90" x2="174" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="174" y="226" text-anchor="middle" class="mono-sm">1</text><line x1="220" y1="90" x2="220" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="220" y="226" text-anchor="middle" class="mono-sm">2</text><line x1="266" y1="90" x2="266" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="266" y="226" text-anchor="middle" class="mono-sm">3</text><line x1="312" y1="90" x2="312" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="312" y="226" text-anchor="middle" class="mono-sm">4</text><line x1="358" y1="90" x2="358" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="358" y="226" text-anchor="middle" class="mono-sm">5</text><line x1="404" y1="90" x2="404" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="404" y="226" text-anchor="middle" class="mono-sm">6</text><line x1="450" y1="90" x2="450" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="450" y="226" text-anchor="middle" class="mono-sm">7</text><line x1="496" y1="90" x2="496" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="496" y="226" text-anchor="middle" class="mono-sm">8</text><line x1="542" y1="90" x2="542" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="542" y="226" text-anchor="middle" class="mono-sm">9</text><line x1="588" y1="90" x2="588" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="588" y="226" text-anchor="middle" class="mono-sm">10</text><line x1="634" y1="90" x2="634" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="634" y="226" text-anchor="middle" class="mono-sm">11</text><line x1="680" y1="90" x2="680" y2="210" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1"/><text x="680" y="226" text-anchor="middle" class="mono-sm">12</text>
+  <rect x="128" y="98" width="46" height="24" rx="3" fill="#257de0" stroke="#ffffff" stroke-width="1"/><text x="151.0" y="114" text-anchor="middle" class="tiny" fill="#ffffff">τ₁</text><rect x="312" y="98" width="46" height="24" rx="3" fill="#257de0" stroke="#ffffff" stroke-width="1"/><text x="335.0" y="114" text-anchor="middle" class="tiny" fill="#ffffff">τ₁</text><rect x="496" y="98" width="46" height="24" rx="3" fill="#257de0" stroke="#ffffff" stroke-width="1"/><text x="519.0" y="114" text-anchor="middle" class="tiny" fill="#ffffff">τ₁</text><rect x="174" y="136" width="92" height="24" rx="3" fill="#1f9d55" stroke="#ffffff" stroke-width="1"/><text x="220.0" y="152" text-anchor="middle" class="tiny" fill="#ffffff">τ₂</text><rect x="404" y="136" width="92" height="24" rx="3" fill="#1f9d55" stroke="#ffffff" stroke-width="1"/><text x="450.0" y="152" text-anchor="middle" class="tiny" fill="#ffffff">τ₂</text><rect x="266" y="174" width="46" height="24" rx="3" fill="#f47230" stroke="#ffffff" stroke-width="1"/><text x="289.0" y="190" text-anchor="middle" class="tiny" fill="#ffffff">τ₃</text><rect x="358" y="174" width="46" height="24" rx="3" fill="#f47230" stroke="#ffffff" stroke-width="1"/><text x="381.0" y="190" text-anchor="middle" class="tiny" fill="#ffffff">τ₃</text><rect x="542" y="174" width="46" height="24" rx="3" fill="#f47230" stroke="#ffffff" stroke-width="1"/><text x="565.0" y="190" text-anchor="middle" class="tiny" fill="#ffffff">τ₃</text><rect x="588" y="174" width="92" height="24" rx="3" fill="#e2e8f0" stroke="#cbd5e1"/><text x="634" y="190" text-anchor="middle" class="tiny">Idle (2 ms)</text>
+  <line x1="588" y1="168" x2="588" y2="206" stroke="#7c3aed" stroke-width="2.2"/><text x="588" y="164" text-anchor="middle" class="label" fill="#7c3aed">R₃ = 10 ms</text><line x1="680" y1="88" x2="680" y2="208" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/><text x="686" y="102" class="tiny" fill="#dc2626">D₃=12</text>
+  <text x="708" y="226" class="tiny">t (ms)</text>
+
+  <!-- Bottom comparison strip -->
+  <rect x="28" y="238" width="224" height="56" rx="6" fill="#ffffff" stroke="#f47230"/>
+  <text x="140" y="256" text-anchor="middle" class="label" fill="#f47230">Cận đủ Rate Monotonic</text>
+  <text x="140" y="272" text-anchor="middle" class="tiny">U = 0,833 &gt; 3(2¹/³-1) = 0,780</text>
+  <text x="140" y="286" text-anchor="middle" class="tiny">→ Chưa kết luận được!</text>
+
+  <rect x="266" y="238" width="234" height="56" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="383" y="256" text-anchor="middle" class="label" fill="#7c3aed">Kiểm tra chính xác R₃</text>
+  <text x="383" y="272" text-anchor="middle" class="mono-sm">R₃ = 3 + ⌈10/4⌉·1 + ⌈10/6⌉·2 = 10</text>
+  <text x="383" y="286" text-anchor="middle" class="tiny" fill="#1f9d55">10 ms ≤ 12 ms → Lập lịch ĐƯỢC!</text>
+
+  <rect x="514" y="238" width="218" height="56" rx="6" fill="#ffffff" stroke="#257de0"/>
+  <text x="623" y="256" text-anchor="middle" class="label" fill="#257de0">EDF (Deadline sớm nhất)</text>
+  <text x="623" y="272" text-anchor="middle" class="tiny">Điều kiện cần &amp; đủ: U ≤ 1,00</text>
+  <text x="623" y="286" text-anchor="middle" class="tiny">Tận dụng tối đa 100% CPU</text>
+
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="12" y="12" width="412" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="#1e293b">1. IMU Preintegration giữa 2 Keyframe (Camera 10 Hz vs IMU 200 Hz)</text>
+  <line x1="32" y1="128" x2="404" y2="128" stroke="#475569" stroke-width="1.6"/>
+  <line x1="72" y1="120" x2="72" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="87" y1="120" x2="87" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="102" y1="120" x2="102" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="117" y1="120" x2="117" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="132" y1="120" x2="132" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="147" y1="120" x2="147" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="162" y1="120" x2="162" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="177" y1="120" x2="177" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="192" y1="120" x2="192" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="207" y1="120" x2="207" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="222" y1="120" x2="222" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="237" y1="120" x2="237" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="252" y1="120" x2="252" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="267" y1="120" x2="267" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="282" y1="120" x2="282" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="297" y1="120" x2="297" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="312" y1="120" x2="312" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="327" y1="120" x2="327" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <line x1="342" y1="120" x2="342" y2="136" stroke="#f47230" stroke-width="1.6"/>
+  <text x="207" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f47230">20 mẫu IMU (ω_k, a_k) ở 200 Hz (Δt = 5 ms)</text>
+  <circle cx="72" cy="128" r="14" fill="#dbeafe" stroke="#257de0" stroke-width="2.2"/>
+  <text x="72" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#257de0">KF i</text>
+  <circle cx="342" cy="128" r="14" fill="#dbeafe" stroke="#257de0" stroke-width="2.2"/>
+  <text x="342" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#257de0">KF j</text>
+  <path d="M 86 118 Q 207 46 328 118" fill="none" stroke="#1f9d55" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <rect x="134" y="54" width="146" height="32" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="207" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1f9d55">1 Factor: (ΔR_ij, Δv_ij, Δp_ij)</text>
+  <rect x="24" y="172" width="388" height="124" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="36" y="192" font-size="11" font-weight="700" fill="#257de0">Tại sao không tích phân thẳng từ thế giới?</text>
+  <text x="36" y="211" font-size="10.5" fill="#475569">• Khi Factor Graph tối ưu, pose x_i thay đổi ở mỗi vòng lặp.</text>
+  <text x="36" y="228" font-size="10.5" fill="#475569">• Preintegration tách R_i ra ngoài → <tspan font-weight="700" fill="#1f9d55">không cần tích phân lại</tspan></text>
+  <text x="36" y="244" font-size="10.5" fill="#475569">  hàng nghìn mẫu IMU!</text>
+  <text x="36" y="264" font-size="10.5" font-weight="700" fill="#7c3aed">• Nếu bias đổi một chút δb:</text>
+  <text x="36" y="281" font-size="10.5" fill="#1e293b">  Cập nhật bậc nhất qua Jacobian ∂ΔR/∂b_g (tốn O(1)).</text>
+  <rect x="436" y="12" width="312" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="448" y="34" font-size="13" font-weight="700" fill="#1e293b">2. Tính quan sát được trong VIO (Cam + IMU)</text>
+  <rect x="448" y="44" width="288" height="82" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="458" y="64" font-size="11" font-weight="700" fill="#1f9d55">QUAN SÁT ĐƯỢC (Neo chặt bởi vật lý):</text>
+  <text x="458" y="83" font-size="10.5" fill="#1e293b">• Roll &amp; Pitch: Nhờ vector trọng lực g luôn chỉ xuống.</text>
+  <text x="458" y="100" font-size="10.5" fill="#1e293b">• Tỉ lệ camera đơn (m): <tspan font-weight="700" fill="#257de0">Chỉ khi có gia tốc a ≠ 0!</tspan></text>
+  <text x="458" y="116" font-size="9.5" fill="#475569">  (Đứng yên hoặc chạy đều → không biết tỉ lệ &amp; bias)</text>
+  <rect x="448" y="138" width="288" height="72" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="458" y="158" font-size="11" font-weight="700" fill="#dc2626">4 BẬC TỰ DO KHÔNG QUAN SÁT ĐƯỢC:</text>
+  <text x="458" y="177" font-size="10.5" fill="#1e293b">• Vị trí toàn cục (x, y, z) — không có GPS.</text>
+  <text x="458" y="195" font-size="10.5" fill="#1e293b">• Góc hướng toàn cục (Yaw) — không có la bàn.</text>
+  <rect x="448" y="222" width="288" height="74" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="458" y="242" font-size="11" font-weight="700" fill="#f47230">Bẫy EKF "tự tin ảo" (Mất nhất quán):</text>
+  <text x="458" y="260" font-size="10" fill="#1e293b">Tuyến tính hóa tại các điểm khác nhau làm EKF tưởng</text>
+  <text x="458" y="275" font-size="10" fill="#1e293b">quan sát được Yaw → P nhỏ giả tạo. Sửa bằng <tspan font-weight="700" fill="#7c3aed">FEJ</tspan>.</text>
+</svg>

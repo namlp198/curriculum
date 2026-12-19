@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Cấu trúc dữ liệu thực chiến: Ring Buffer (Nhúng) &amp; k-d Tree (LiDAR 3D)</text>
+
+  <!-- Left Panel: Ring Buffer -->
+  <rect x="16" y="42" width="346" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="189" y="64" text-anchor="middle" class="subtitle">1. Ring Buffer (N=8): Giao tiếp ISR ↔ Task</text>
+  <text x="189" y="80" text-anchor="middle" class="tiny">Chèn/xóa O(1), không cấp phát động malloc, an toàn ngắt</text>
+
+  <path d="M 186.0 98.0 A 68 68 0 0 1 234.1 117.9 L 211.5 140.5 A 36 36 0 0 0 186.0 130.0 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><text x="205.9" y="122.0" text-anchor="middle" class="mono-sm">0</text><path d="M 234.1 117.9 A 68 68 0 0 1 254.0 166.0 L 222.0 166.0 A 36 36 0 0 0 211.5 140.5 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><text x="234.0" y="150.1" text-anchor="middle" class="mono-sm">1</text><path d="M 254.0 166.0 A 68 68 0 0 1 234.1 214.1 L 211.5 191.5 A 36 36 0 0 0 222.0 166.0 Z" fill="#dbeafe" stroke="#257de0" stroke-width="1.4"/><text x="234.0" y="189.9" text-anchor="middle" class="mono-sm">2</text><path d="M 234.1 214.1 A 68 68 0 0 1 186.0 234.0 L 186.0 202.0 A 36 36 0 0 0 211.5 191.5 Z" fill="#dbeafe" stroke="#257de0" stroke-width="1.4"/><text x="205.9" y="218.0" text-anchor="middle" class="mono-sm">3</text><path d="M 186.0 234.0 A 68 68 0 0 1 137.9 214.1 L 160.5 191.5 A 36 36 0 0 0 186.0 202.0 Z" fill="#dbeafe" stroke="#257de0" stroke-width="1.4"/><text x="166.1" y="218.0" text-anchor="middle" class="mono-sm">4</text><path d="M 137.9 214.1 A 68 68 0 0 1 118.0 166.0 L 150.0 166.0 A 36 36 0 0 0 160.5 191.5 Z" fill="#dbeafe" stroke="#257de0" stroke-width="1.4"/><text x="138.0" y="189.9" text-anchor="middle" class="mono-sm">5</text><path d="M 118.0 166.0 A 68 68 0 0 1 137.9 117.9 L 160.5 140.5 A 36 36 0 0 0 150.0 166.0 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><text x="138.0" y="150.1" text-anchor="middle" class="mono-sm">6</text><path d="M 137.9 117.9 A 68 68 0 0 1 186.0 98.0 L 186.0 130.0 A 36 36 0 0 0 160.5 140.5 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><text x="166.1" y="122.0" text-anchor="middle" class="mono-sm">7</text>
+  <text x="186" y="164" text-anchor="middle" class="label">4 / 8</text>
+  <text x="186" y="178" text-anchor="middle" class="tiny">byte chờ</text>
+
+  <!-- Tail pointer (slot 2) -->
+  <line x1="286" y1="166" x2="258" y2="166" stroke="#1f9d55" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="292" y="162" class="label" fill="#1f9d55">tail = 2</text>
+  <text x="292" y="176" class="tiny">Task đọc</text>
+
+  <!-- Head pointer (slot 6) -->
+  <line x1="88" y1="166" x2="115" y2="166" stroke="#f47230" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="82" y="162" text-anchor="end" class="label" fill="#f47230">head = 6</text>
+  <text x="82" y="176" text-anchor="end" class="tiny">ISR ghi</text>
+
+  <rect x="28" y="246" width="322" height="48" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="189" y="264" text-anchor="middle" class="mono-sm">next = (idx + 1) &amp; (N - 1)  // N = 2ᵏ, không dùng %</text>
+  <text x="189" y="282" text-anchor="middle" class="tiny">Dùng cho UART RX, DMA IMU, CAN frame trên mọi firmware RTOS.</text>
+
+  <!-- Right Panel: k-d Tree -->
+  <rect x="374" y="42" width="370" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="559" y="64" text-anchor="middle" class="subtitle">2. k-d Tree: Tìm lân cận LiDAR trong O(log n)</text>
+  <text x="559" y="80" text-anchor="middle" class="tiny">Cắt luân phiên theo trục X, Y (và Z) để bỏ qua 99% đám mây điểm</text>
+
+  <!-- Space box -->
+  <rect x="394" y="96" width="220" height="142" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Root X split at x=508 -->
+  <line x1="508" y1="96" x2="508" y2="238" stroke="#dc2626" stroke-width="2"/>
+  <text x="513" y="109" class="tiny" fill="#dc2626">X₁</text>
+  <!-- Left Y split at y=166 -->
+  <line x1="394" y1="166" x2="508" y2="166" stroke="#1f9d55" stroke-width="1.8"/>
+  <text x="400" y="161" class="tiny" fill="#1f9d55">Y₁</text>
+  <!-- Right Y split at y=178 -->
+  <line x1="508" y1="178" x2="614" y2="178" stroke="#1f9d55" stroke-width="1.8"/>
+  <text x="596" y="173" class="tiny" fill="#1f9d55">Y₂</text>
+
+  <circle cx="445" cy="130" r="4" fill="#257de0"/><circle cx="470" cy="200" r="4" fill="#257de0"/><circle cx="508" cy="162" r="4" fill="#257de0"/><circle cx="558" cy="120" r="4" fill="#257de0"/><circle cx="595" cy="146" r="4" fill="#257de0"/><circle cx="568" cy="212" r="4" fill="#257de0"/><circle cx="432" cy="182" r="4" fill="#257de0"/>
+  <!-- Query point q -->
+  <circle cx="576" cy="134" r="5" fill="#f47230"/>
+  <circle cx="576" cy="134" r="24" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-dasharray="3 2" stroke-width="1.4"/>
+  <text x="576" y="124" text-anchor="middle" class="label" fill="#f47230">q</text>
+
+  <!-- Right explanation -->
+  <rect x="624" y="96" width="108" height="142" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="678" y="116" text-anchor="middle" class="label">100.000 điểm</text>
+  <text x="678" y="132" text-anchor="middle" class="tiny">LiDAR / khung:</text>
+  <text x="678" y="154" text-anchor="middle" class="tiny" fill="#dc2626">Quét hết O(n):</text>
+  <text x="678" y="168" text-anchor="middle" class="mono-sm" fill="#dc2626">100.000 bước</text>
+  <text x="678" y="194" text-anchor="middle" class="tiny" fill="#1f9d55">k-d Tree:</text>
+  <text x="678" y="208" text-anchor="middle" class="mono-sm" fill="#1f9d55">~17 bước!</text>
+  <text x="678" y="228" text-anchor="middle" class="tiny">(giảm 5.000×)</text>
+
+  <rect x="394" y="248" width="338" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="563" y="266" text-anchor="middle" class="tiny">Vòng tròn bán kính q không chạm vạch đỏ X₁ → <tspan font-weight="700" fill="#1f9d55">cắt tỉa toàn bộ nửa trái!</tspan></text>
+  <text x="563" y="283" text-anchor="middle" class="tiny">Lưu ý: Với vector embedding 1536 chiều (RAG), k-d tree chậm → dùng HNSW.</text>
+
+</svg>

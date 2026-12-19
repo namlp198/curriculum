@@ -10,7 +10,7 @@
 |---|---|
 | $\min f(x)$ | $\nabla f(x^\ast) = 0$ và $H(x^\ast)$ nửa xác định dương |
 | $\min f(x)$ với $h(x) = 0$ | $\nabla f + \sum_j \nu_j \nabla h_j = 0$ và $h = 0$ (Lagrange) |
-| Thêm $g(x) \le 0$ | KKT: điều kiện trên cộng $\sum_i \mu_i \nabla g_i$, với $\mu_i \ge 0$, $g_i \le 0$, $\mu_i g_i = 0$ |
+| Thêm $g(x) \le 0$ | KKT (Karush–Kuhn–Tucker conditions): điều kiện trên cộng $\sum_i \mu_i \nabla g_i$, với $\mu_i \ge 0$, $g_i \le 0$, $\mu_i g_i = 0$ |
 
 **Hàm lồi:** $f(\theta x + (1-\theta)y) \le \theta f(x) + (1-\theta) f(y)$ với $0 \le \theta \le 1$; nếu khả vi hai lần thì tương đương $H \succeq 0$ ở mọi nơi. Với hàm lồi, mọi cực tiểu địa phương đều là cực tiểu toàn cục. Với bài toán lồi có điểm khả thi chặt (Slater), KKT là điều kiện cần và đủ.
 
@@ -19,10 +19,10 @@
 | Phương pháp | Bước cập nhật | Tốc độ gần nghiệm | Khi nào dùng |
 |---|---|---|---|
 | Gradient descent | $x - \eta\nabla f$ | Tuyến tính | Rất nhiều biến, gradient rẻ |
-| Momentum | $v \leftarrow \beta v - \eta\nabla f$; $x \leftarrow x + v$ | Tuyến tính, nhanh hơn GD | Hàm méo (κ lớn) |
+| Momentum | $v \leftarrow \beta v - \eta\nabla f$; $x \leftarrow x + v$ | Tuyến tính, nhanh hơn GD (Gradient Descent) | Hàm méo (κ lớn) |
 | Adam | Chia cho căn của moment bậc hai | | Mạng nơ-ron |
 | Newton | $x - H^{-1}\nabla f$ | Bậc hai | Ít biến, có Hessian |
-| BFGS / L-BFGS | Xấp xỉ $H^{-1}$ từ các gradient | Siêu tuyến tính (BFGS) | Trơn, cỡ vừa tới lớn |
+| BFGS (Broyden–Fletcher–Goldfarb–Shanno) / L-BFGS | Xấp xỉ $H^{-1}$ từ các gradient | Siêu tuyến tính (BFGS) | Trơn, cỡ vừa tới lớn |
 | Gauss–Newton | $(J^TWJ)\delta = -J^TWr$ | Gần bậc hai nếu phần dư nhỏ | Bình phương tối thiểu phi tuyến |
 | Levenberg–Marquardt | $(J^TWJ + \lambda D)\delta = -J^TWr$ | Như Gauss–Newton gần nghiệm | Khởi tạo chưa tốt |
 
@@ -69,7 +69,7 @@ Hiệp phương sai của nghiệm, khi mô hình đúng và $W = \Sigma^{-1}$: 
 
 Hằng số δ = 1,345 và c = 2,385 cho hiệu suất 95% khi nhiễu thật sự là chuẩn; $r$ phải được chia cho σ trước.
 
-**RANSAC.** Số lần lặp để có ít nhất một mẫu toàn inlier với xác suất $p$, tỉ lệ inlier $w$, cỡ mẫu $s$:
+**RANSAC (RANdom SAmple Consensus).** Số lần lặp để có ít nhất một mẫu toàn inlier với xác suất $p$, tỉ lệ inlier $w$, cỡ mẫu $s$:
 
 $$
 N = \frac{\ln(1-p)}{\ln(1-w^s)}
@@ -93,7 +93,7 @@ $$
 
 ## 7. Số dấu phẩy động
 
-| Kiểu (IEEE 754) | Bit | Epsilon máy | Số lớn nhất |
+| Kiểu (IEEE (Institute of Electrical and Electronics Engineers) 754) | Bit | Epsilon máy | Số lớn nhất |
 |---|---|---|---|
 | binary16 | 16 | 9,77 · 10⁻⁴ | 65504 |
 | bfloat16 (không thuộc IEEE 754) | 16 | 7,81 · 10⁻³ | 3,39 · 10³⁸ |
@@ -109,7 +109,7 @@ $$
 - **Không chuẩn hóa biến.** Trộn mét, radian và pixel làm κ rất lớn. Chia phần dư cho σ và đưa biến về cùng thang.
 - **Sai dấu Jacobian.** Kiểm tra bằng sai phân trung tâm trước khi nghi thuật toán.
 - **Áp dụng hàm bền vững lên phần dư chưa chia σ.** Ngưỡng mất ý nghĩa.
-- **Gauge freedom.** SLAM không có ràng buộc gốc khiến $J^TJ$ suy biến; cố định pose đầu hoặc thêm prior.
+- **Gauge freedom.** SLAM (Simultaneous Localization and Mapping) không có ràng buộc gốc khiến $J^TJ$ suy biến; cố định pose đầu hoặc thêm prior.
 - **Dừng vì hết số vòng lặp mà vẫn coi là hội tụ.** Luôn đọc trạng thái kết thúc của solver.
 
 ## Nguồn

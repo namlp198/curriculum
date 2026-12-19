@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif" role="img">
+<title>Thành phần độ trễ mạng và Ống nước BDP trong TCP</title>
+<defs>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#257de0"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f47230"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1f9d55"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+  </marker>
+</defs>
+<rect width="760" height="320" fill="#ffffff" rx="8"/>
+<rect x="14" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="193.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">3 thành phần độ trễ gói tin 1500 byte</text>
+<text x="30.0" y="54.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700">1. Nối tiếp hóa (Serialization)</text>
+<rect x="30.0" y="60.0" width="326.0" height="20.0" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="30.0" y="60.0" width="22.0" height="20.0" rx="4" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+<text x="30.0" y="93.0" font-size="9.5" fill="#475569" text-anchor="start" font-weight="500">1500 B / 100 Mbps = 0,12 ms</text>
+<text x="30.0" y="112.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700">2. Lan truyền (Propagation)</text>
+<rect x="30.0" y="118.0" width="326.0" height="20.0" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="30.0" y="118.0" width="130.0" height="20.0" rx="4" fill="#1f9d55" stroke="#1f9d55" stroke-width="1"/>
+<text x="30.0" y="151.0" font-size="9.5" fill="#475569" text-anchor="start" font-weight="500">1000 km sợi quang = 5,0 ms</text>
+<text x="30.0" y="170.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700">3. Hàng đợi (tải ρ = 50%)</text>
+<rect x="30.0" y="176.0" width="326.0" height="20.0" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="30.0" y="176.0" width="70.0" height="20.0" rx="4" fill="#f47230" stroke="#f47230" stroke-width="1"/>
+<text x="30.0" y="209.0" font-size="9.5" fill="#475569" text-anchor="start" font-weight="500">M/M/1: gấp 2x thời gian phục vụ</text>
+<text x="30.0" y="228.0" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700">4. Hàng đợi (tải ρ = 90%)</text>
+<rect x="30.0" y="234.0" width="326.0" height="20.0" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="30.0" y="234.0" width="250.0" height="20.0" rx="4" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="30.0" y="267.0" font-size="9.5" fill="#475569" text-anchor="start" font-weight="500">M/M/1: gấp 10x! (nguy hiểm)</text>
+<rect x="388" y="14" width="358" height="292" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="567.0" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">Tích băng thông–trễ (BDP) như một ống nước</text>
+<text x="567.0" y="56.0" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">Đường truyền 100 Mbps, RTT = 50 ms</text>
+<text x="567.0" y="72.0" font-size="10.5" fill="#257de0" text-anchor="middle" font-weight="700">Thể tích ống BDP = 100 Mbps × 50 ms = 625 kB</text>
+<text x="406.0" y="102.0" font-size="10" fill="#1f9d55" text-anchor="start" font-weight="700">Cửa sổ TCP đủ lớn (cwnd = 625 kB): đầy ống 100 Mbps</text>
+<rect x="406.0" y="110.0" width="322.0" height="34.0" rx="16" fill="#dcfce7" stroke="#1f9d55" stroke-width="2"/>
+<text x="567.0" y="131.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="700">625 kB dữ liệu đang bay trên dây (100% công suất)</text>
+<text x="406.0" y="174.0" font-size="10" fill="#dc2626" text-anchor="start" font-weight="700">Mất gói p = 0,01% -&gt; TCP Reno (Mathis) tụt còn 28,6 Mbps</text>
+<rect x="406.0" y="182.0" width="322.0" height="34.0" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="406.0" y="182.0" width="92.0" height="34.0" rx="16" fill="#ffedd5" stroke="#f47230" stroke-width="2"/>
+<text x="452.0" y="203.0" font-size="10" fill="#f47230" text-anchor="middle" font-weight="700">28,6%</text>
+<text x="610.0" y="203.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="700">71,4% ống bị bỏ trống!</text>
+<rect x="406.0" y="236.0" width="322.0" height="54.0" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="567.0" y="256.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700">Công thức Mathis:  Thông lượng ≈ (MSS / RTT) · √(3 / 2p)</text>
+<text x="567.0" y="276.0" font-size="9.8" fill="#475569" text-anchor="middle" font-weight="600">Ping thấp chưa đủ: chỉ 0,01% mất gói đã cắt 70% tốc độ!</text>
+</svg>

@@ -9,7 +9,7 @@
 | De Morgan | $\neg(A \cdot B) = \neg A + \neg B$ | $\neg(A + B) = \neg A \cdot \neg B$ |
 | Phân phối | $A(B + C) = AB + AC$ | $A + BC = (A+B)(A+C)$ |
 | Hấp thụ | $A(A + B) = A$ | $A + AB = A$ |
-| XOR | $A \oplus A = 0$ | $A \oplus B \oplus B = A$ |
+| XOR (eXclusive OR) | $A \oplus A = 0$ | $A \oplus B \oplus B = A$ |
 
 Kéo theo: $p \Rightarrow q$ tương đương $\neg q \Rightarrow \neg p$ (phản đảo), nhưng **không** tương đương $q \Rightarrow p$.
 
@@ -41,7 +41,7 @@ Kéo theo: $p \Rightarrow q$ tương đương $\neg q \Rightarrow \neg p$ (phả
 |---|---|---|---|---|
 | Mảng | $O(n)$ | $O(n)$ | $O(n)$ | Truy cập theo chỉ số $O(1)$, thân thiện cache |
 | Mảng đã sắp xếp | $O(\log n)$ | $O(n)$ | $O(n)$ | Tìm nhị phân |
-| Ring buffer | | $O(1)$ | $O(1)$ | Hàng đợi ISR và task, không cấp phát động |
+| Ring buffer | | $O(1)$ | $O(1)$ | Hàng đợi ISR (Interrupt Service Routine) và task, không cấp phát động |
 | Bảng băm | $O(1)$ trung bình | $O(1)$ trung bình | $O(1)$ trung bình | Xấu nhất $O(n)$ |
 | Cây cân bằng | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | Duyệt theo thứ tự |
 | Heap nhị phân | Nhỏ nhất: $O(1)$ | $O(\log n)$ | Nhỏ nhất: $O(\log n)$ | Hàng đợi ưu tiên |
@@ -52,7 +52,7 @@ Kéo theo: $p \Rightarrow q$ tương đương $\neg q \Rightarrow \neg p$ (phả
 | Điều kiện | $T(n)$ | Ví dụ |
 |---|---|---|
 | $d > \log_b a$ | $\Theta(n^d)$ | $2T(n/2) + n^2$ |
-| $d = \log_b a$ | $\Theta(n^d\log n)$ | Merge sort, FFT |
+| $d = \log_b a$ | $\Theta(n^d\log n)$ | Merge sort, FFT (Fast Fourier Transform) |
 | $d < \log_b a$ | $\Theta(n^{\log_b a})$ | Nhân Karatsuba: $n^{1{,}585}$ |
 
 ## 4. Đồ thị và tìm đường
@@ -61,9 +61,9 @@ Kéo theo: $p \Rightarrow q$ tương đương $\neg q \Rightarrow \neg p$ (phả
 
 | Thuật toán | Điều kiện | Độ phức tạp | Ứng dụng |
 |---|---|---|---|
-| BFS | Cạnh cùng trọng số | $O(V + E)$ | Số bước ít nhất |
-| DFS | | $O(V + E)$ | Sắp xếp topo, phát hiện chu trình |
-| Dijkstra | Trọng số không âm | $O((V + E)\log V)$ | OSPF, NavFn |
+| BFS (Breadth-First Search) | Cạnh cùng trọng số | $O(V + E)$ | Số bước ít nhất |
+| DFS (Depth-First Search) | | $O(V + E)$ | Sắp xếp topo, phát hiện chu trình |
+| Dijkstra | Trọng số không âm | $O((V + E)\log V)$ | OSPF (Open Shortest Path First), NavFn |
 | A* | $h$ không đánh giá quá cao | Phụ thuộc $h$ | Lập đường cho robot |
 | Bellman–Ford | Không có chu trình âm | $O(VE)$ | Định tuyến distance-vector |
 | Kruskal, Prim | Đồ thị vô hướng | $O(E\log V)$ | Cây khung nhỏ nhất |
@@ -85,11 +85,11 @@ Kéo theo: $p \Rightarrow q$ tương đương $\neg q \Rightarrow \neg p$ (phả
 
 **Ví dụ số.** Băm 32 bit đạt 50% khả năng va chạm ở khoảng 77.000 phần tử, không phải 2 tỉ.
 
-**RSA thu nhỏ.** p = 3, q = 11 → n = 33, φ = 20; e = 3, d = 7 vì 3·7 ≡ 1 (mod 20). Mã hóa 4: 4³ mod 33 = 31. Giải mã: 31⁷ mod 33 = 4. Thực tế dùng khóa từ 2048 bit và đệm OAEP; không tự viết mật mã.
+**RSA (Rivest–Shamir–Adleman) thu nhỏ.** p = 3, q = 11 → n = 33, φ = 20; e = 3, d = 7 vì 3·7 ≡ 1 (mod 20). Mã hóa 4: 4³ mod 33 = 31. Giải mã: 31⁷ mod 33 = 4. Thực tế dùng khóa từ 2048 bit và đệm OAEP (Optimal Asymmetric Encryption Padding); không tự viết mật mã.
 
 ## 6. CRC
 
-Coi thông điệp là đa thức hệ số 0/1, thêm $r$ số 0, chia XOR cho đa thức sinh bậc $r$; phần dư là CRC.
+Coi thông điệp là đa thức hệ số 0/1, thêm $r$ số 0, chia XOR cho đa thức sinh bậc $r$; phần dư là CRC (Cyclic Redundancy Check).
 
 **Ví dụ số.** Thông điệp 1101, đa thức sinh 1011 (x³ + x + 1): 1101000 chia 1011 dư **001**, khung gửi đi là 1101001. Bên nhận chia lại được dư 000.
 
@@ -100,15 +100,15 @@ Coi thông điệp là đa thức hệ số 0/1, thêm $r$ số 0, chia XOR cho 
 | Mọi lỗi số bit lẻ | Đa thức sinh chia hết cho x + 1 |
 | Lỗi ngẫu nhiên lọt lưới | Xác suất khoảng $2^{-r}$ |
 
-Hai bên phải thống nhất: đa thức, giá trị khởi tạo, đảo bit vào/ra, XOR cuối. CRC không chống được người cố ý sửa; muốn vậy dùng HMAC hoặc chữ ký.
+Hai bên phải thống nhất: đa thức, giá trị khởi tạo, đảo bit vào/ra, XOR cuối. CRC không chống được người cố ý sửa; muốn vậy dùng HMAC (Hash-based Message Authentication Code) hoặc chữ ký.
 
 ## 7. Lập lịch thời gian thực
 
 | Nội dung | Công thức |
 |---|---|
-| Độ tải CPU | $U = \sum_i C_i/T_i$ |
+| Độ tải CPU (Central Processing Unit) | $U = \sum_i C_i/T_i$ |
 | Rate Monotonic, điều kiện đủ | $U \le n(2^{1/n} - 1)$: 1; 0,828; 0,780; … → 0,693 |
-| EDF, điều kiện cần và đủ ($D_i = T_i$) | $U \le 1$ |
+| EDF (Earliest Deadline First), điều kiện cần và đủ ($D_i = T_i$) | $U \le 1$ |
 | Thời gian đáp ứng (kiểm tra chính xác) | $R_i = C_i + B_i + \sum_{j \in hp(i)}\lceil R_i/T_j\rceil C_j$, lặp tới khi hội tụ |
 
 Áp dụng cho tác vụ tuần hoàn, ngắt được, một lõi. $B_i$ là thời gian bị chặn bởi tác vụ ưu tiên thấp hơn. $hp(i)$ là tập tác vụ ưu tiên cao hơn.

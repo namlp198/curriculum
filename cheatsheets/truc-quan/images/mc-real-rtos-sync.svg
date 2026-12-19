@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+  <rect width="760" height="330" fill="#ffffff" rx="8"/>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Kiến trúc FreeRTOS trên Robot: Ngưỡng Ngắt, Queue, Notification &amp; Mutex</text>
+
+  <!-- Left: NVIC Priority zones -->
+  <rect x="14" y="40" width="234" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="131" y="60" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e293b">Ưu tiên Ngắt NVIC (Số nhỏ = Cao)</text>
+
+  <!-- Above syscall threshold -->
+  <rect x="26" y="72" width="210" height="82" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="131" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Ưu tiên 0 – 4 (Không bị RTOS che)</text>
+  <text x="131" y="106" text-anchor="middle" font-size="9.5" fill="#1e293b">• Timer PWM / Dòng động cơ 20 kHz</text>
+  <text x="131" y="120" text-anchor="middle" font-size="9.5" fill="#1e293b">• Độ trễ cực thấp (~67 ns)</text>
+  <text x="131" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">✗ CẤM gọi API FreeRTOS!</text>
+
+  <!-- Threshold line -->
+  <line x1="20" y1="166" x2="242" y2="166" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="131" y="180" text-anchor="middle" font-size="9.2" font-weight="700" fill="#7c3aed">configMAX_SYSCALL_INTERRUPT_PRIORITY (5)</text>
+
+  <!-- Below syscall threshold -->
+  <rect x="26" y="190" width="210" height="112" rx="6" fill="#f0fdf4" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="131" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f9d55">Ưu tiên 5 – 15 (RTOS quản lý)</text>
+  <text x="131" y="224" text-anchor="middle" font-size="9.5" fill="#1e293b">• Ngắt DMA IMU / UART / CAN</text>
+  <text x="131" y="239" text-anchor="middle" font-size="9.5" fill="#1e293b">• Bị che tạm bằng BASEPRI khi vào</text>
+  <text x="131" y="253" text-anchor="middle" font-size="9.5" fill="#1e293b">  vùng găng (critical section)</text>
+  <text x="131" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f9d55">✓ Chỉ gọi hàm *FromISR()</text>
+  <text x="131" y="288" text-anchor="middle" font-size="9.2" fill="#475569">(xQueueSendFromISR, NotifyFromISR)</text>
+
+  <!-- Right: Task synchronization graph -->
+  <rect x="262" y="40" width="484" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="504" y="60" text-anchor="middle" font-size="11.8" font-weight="700" fill="#257de0">Luồng dữ liệu &amp; Đồng bộ giữa ISR và các Task Robot</text>
+
+  <!-- ISR boxes -->
+  <rect x="278" y="80" width="110" height="44" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="333" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f9d55">DMA IMU ISR</text>
+  <text x="333" y="114" text-anchor="middle" font-size="9" fill="#475569">1 kHz (ưu tiên 6)</text>
+
+  <rect x="278" y="176" width="110" height="44" rx="6" fill="#dcfce7" stroke="#1f9d55" stroke-width="1.4"/>
+  <text x="333" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f9d55">CAN RX ISR</text>
+  <text x="333" y="210" text-anchor="middle" font-size="9" fill="#475569">Lệnh vận tốc từ PC</text>
+
+  <!-- Sync primitives -->
+  <line x1="388" y1="102" x2="430" y2="102" stroke="#1f9d55" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="432" y="82" width="116" height="40" rx="18" fill="#eff6ff" stroke="#257de0" stroke-width="1.4"/>
+  <text x="490" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#257de0">Task Notification</text>
+  <text x="490" y="113" text-anchor="middle" font-size="8.8" fill="#475569">Nhanh &amp; nhẹ nhất</text>
+
+  <line x1="388" y1="198" x2="430" y2="198" stroke="#1f9d55" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="432" y="178" width="116" height="40" rx="5" fill="#fff7ed" stroke="#f47230" stroke-width="1.4"/>
+  <text x="490" y="195" text-anchor="middle" font-size="9.8" font-weight="700" fill="#f47230">FreeRTOS Queue</text>
+  <text x="490" y="209" text-anchor="middle" font-size="8.8" fill="#475569">Chép gói lệnh (FIFO)</text>
+
+  <!-- Tasks -->
+  <line x1="548" y1="102" x2="588" y2="102" stroke="#257de0" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="590" y="76" width="142" height="54" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="1.6"/>
+  <text x="661" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#257de0">Task Điều khiển (H)</text>
+  <text x="661" y="108" text-anchor="middle" font-size="9" fill="#475569">vTaskDelayUntil(1 ms)</text>
+  <text x="661" y="121" text-anchor="middle" font-size="8.8" fill="#1f9d55">Chu kỳ chuẩn, không trôi</text>
+
+  <line x1="548" y1="198" x2="588" y2="198" stroke="#f47230" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="590" y="172" width="142" height="54" rx="6" fill="#ffffff" stroke="#f47230" stroke-width="1.6"/>
+  <text x="661" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f47230">Task Telemetry (L)</text>
+  <text x="661" y="204" text-anchor="middle" font-size="9" fill="#475569">Gửi log / đọc cảm biến</text>
+  <text x="661" y="217" text-anchor="middle" font-size="8.8" fill="#475569">Ưu tiên thấp hơn</text>
+
+  <!-- Shared Mutex -->
+  <rect x="432" y="248" width="298" height="52" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="581" y="267" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed">Mutex bảo vệ Bus SPI / I²C dùng chung (Kế thừa ưu tiên)</text>
+  <text x="581" y="282" text-anchor="middle" font-size="9.2" fill="#475569">• Nếu Task (L) giữ Mutex, nó được nâng tạm lên mức (H) để tránh đảo ưu tiên</text>
+  <text x="581" y="294" text-anchor="middle" font-size="9.2" fill="#dc2626" font-weight="600">• Không bao giờ dùng Mutex trong ISR! Luôn lấy nhiều Mutex theo cùng thứ tự.</text>
+
+  <line x1="661" y1="130" x2="661" y2="246" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="620" y1="226" x2="620" y2="246" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+</svg>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <rect width="760" height="320" fill="#ffffff" rx="10"/>
+  <defs>
+    <style>
+      .title { font: 700 15px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .subtitle { font: 600 12.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .label { font: 600 11px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 400 10.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .tiny { font: 400 9.5px 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; fill: #475569; }
+      .mono { font: 600 10.5px Consolas, 'Courier New', monospace; fill: #1e293b; }
+      .mono-sm { font: 500 9.5px Consolas, 'Courier New', monospace; fill: #475569; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f47230"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" class="title">Chuẩn hóa kích hoạt (BN / LN / GN) &amp; Tinh chỉnh hạng thấp LoRA</text>
+
+  <!-- Left Panel: Normalization -->
+  <rect x="16" y="42" width="424" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="228" y="64" text-anchor="middle" class="subtitle">1. Tính μ, σ theo trục nào? (Batch N × Kênh C)</text>
+  <text x="91" y="84" text-anchor="middle" class="label" fill="#257de0">BatchNorm</text>
+  <text x="91" y="97" text-anchor="middle" class="tiny">Cắt theo N, H, W</text>
+  <rect x="34" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="53" y="106" width="17" height="17" rx="2.5" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+  <rect x="72" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="91" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="110" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="129" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="34" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="53" y="125" width="17" height="17" rx="2.5" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+  <rect x="72" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="91" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="110" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="129" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="34" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="53" y="144" width="17" height="17" rx="2.5" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+  <rect x="72" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="91" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="110" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="129" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="34" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="53" y="163" width="17" height="17" rx="2.5" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+  <rect x="72" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="91" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="110" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="129" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="144" text-anchor="end" class="tiny">N</text>
+  <text x="91" y="196" text-anchor="middle" class="tiny">Kênh C (mỗi ô là H×W)</text>
+  <text x="227" y="84" text-anchor="middle" class="label" fill="#7c3aed">LayerNorm</text>
+  <text x="227" y="97" text-anchor="middle" class="tiny">Mọi kênh 1 mẫu</text>
+  <rect x="170" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="189" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="208" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="227" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="246" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="265" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="170" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="189" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="208" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="227" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="246" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="265" y="125" width="17" height="17" rx="2.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/>
+  <rect x="170" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="189" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="208" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="227" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="246" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="265" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="170" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="189" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="208" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="227" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="246" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="265" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="164" y="144" text-anchor="end" class="tiny">N</text>
+  <text x="227" y="196" text-anchor="middle" class="tiny">Kênh C (mỗi ô là H×W)</text>
+  <text x="363" y="84" text-anchor="middle" class="label" fill="#1f9d55">GroupNorm</text>
+  <text x="363" y="97" text-anchor="middle" class="tiny">Nhóm kênh 1 mẫu</text>
+  <rect x="306" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="325" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="344" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="363" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="382" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="401" y="106" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="306" y="125" width="17" height="17" rx="2.5" fill="#1f9d55" stroke="#1f9d55" stroke-width="1"/>
+  <rect x="325" y="125" width="17" height="17" rx="2.5" fill="#1f9d55" stroke="#1f9d55" stroke-width="1"/>
+  <rect x="344" y="125" width="17" height="17" rx="2.5" fill="#1f9d55" stroke="#1f9d55" stroke-width="1"/>
+  <rect x="363" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="382" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="401" y="125" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="306" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="325" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="344" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="363" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="382" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="401" y="144" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="306" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="325" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="344" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="363" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="382" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="401" y="163" width="17" height="17" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="300" y="144" text-anchor="end" class="tiny">N</text>
+  <text x="363" y="196" text-anchor="middle" class="tiny">Kênh C (mỗi ô là H×W)</text>
+
+  <rect x="28" y="212" width="400" height="82" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="230" class="tiny"><tspan font-weight="700" fill="#257de0">BatchNorm:</tspan> Ổn định cho CNN khi batch ≥ 16; suy luận dùng thống kê chạy.</text>
+  <text x="38" y="247" class="tiny">  Lỗi nặng khi batch = 2–4 (Detection/Segmentation ảnh lớn).</text>
+  <text x="38" y="266" class="tiny"><tspan font-weight="700" fill="#7c3aed">LayerNorm / RMSNorm:</tspan> Độc lập batch → mặc định cho Transformer &amp; LLM.</text>
+  <text x="38" y="284" class="tiny"><tspan font-weight="700" fill="#1f9d55">GroupNorm:</tspan> Chia kênh thành nhóm (ví dụ 32 nhóm) → thay BN khi batch nhỏ.</text>
+
+  <!-- Right Panel: LoRA -->
+  <rect x="452" y="42" width="292" height="264" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="598" y="64" text-anchor="middle" class="subtitle">2. LoRA: h = Wx + (α/r) BAx</text>
+  <text x="598" y="80" text-anchor="middle" class="tiny">Ví dụ tầng 4096 × 4096 với hạng r = 8</text>
+
+  <!-- Input x -->
+  <rect x="548" y="236" width="100" height="24" rx="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="598" y="252" text-anchor="middle" class="label">Đầu vào x (4096)</text>
+
+  <!-- Output h -->
+  <rect x="548" y="92" width="100" height="24" rx="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="598" y="108" text-anchor="middle" class="label">Đầu ra h (4096)</text>
+
+  <!-- Frozen W branch -->
+  <rect x="472" y="144" width="96" height="62" rx="6" fill="#dbeafe" stroke="#257de0" stroke-width="1.8"/>
+  <text x="520" y="166" text-anchor="middle" class="label" fill="#257de0">W (Đóng băng)</text>
+  <text x="520" y="182" text-anchor="middle" class="tiny">4096 × 4096</text>
+  <text x="520" y="196" text-anchor="middle" class="tiny">16,8 triệu tham số</text>
+
+  <!-- LoRA branch A and B -->
+  <polygon points="622,206 726,206 694,180 654,180" fill="#ffedd5" stroke="#f47230" stroke-width="1.8"/>
+  <text x="674" y="197" text-anchor="middle" class="tiny" fill="#f47230">A: 8 × 4096</text>
+
+  <polygon points="654,170 694,170 726,144 622,144" fill="#ffedd5" stroke="#f47230" stroke-width="1.8"/>
+  <text x="674" y="161" text-anchor="middle" class="tiny" fill="#f47230">B: 4096 × 8</text>
+  <text x="674" y="136" text-anchor="middle" class="tiny" fill="#f47230">Chỉ huấn luyện A, B</text>
+
+  <!-- Arrows -->
+  <path d="M 575 236 L 520 208" fill="none" stroke="#257de0" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 621 236 L 674 208" fill="none" stroke="#f47230" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+  <path d="M 520 144 L 580 118" fill="none" stroke="#257de0" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 674 144 L 616 118" fill="none" stroke="#f47230" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+
+  <!-- Plus circle -->
+  <circle cx="598" cy="126" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="598" y="130" text-anchor="middle" class="label">+</text>
+
+  <!-- Bottom stat -->
+  <rect x="466" y="268" width="264" height="28" rx="5" fill="#ffffff" stroke="#1f9d55"/>
+  <text x="598" y="286" text-anchor="middle" class="label" fill="#1f9d55">65.536 tham số = 0,4% so với toàn bộ W!</text>
+
+</svg>

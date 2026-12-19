@@ -57,10 +57,10 @@ Với $K_p = \lim_{s\to0} L$, $K_v = \lim_{s\to0} sL$, $K_a = \lim_{s\to0} s^2L$
 
 ![Biên độ dự trữ và pha dự trữ](images/ct-margins.svg)
 
-- **Pha dự trữ** PM: $180° + \angle L$ tại tần số có $\lvert L\rvert = 1$. Thường nhắm 45–60°.
-- **Biên độ dự trữ** GM: $-20\log_{10}\lvert L\rvert$ tại tần số có pha −180°. Thường nhắm ≥ 6 dB.
+- **Pha dự trữ** PM (Phase Margin): $180° + \angle L$ tại tần số có $\lvert L\rvert = 1$. Thường nhắm 45–60°.
+- **Biên độ dự trữ** GM (Gain Margin): $-20\log_{10}\lvert L\rvert$ tại tần số có pha −180°. Thường nhắm ≥ 6 dB.
 - Hệ bậc hai: $\zeta \approx \mathrm{PM}/100$ khi PM < 60° (PM tính bằng độ).
-- Trễ $T_d$ làm mất $\omega_{gc}T_d \cdot 180/\pi$ độ pha dự trữ. Lấy mẫu và giữ (ZOH) tương đương trễ $T_s/2$.
+- Trễ $T_d$ làm mất $\omega_{gc}T_d \cdot 180/\pi$ độ pha dự trữ. Lấy mẫu và giữ ZOH (Zero-Order Hold) tương đương trễ $T_s/2$.
 
 ## 5. PID
 
@@ -80,8 +80,8 @@ Bảng là xu hướng thường gặp, không đúng cho mọi đối tượng.
 
 | Cách chỉnh | Công thức |
 |---|---|
-| Ziegler–Nichols vòng kín (PID) | $K_p = 0{,}6K_u$, $T_i = T_u/2$, $T_d = T_u/8$ |
-| SIMC cho $\dfrac{Ke^{-\theta s}}{\tau s+1}$ (PI) | $K_p = \dfrac{\tau}{K(\tau_c + \theta)}$, $T_i = \min(\tau, 4(\tau_c + \theta))$ |
+| Ziegler–Nichols vòng kín PID (Proportional–Integral–Derivative) | $K_p = 0{,}6K_u$, $T_i = T_u/2$, $T_d = T_u/8$ |
+| SIMC (Simple Internal Model Control) cho $\dfrac{Ke^{-\theta s}}{\tau s+1}$ PI (Proportional–Integral) | $K_p = \dfrac{\tau}{K(\tau_c + \theta)}$, $T_i = \min(\tau, 4(\tau_c + \theta))$ |
 
 Ziegler–Nichols thường cho vọt lố lớn, chỉ dùng làm điểm bắt đầu. Với SIMC, chọn $\tau_c = \theta$ để cân bằng nhanh và bền vững.
 
@@ -111,11 +111,11 @@ $$
 | Quan sát được | $\mathrm{rank}[C; CA; \dots; CA^{n-1}] = n$ |
 | Phản hồi trạng thái | $u = -Kx$: cực là trị riêng của $A - BK$ |
 | Bộ quan sát | $\dot{\hat{x}} = A\hat{x} + Bu + L(y - C\hat{x})$: cực của $A - LC$ |
-| LQR | Cực tiểu $\int (x^TQx + u^TRu)dt$, $K = R^{-1}B^TP$ |
+| LQR (Linear–Quadratic Regulator) | Cực tiểu $\int (x^TQx + u^TRu)dt$, $K = R^{-1}B^TP$ |
 | Phương trình Riccati | $A^TP + PA - PBR^{-1}B^TP + Q = 0$ |
 | Rời rạc hóa ZOH | $A_d = e^{AT_s}$, $B_d = \int_0^{T_s} e^{As}ds B$ |
 
-**MPC** giải lại một bài toán tối ưu hữu hạn bước ở mỗi chu kỳ và chỉ áp dụng lệnh đầu tiên. Chọn MPC khi có ràng buộc rõ (giới hạn tốc độ, vật cản); chọn LQR khi không có ràng buộc và cần nhẹ.
+**MPC** (Model Predictive Control) giải lại một bài toán tối ưu hữu hạn bước ở mỗi chu kỳ và chỉ áp dụng lệnh đầu tiên. Chọn MPC khi có ràng buộc rõ (giới hạn tốc độ, vật cản); chọn LQR khi không có ràng buộc và cần nhẹ.
 
 ## 7. Lỗi hay gặp
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="'Segoe UI', system-ui, Arial, sans-serif" role="img">
+<title>Vùng bất định khi tam giác hóa theo góc thị sai</title>
+<rect width="720" height="300" fill="#fff"/>
+<path d="M112.5 262.0 L194.8 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M112.5 262.0 L190.5 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M112.5 262.0 L192.7 48.2" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="103.5" y="260.0" width="18.0" height="12.0" rx="0" fill="#191919" stroke="none" stroke-width="1.2"/>
+<path d="M247.5 262.0 L169.5 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M247.5 262.0 L165.2 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M247.5 262.0 L167.3 48.2" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="238.5" y="260.0" width="18.0" height="12.0" rx="0" fill="#191919" stroke="none" stroke-width="1.2"/>
+<path d="M178.2 82.0 L180.0 77.1 L181.8 82.0 L180.0 86.7 Z" fill="#fde0d1" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250.0" y="60.0" width="80.0" height="170.0" rx="4" fill="#fff" stroke="#b5b5b5" stroke-width="1"/>
+<path d="M284.6 145.0 L290.0 130.3 L295.4 145.0 L290.0 159.0 Z" fill="#fde0d1" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="145.0" r="2.5" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<text x="290.0" y="245.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>phóng to × 3</tspan></text>
+<path d="M180.0 82.0 L250.0 145.0" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="180.0" y="20.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>baseline rộng: thị sai 41,1°</tspan></text>
+<text x="180.0" y="284.0" font-size="11.5" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>bất định theo chiều sâu ≈ 0,21 m (điểm ở 4 m, sai số tia ±0,5°)</tspan></text>
+<path d="M516.5 262.0 L534.4 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M516.5 262.0 L530.7 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M516.5 262.0 L532.5 48.2" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="507.5" y="260.0" width="18.0" height="12.0" rx="0" fill="#191919" stroke="none" stroke-width="1.2"/>
+<path d="M543.5 262.0 L529.3 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M543.5 262.0 L525.6 48.2" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 3"/>
+<path d="M543.5 262.0 L527.5 48.2" fill="none" stroke="#257de0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="534.5" y="260.0" width="18.0" height="12.0" rx="0" fill="#191919" stroke="none" stroke-width="1.2"/>
+<path d="M528.4 82.0 L530.0 58.2 L531.6 82.0 L530.0 100.9 Z" fill="#fde0d1" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="600.0" y="60.0" width="80.0" height="170.0" rx="4" fill="#fff" stroke="#b5b5b5" stroke-width="1"/>
+<path d="M635.3 145.0 L640.0 73.5 L644.7 145.0 L640.0 201.6 Z" fill="#fde0d1" stroke="#f47230" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640.0" cy="145.0" r="2.5" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<text x="640.0" y="245.0" font-size="11" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>phóng to × 3</tspan></text>
+<path d="M530.0 82.0 L600.0 145.0" fill="none" stroke="#b5b5b5" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="530.0" y="20.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>baseline hẹp: thị sai 8,6°</tspan></text>
+<text x="530.0" y="284.0" font-size="11.5" fill="#666666" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"><tspan>bất định theo chiều sâu ≈ 0,95 m (điểm ở 4 m, sai số tia ±0,5°)</tspan></text>
+</svg>

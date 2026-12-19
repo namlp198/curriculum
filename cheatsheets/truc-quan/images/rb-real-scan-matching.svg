@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f47230"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f9d55"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff" rx="10"/>
+  <g font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+    <text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Scan Matching: ICP điểm–điểm vs điểm–mặt &amp; Suy biến hành lang dài</text>
+
+    <!-- Left panel: Point-to-Point vs Point-to-Plane -->
+    <rect x="20" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="196" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">ICP Điểm–Điểm vs Điểm–Mặt trên tường phẳng</text>
+
+    <!-- Top sub-box: Point-to-Point -->
+    <rect x="34" y="72" width="324" height="106" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="89" font-size="10.5" font-weight="700" fill="#f47230">Điểm–Điểm: min Σ ||Rp_i + t - q_i||²</text>
+    <!-- Target wall line -->
+    <line x1="60" y1="122" x2="330" y2="122" stroke="#1e293b" stroke-width="2"/>
+    <!-- Target points q_i -->
+    <circle cx="90" cy="122" r="4" fill="#1e293b"/>
+    <circle cx="165" cy="122" r="4" fill="#1e293b"/>
+    <circle cx="240" cy="122" r="4" fill="#1e293b"/>
+    <circle cx="315" cy="122" r="4" fill="#1e293b"/>
+    <!-- Source points p_i shifted slightly in x and y -->
+    <circle cx="115" cy="146" r="4" fill="#257de0"/>
+    <circle cx="190" cy="146" r="4" fill="#257de0"/>
+    <circle cx="265" cy="146" r="4" fill="#257de0"/>
+    <!-- Diagonal pull arrows -->
+    <line x1="115" y1="142" x2="93" y2="126" stroke="#f47230" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-orange)"/>
+    <line x1="190" y1="142" x2="168" y2="126" stroke="#f47230" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-orange)"/>
+    <line x1="265" y1="142" x2="243" y2="126" stroke="#f47230" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-orange)"/>
+    <text x="44" y="169" font-size="9.5" fill="#475569">Kéo chéo về điểm gần nhất rời rạc → trượt rất chậm (cần 30–50 vòng lặp)</text>
+
+    <!-- Bottom sub-box: Point-to-Plane -->
+    <rect x="34" y="188" width="324" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="44" y="205" font-size="10.5" font-weight="700" fill="#1f9d55">Điểm–Mặt: min Σ (n_iᵀ (Rp_i + t - q_i))²</text>
+    <!-- Target wall line -->
+    <line x1="60" y1="238" x2="330" y2="238" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- Normals -->
+    <line x1="90" y1="238" x2="90" y2="216" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-purple)"/>
+    <text x="98" y="224" font-size="9" font-weight="700" fill="#7c3aed">n_i</text>
+    <!-- Source points -->
+    <circle cx="115" cy="264" r="4" fill="#257de0"/>
+    <circle cx="190" cy="264" r="4" fill="#257de0"/>
+    <circle cx="265" cy="264" r="4" fill="#257de0"/>
+    <!-- Vertical projection arrows straight to plane -->
+    <line x1="115" y1="260" x2="115" y2="242" stroke="#1f9d55" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <line x1="190" y1="260" x2="190" y2="242" stroke="#1f9d55" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <line x1="265" y1="260" x2="265" y2="242" stroke="#1f9d55" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <text x="44" y="286" font-size="9.5" fill="#1f9d55" font-weight="600">Chiếu thẳng vuông góc xuống mặt tường → trượt tự do dọc mặt phẳng,</text>
+    <text x="44" y="297" font-size="9.5" fill="#475569">hội tụ chỉ sau 5–10 vòng! (GICP tổng quát bằng hiệp phương sai cục bộ)</text>
+
+    <!-- Right panel: Corridor Degeneracy -->
+    <rect x="388" y="42" width="352" height="270" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="564" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Suy biến hình học (Degeneracy) trong hành lang dài</text>
+
+    <!-- Corridor walls -->
+    <rect x="408" y="84" width="312" height="12" fill="#94a3b8"/>
+    <rect x="408" y="182" width="312" height="12" fill="#94a3b8"/>
+    <text x="564" y="93" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Tường phẳng dài 40 m (không cửa, không cột)</text>
+
+    <!-- Ghost robot positions along X -->
+    <circle cx="485" cy="139" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+    <circle cx="625" cy="139" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+    <!-- Actual robot -->
+    <circle cx="555" cy="139" r="15" fill="#257de0" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="555" y1="139" x2="570" y2="139" stroke="#ffffff" stroke-width="2"/>
+
+    <!-- LiDAR beams hitting walls -->
+    <line x1="555" y1="124" x2="555" y2="98" stroke="#1f9d55" stroke-width="1.6" marker-end="url(#arr-green)"/>
+    <line x1="555" y1="154" x2="555" y2="180" stroke="#1f9d55" stroke-width="1.6" marker-end="url(#arr-green)"/>
+    <line x1="544" y1="128" x2="500" y2="98" stroke="#1f9d55" stroke-width="1.2" opacity="0.7"/>
+    <line x1="566" y1="128" x2="610" y2="98" stroke="#1f9d55" stroke-width="1.2" opacity="0.7"/>
+
+    <!-- Drift arrow along corridor -->
+    <line x1="465" y1="139" x2="645" y2="139" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+    <text x="555" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">Trôi dọc X: λ_min(JᵀJ) ≈ 0 (mù phương dọc!)</text>
+    <text x="650" y="114" font-size="9.2" font-weight="700" fill="#1f9d55">Khóa chặt Y</text>
+    <text x="650" y="125" font-size="8.8" fill="#1f9d55">(λ_max lớn)</text>
+
+    <!-- Diagnostic & Solution box -->
+    <rect x="404" y="206" width="320" height="94" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="416" y="224" font-size="10.2" font-weight="700" fill="#dc2626">Tại sao ICP vẫn báo "hội tụ" nhưng bản đồ bị ngắn lại?</text>
+    <text x="416" y="241" font-size="9.5" fill="#1e293b">• Quét tia mới khớp 100% với 2 bức tường dù robot đứng yên!</text>
+    <text x="416" y="256" font-size="9.5" fill="#1e293b">• Hiệp phương sai σ²(JᵀJ)⁻¹ phình to vô hạn theo phương dọc.</text>
+    <text x="416" y="273" font-size="9.8" font-weight="700" fill="#1f9d55">Giải pháp thực chiến (Zhang &amp; Singh 2016):</text>
+    <text x="416" y="289" font-size="9.5" fill="#1e293b">Kiểm tra trị riêng JᵀJ → chỉ cập nhật Y, lấy X từ Odometry/IMU.</text>
+
+  </g>
+</svg>
